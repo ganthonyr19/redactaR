@@ -94,3 +94,35 @@ test_that("rechaza la t pareada y nombres mal dados", {
 })
 
 
+hb_v <- c(12.1, 11.5, 13.2, 12.8, 11.9, 12.4)
+hb_m <- c(10.8, 11.2, 10.5, 11.8, 10.9, 11.1)
+mw   <- wilcox.test(hb_v, hb_m)
+
+test_that("redacta Mann-Whitney con medianas y RIC en espa\u00f1ol", {
+  expect_equal(
+    redactar(mw, variables = "hemoglobina",
+             muestras = list(varones = hb_v, mujeres = hb_m)),
+    "Se encontr\u00f3 una diferencia estad\u00edsticamente significativa en hemoglobina entre varones y mujeres (medianas: 12,25 [RIC: 11,95 a 12,70] frente a 11,00 [RIC: 10,83 a 11,17]; U = 35; p = 0,004)."
+  )
+})
+
+test_that("redacta Mann-Whitney en ingl\u00e9s", {
+  expect_equal(
+    redactar(mw, variables = "hemoglobin", grupos = c("men", "women"),
+             muestras = list(hb_v, hb_m), idioma = "en"),
+    "A statistically significant difference was found in hemoglobin between men and women (medians: 12.25 [IQR: 11.95 to 12.70] vs. 11.00 [IQR: 10.83 to 11.17], U = 35, p = 0.004)."
+  )
+})
+
+test_that("sin muestras redacta solo U y p", {
+  expect_equal(
+    redactar(mw),
+    "Se encontr\u00f3 una diferencia estad\u00edsticamente significativa entre el grupo 1 y el grupo 2 (U = 35; p = 0,004)."
+  )
+})
+
+test_that("Mann-Whitney valida sus entradas", {
+  expect_error(redactar(mw, muestras = list(hb_v)))
+  expect_error(redactar(suppressWarnings(wilcox.test(hb_v, hb_m, paired = TRUE))))
+})
+

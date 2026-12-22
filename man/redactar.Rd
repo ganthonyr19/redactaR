@@ -11,6 +11,7 @@ redactar(x, ...)
   x,
   variables = NULL,
   grupos = NULL,
+  muestras = NULL,
   alfa = 0.05,
   idioma = c("es", "en"),
   ...
@@ -30,6 +31,11 @@ se usa un texto general.}
 \item{grupos}{Solo para la t de Student: vector con los nombres de los dos
 grupos, por ejemplo \code{c("mujeres", "hombres")}. Si se omite, se toman de
 los niveles del factor.}
+
+\item{muestras}{Solo para la U de Mann-Whitney: lista con los dos vectores
+de datos, en el mismo orden que en la prueba, por ejemplo
+\code{list(varones = hb_v, mujeres = hb_m)}. Se usa para redactar la mediana
+y el RIC de cada grupo; si la lista tiene nombres, se usan como \code{grupos}.}
 
 \item{alfa}{Nivel de significancia. Por defecto, 0,05.}
 
@@ -53,4 +59,9 @@ redactar(fisher, variables = c("anemia", "sexo"))
 t_hb <- t.test(c(12.1, 11.5, 13.2, 12.8, 11.9, 12.4),
                c(10.8, 11.2, 10.5, 11.9, 10.9, 11.1))
 redactar(t_hb, variables = "hemoglobina", grupos = c("varones", "mujeres"))
+
+hb_v <- c(12.1, 11.5, 13.2, 12.8, 11.9, 12.4)
+hb_m <- c(10.8, 11.2, 10.5, 11.8, 10.9, 11.1)
+redactar(wilcox.test(hb_v, hb_m), variables = "hemoglobina",
+         muestras = list(varones = hb_v, mujeres = hb_m))
 }

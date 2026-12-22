@@ -27,6 +27,10 @@ redactar.default <- function(x, ...) {
 #' @param grupos Solo para la t de Student: vector con los nombres de los dos
 #'   grupos, por ejemplo `c("mujeres", "hombres")`. Si se omite, se toman de
 #'   los niveles del factor.
+#' @param muestras Solo para la U de Mann-Whitney: lista con los dos vectores
+#'   de datos, en el mismo orden que en la prueba, por ejemplo
+#'   `list(varones = hb_v, mujeres = hb_m)`. Se usa para redactar la mediana
+#'   y el RIC de cada grupo; si la lista tiene nombres, se usan como `grupos`.
 #' @param alfa Nivel de significancia. Por defecto, 0,05.
 #' @param idioma `"es"` o `"en"`.
 #' @export
@@ -41,8 +45,13 @@ redactar.default <- function(x, ...) {
 #' t_hb <- t.test(c(12.1, 11.5, 13.2, 12.8, 11.9, 12.4),
 #'                c(10.8, 11.2, 10.5, 11.9, 10.9, 11.1))
 #' redactar(t_hb, variables = "hemoglobina", grupos = c("varones", "mujeres"))
-redactar.htest <- function(x, variables = NULL, grupos = NULL, alfa = 0.05,
-                           idioma = c("es", "en"), ...) {
+#'
+#' hb_v <- c(12.1, 11.5, 13.2, 12.8, 11.9, 12.4)
+#' hb_m <- c(10.8, 11.2, 10.5, 11.8, 10.9, 11.1)
+#' redactar(wilcox.test(hb_v, hb_m), variables = "hemoglobina",
+#'          muestras = list(varones = hb_v, mujeres = hb_m))
+redactar.htest <- function(x, variables = NULL, grupos = NULL, muestras = NULL,
+                           alfa = 0.05, idioma = c("es", "en"), ...) {
   idioma <- match.arg(idioma)
 
   if (grepl("Chi-squared", x$method, fixed = TRUE) ||
@@ -50,9 +59,12 @@ redactar.htest <- function(x, variables = NULL, grupos = NULL, alfa = 0.05,
     redactar_asociacion(x, variables, alfa, idioma)
   } else if (grepl("Two Sample t-test", x$method, fixed = TRUE)) {
     redactar_t(x, variables, grupos, alfa, idioma)
+  } else if (grepl("Wilcoxon rank sum", x$method, fixed = TRUE)) {
+    redactar_mw(x, variables, grupos, muestras, alfa, idioma)
   } else {
     stop("Por ahora redactar() solo admite chi cuadrado, la prueba exacta ",
-         "de Fisher y la t de Student para dos muestras independientes.",
+         "de Fisher, la t de Student y la U de Mann-Whitney para dos muestras ",
+         "independientes.",
          call. = FALSE)
   }
 }
@@ -160,3 +172,64 @@ frase_inicio <- function(significativa, tipo, idioma) {
     }
   }
 }
+
+
+#' Redactar la U de Mann-Whitney
+#' @noRd
+redactar_mw <- function(x, variables, grupos, muestras, alfa, idioma) {
+  if (!is.null(variables) && length(variables) != 1) {
+    stop("Para la U de Mann-Whitney, `variables` debe ser un solo nombre.",
+         call. = FALSE)
+  }
+
+  if (is.null(grupos)) {
+    if (!is.null(muestras) && !is.null(names(muestras))) {
+      grupos <- names(muestras)
+    } else {
+      grupos <- if (idioma == "es") c("el grupo 1", "el grupo 2") else c("group 1", "group 2")
+    }
+  } else if (length(grupos) != 2) {
+    stop("`grupos` debe tener dos nombres.", call. = FALSE)
+  }
+
+  sep <- if (idioma == "es") "; " else ", "
+  u   <- unname(x$statistic)
+  u   <- if (u == round(u)) as.character(u) else formatear_numero(u, 1, idioma)
+  p   <- formatear_p(x$p.value, idioma = idioma)
+  estadistico <- paste0("U = ", u, sep, p)
+
+  if (!is.null(muestras)) {
+    if (!is.list(muestras) || length(muestras) != 2 ||
+        !all(vapply(muestras, is.numeric, logical(1)))) {
+      stop("`muestras` debe ser una lista con dos vectores num\u00e9ricos.",
+           call. = FALSE)
+    }
+    resumen <- vapply(muestras, function(v) {
+      q <- stats::quantile(v, c(0.5, 0.25, 0.75), na.rm = TRUE, names = FALSE)
+      ric <- if (idioma == "es") "RIC" else "IQR"
+      paste0(formatear_numero(q[1], 2, idioma), " [", ric, ": ",
+             formatear_numero(q[2], 2, idioma),
+             if (idioma == "es") " a " else " to ",
+             formatear_numero(q[3], 2, idioma), "]")
+    }, character(1))
+    medianas_txt <- if (idioma == "es") {
+      paste0("medianas: ", resumen[1], " frente a ", resumen[2])
+    } else {
+      paste0("medians: ", resumen[1], " vs. ", resumen[2])
+    }
+    estadistico <- paste0(medianas_txt, sep, estadistico)
+  }
+
+  if (idioma == "es") {
+    en_var <- if (is.null(variables)) "" else paste0(" en ", variables)
+    entre  <- paste0(" entre ", grupos[1], " y ", grupos[2])
+  } else {
+    en_var <- if (is.null(variables)) "" else paste0(" in ", variables)
+    entre  <- paste0(" between ", grupos[1], " and ", grupos[2])
+  }
+
+  inicio <- frase_inicio(x$p.value < alfa, "diferencia", idioma)
+  paste0(inicio, en_var, entre, " (", estadistico, ").")
+}
+
+
