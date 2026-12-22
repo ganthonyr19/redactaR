@@ -8,6 +8,8 @@
 redactar(x, ...)
 
 \method{redactar}{htest}(x, variables = NULL, alfa = 0.05, idioma = c("es", "en"), ...)
+
+\method{redactar}{htest}(x, variables = NULL, alfa = 0.05, idioma = c("es", "en"), ...)
 }
 \arguments{
 \item{x}{Objeto con el resultado de una prueba, por ejemplo el que
@@ -33,4 +35,10 @@ resultados, en español o en inglés.
 prueba <- chisq.test(matrix(c(30, 10, 15, 25), nrow = 2))
 redactar(prueba, variables = c("anemia", "sexo"))
 redactar(prueba, variables = c("anemia", "sex"), idioma = "en")
+prueba <- chisq.test(matrix(c(30, 10, 15, 25), nrow = 2))
+redactar(prueba, variables = c("anemia", "sexo"))
+redactar(prueba, variables = c("anemia", "sex"), idioma = "en")
+
+fisher <- fisher.test(matrix(c(12, 3, 5, 10), nrow = 2))
+redactar(fisher, variables = c("anemia", "sexo"))
 }
