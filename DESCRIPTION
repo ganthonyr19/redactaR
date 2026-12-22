@@ -1,0 +1,12 @@
+Package: redactaR
+Title: Write Statistical Results in Spanish for Theses and Health Research
+Version: 0.0.0.9000
+Authors@R: 
+    person("Anthony", "Romero-Cerdán", , "anthony.romeromh@gmail.com",
+           role = c("aut", "cre"), comment = c(ORCID = "0000-0001-6342-647X"))
+Description: Converts the output of common statistical tests and regression models into results paragraphs written in Spanish, with an English option, formatted for theses and health science journals.
+Encoding: UTF-8
+Language: es
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.0.0
+License: MIT + file LICENSE
