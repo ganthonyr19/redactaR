@@ -40,6 +40,16 @@ redactar(fisher, variables = c("anemia", "sexo"))
 #> [1] "Se encontró una asociación estadísticamente significativa entre anemia y sexo (prueba exacta de Fisher; OR = 7,38; IC95%: 1,22 a 60,99; p = 0,025)."
 ```
 
+Con la t de Student para dos grupos independientes se redactan las
+medias, la diferencia y su intervalo de confianza:
+
+``` r
+t_hb <- t.test(c(12.1, 11.5, 13.2, 12.8, 11.9, 12.4),
+               c(10.8, 11.2, 10.5, 11.9, 10.9, 11.1))
+redactar(t_hb, variables = "hemoglobina", grupos = c("varones", "mujeres"))
+#> [1] "Se encontró una diferencia estadísticamente significativa en hemoglobina entre varones y mujeres (medias: 12,32 frente a 11,07; diferencia = 1,25; IC95%: 0,53 a 1,97; t(9,4) = 3,93; p = 0,003)."
+```
+
 Y en inglés:
 
 ``` r
@@ -64,7 +74,9 @@ formatear_ic(1.234, 2.456)
 |--------------------------------------------|--------------|
 | Chi cuadrado                               | Disponible   |
 | Exacta de Fisher                           | Disponible   |
-| t de Student y U de Mann-Whitney           | Próximamente |
+| t de Student (dos grupos independientes)   | Disponible   |
+| t de Student pareada                       | Próximamente |
+| U de Mann-Whitney                          | Próximamente |
 | ANOVA y Kruskal-Wallis                     | Próximamente |
 | Correlación de Pearson y Spearman          | Próximamente |
 | Regresión logística (OR) y de Poisson (RP) | Próximamente |
