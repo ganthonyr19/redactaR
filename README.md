@@ -1,0 +1,85 @@
+
+<!-- README.md se genera a partir de README.Rmd. Edita este archivo. -->
+
+# redactaR
+
+**redactaR** convierte los resultados de tus análisis en R en el párrafo
+de resultados listo para tu tesis o artículo, redactado en español, con
+coma decimal y el formato que piden las facultades y revistas de
+ciencias de la salud. También puede redactar en inglés.
+
+> Estado: en desarrollo. Las funciones y sus resultados pueden cambiar.
+
+## Instalación
+
+Puedes instalar la versión en desarrollo desde GitHub:
+
+``` r
+# install.packages("pak")
+pak::pak("ganthonyr19/redactaR")
+```
+
+## Ejemplo
+
+Haces tu prueba como siempre y `redactar()` escribe el resultado:
+
+``` r
+library(redactaR)
+
+prueba <- chisq.test(matrix(c(30, 10, 15, 25), nrow = 2))
+redactar(prueba, variables = c("anemia", "sexo"))
+#> [1] "Se encontró una asociación estadísticamente significativa entre anemia y sexo (χ²(1) = 9,96; p = 0,002)."
+```
+
+Con la prueba exacta de Fisher en tablas de 2×2 también se incluye el OR
+con su intervalo de confianza:
+
+``` r
+fisher <- fisher.test(matrix(c(12, 3, 5, 10), nrow = 2))
+redactar(fisher, variables = c("anemia", "sexo"))
+#> [1] "Se encontró una asociación estadísticamente significativa entre anemia y sexo (prueba exacta de Fisher; OR = 7,38; IC 95 %: 1,22 a 60,99; p = 0,025)."
+```
+
+Y en inglés:
+
+``` r
+redactar(prueba, variables = c("anemia", "sex"), idioma = "en")
+#> [1] "A statistically significant association was found between anemia and sex (χ²(1) = 9.96, p = 0.002)."
+```
+
+## Funciones de formato
+
+Las piezas que usa `redactar()` también están disponibles por separado:
+
+``` r
+formatear_p(c(0.0213, 0.00004))
+#> [1] "p = 0,021" "p < 0,001"
+formatear_ic(1.234, 2.456)
+#> [1] "IC 95 %: 1,23 a 2,46"
+```
+
+## Qué incluye por ahora
+
+| Prueba                                     | Estado       |
+|--------------------------------------------|--------------|
+| Chi cuadrado                               | Disponible   |
+| Exacta de Fisher                           | Disponible   |
+| t de Student y U de Mann-Whitney           | Próximamente |
+| ANOVA y Kruskal-Wallis                     | Próximamente |
+| Correlación de Pearson y Spearman          | Próximamente |
+| Regresión logística (OR) y de Poisson (RP) | Próximamente |
+
+## English
+
+**redactaR** turns statistical results in R into ready-to-use results
+paragraphs, written in Spanish by default, with an English option
+(`idioma = "en"`).
+
+## Autor
+
+Anthony Romero-Cerdán ·
+[anthonyromero.netlify.app](https://anthonyromero.netlify.app)
+
+## Licencia
+
+MIT

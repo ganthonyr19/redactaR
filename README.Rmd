@@ -1,0 +1,91 @@
+---
+output: github_document
+---
+
+<!-- README.md se genera a partir de README.Rmd. Edita este archivo. -->
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  fig.path = "man/figures/README-",
+  out.width = "100%"
+)
+```
+
+# redactaR
+
+**redactaR** convierte los resultados de tus análisis en R en el párrafo de
+resultados listo para tu tesis o artículo, redactado en español, con coma
+decimal y el formato que piden las facultades y revistas de ciencias de la
+salud. También puede redactar en inglés.
+
+> Estado: en desarrollo. Las funciones y sus resultados pueden cambiar.
+
+## Instalación
+
+Puedes instalar la versión en desarrollo desde GitHub:
+
+```r
+# install.packages("pak")
+pak::pak("ganthonyr19/redactaR")
+```
+
+## Ejemplo
+
+Haces tu prueba como siempre y `redactar()` escribe el resultado:
+
+```{r ejemplo-chi}
+library(redactaR)
+
+prueba <- chisq.test(matrix(c(30, 10, 15, 25), nrow = 2))
+redactar(prueba, variables = c("anemia", "sexo"))
+```
+
+Con la prueba exacta de Fisher en tablas de 2×2 también se incluye el OR con
+su intervalo de confianza:
+
+```{r ejemplo-fisher}
+fisher <- fisher.test(matrix(c(12, 3, 5, 10), nrow = 2))
+redactar(fisher, variables = c("anemia", "sexo"))
+```
+
+Y en inglés:
+
+```{r ejemplo-ingles}
+redactar(prueba, variables = c("anemia", "sex"), idioma = "en")
+```
+
+## Funciones de formato
+
+Las piezas que usa `redactar()` también están disponibles por separado:
+
+```{r formato}
+formatear_p(c(0.0213, 0.00004))
+formatear_ic(1.234, 2.456)
+```
+
+## Qué incluye por ahora
+
+| Prueba | Estado |
+|---|---|
+| Chi cuadrado | Disponible |
+| Exacta de Fisher | Disponible |
+| t de Student y U de Mann-Whitney | Próximamente |
+| ANOVA y Kruskal-Wallis | Próximamente |
+| Correlación de Pearson y Spearman | Próximamente |
+| Regresión logística (OR) y de Poisson (RP) | Próximamente |
+
+## English
+
+**redactaR** turns statistical results in R into ready-to-use results
+paragraphs, written in Spanish by default, with an English option
+(`idioma = "en"`).
+
+## Autor
+
+Anthony Romero-Cerdán · [anthonyromero.netlify.app](https://anthonyromero.netlify.app)
+
+## Licencia
+
+MIT
