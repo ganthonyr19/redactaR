@@ -10,3 +10,5 @@ Language: es
 Roxygen: list(markdown = TRUE)
 RoxygenNote: 7.0.0
 License: MIT + file LICENSE
+URL: https://github.com/ganthonyr19/redactaR
+BugReports: https://github.com/ganthonyr19/redactaR/issues
