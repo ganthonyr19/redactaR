@@ -55,7 +55,7 @@ formatear_numero <- function(x, digitos = 2, idioma = "es") {
 #' @param digitos Número de decimales. Por defecto, 2.
 #' @param idioma `"es"` o `"en"`.
 #'
-#' @return Vector de texto, por ejemplo `"IC 95 %: 1,23 a 2,46"`.
+#' @return Vector de texto, por ejemplo `"IC95%: 1,23 a 2,46"`.
 #' @export
 #'
 #' @examples
@@ -80,7 +80,7 @@ formatear_ic <- function(inferior, superior, nivel = 95, digitos = 2,
   sup <- formatear_numero(superior, digitos, idioma)
 
   texto <- if (idioma == "es") {
-    paste0("IC ", nivel, " %: ", inf, " a ", sup)
+    paste0("IC", nivel, "%: ", inf, " a ", sup)
   } else {
     paste0(nivel, "% CI: ", inf, " to ", sup)
   }

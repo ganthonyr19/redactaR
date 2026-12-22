@@ -34,7 +34,7 @@ fisher_rxc <- fisher.test(matrix(c(5, 3, 2, 4, 6, 1), nrow = 2))
 test_that("redacta Fisher 2x2 con OR e IC en espa\u00f1ol", {
   expect_equal(
     redactar(fisher_2x2, variables = c("anemia", "sexo")),
-    "Se encontr\u00f3 una asociaci\u00f3n estad\u00edsticamente significativa entre anemia y sexo (prueba exacta de Fisher; OR = 7,38; IC 95 %: 1,22 a 60,99; p = 0,025)."
+    "Se encontr\u00f3 una asociaci\u00f3n estad\u00edsticamente significativa entre anemia y sexo (prueba exacta de Fisher; OR = 7,38; IC95%: 1,22 a 60,99; p = 0,025)."
   )
 })
 

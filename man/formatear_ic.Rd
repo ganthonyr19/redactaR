@@ -22,7 +22,7 @@ formatear_ic(
 \item{idioma}{\code{"es"} o \code{"en"}.}
 }
 \value{
-Vector de texto, por ejemplo \code{"IC 95 \%: 1,23 a 2,46"}.
+Vector de texto, por ejemplo \code{"IC95\%: 1,23 a 2,46"}.
 }
 \description{
 Convierte los límites de un intervalo de confianza en texto listo para

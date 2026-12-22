@@ -86,6 +86,8 @@ paragraphs, written in Spanish by default, with an English option
 
 Anthony Romero-Cerdán · [anthonyromero.netlify.app](https://anthonyromero.netlify.app)
 
+Contacto: [anthony.romeromh@gmail.com](mailto:anthony.romeromh@gmail.com)
+
 ## Licencia
 
 MIT

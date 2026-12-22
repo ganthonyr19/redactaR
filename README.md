@@ -37,7 +37,7 @@ con su intervalo de confianza:
 ``` r
 fisher <- fisher.test(matrix(c(12, 3, 5, 10), nrow = 2))
 redactar(fisher, variables = c("anemia", "sexo"))
-#> [1] "Se encontró una asociación estadísticamente significativa entre anemia y sexo (prueba exacta de Fisher; OR = 7,38; IC 95 %: 1,22 a 60,99; p = 0,025)."
+#> [1] "Se encontró una asociación estadísticamente significativa entre anemia y sexo (prueba exacta de Fisher; OR = 7,38; IC95%: 1,22 a 60,99; p = 0,025)."
 ```
 
 Y en inglés:
@@ -55,7 +55,7 @@ Las piezas que usa `redactar()` también están disponibles por separado:
 formatear_p(c(0.0213, 0.00004))
 #> [1] "p = 0,021" "p < 0,001"
 formatear_ic(1.234, 2.456)
-#> [1] "IC 95 %: 1,23 a 2,46"
+#> [1] "IC95%: 1,23 a 2,46"
 ```
 
 ## Qué incluye por ahora
@@ -79,6 +79,8 @@ paragraphs, written in Spanish by default, with an English option
 
 Anthony Romero-Cerdán ·
 [anthonyromero.netlify.app](https://anthonyromero.netlify.app)
+
+Contacto: <anthony.romeromh@gmail.com>
 
 ## Licencia
 
