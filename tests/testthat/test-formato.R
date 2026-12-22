@@ -20,3 +20,26 @@ test_that("entradas inv\u00e1lidas dan error", {
   expect_error(formatear_p(1.5))
   expect_error(formatear_p(-0.1))
 })
+
+
+test_that("formatear_ic en espa\u00f1ol usa coma decimal y 'a'", {
+  expect_equal(formatear_ic(1.234, 2.456), "IC 95 %: 1,23 a 2,46")
+})
+
+test_that("formatear_ic en ingl\u00e9s usa punto decimal y 'to'", {
+  expect_equal(formatear_ic(1.234, 2.456, idioma = "en"), "95% CI: 1.23 to 2.46")
+})
+
+test_that("formatear_ic respeta el nivel y los negativos", {
+  expect_equal(formatear_ic(-0.5, 1.2, nivel = 90), "IC 90 %: -0,50 a 1,20")
+})
+
+test_that("formatear_ic devuelve NA si falta un l\u00edmite", {
+  expect_equal(formatear_ic(c(1, NA), c(2, 3)), c("IC 95 %: 1,00 a 2,00", NA))
+})
+
+test_that("formatear_ic valida sus entradas", {
+  expect_error(formatear_ic("a", 2))
+  expect_error(formatear_ic(1:2, 3))
+  expect_error(formatear_ic(3, 1))
+})

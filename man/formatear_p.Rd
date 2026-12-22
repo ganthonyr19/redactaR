@@ -18,7 +18,7 @@ Vector de texto, por ejemplo \code{"p = 0,021"} o \code{"p < 0,001"}.
 }
 \description{
 Convierte un valor p numérico en texto listo para redactar,
-con coma o punto decimal segúnn el idioma.
+con coma o punto decimal según el idioma.
 }
 \examples{
 formatear_p(0.0213)

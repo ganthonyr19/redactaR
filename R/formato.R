@@ -33,3 +33,58 @@ formatear_p <- function(p, digitos = 3, idioma = c("es", "en")) {
   texto[is.na(p)] <- NA_character_
   texto
 }
+
+#' Formatear un número según el idioma
+#'
+#' Función interna: redondea y aplica coma o punto decimal.
+#' @noRd
+formatear_numero <- function(x, digitos = 2, idioma = "es") {
+  marca <- if (idioma == "es") "," else "."
+  texto <- formatC(x, format = "f", digits = digitos, decimal.mark = marca)
+  texto[is.na(x)] <- NA_character_
+  texto
+}
+
+#' Formatear un intervalo de confianza
+#'
+#' Convierte los límites de un intervalo de confianza en texto listo para
+#' redactar, con el nivel de confianza y el separador según el idioma.
+#'
+#' @param inferior,superior Vectores numéricos con los límites del intervalo.
+#' @param nivel Nivel de confianza en porcentaje. Por defecto, 95.
+#' @param digitos Número de decimales. Por defecto, 2.
+#' @param idioma `"es"` o `"en"`.
+#'
+#' @return Vector de texto, por ejemplo `"IC 95 %: 1,23 a 2,46"`.
+#' @export
+#'
+#' @examples
+#' formatear_ic(1.234, 2.456)
+#' formatear_ic(-0.5, 1.2, nivel = 90)
+#' formatear_ic(1.234, 2.456, idioma = "en")
+formatear_ic <- function(inferior, superior, nivel = 95, digitos = 2,
+                         idioma = c("es", "en")) {
+  idioma <- match.arg(idioma)
+
+  if (!is.numeric(inferior) || !is.numeric(superior)) {
+    stop("`inferior` y `superior` deben ser num\u00e9ricos.", call. = FALSE)
+  }
+  if (length(inferior) != length(superior)) {
+    stop("`inferior` y `superior` deben tener la misma longitud.", call. = FALSE)
+  }
+  if (any(inferior > superior, na.rm = TRUE)) {
+    stop("`inferior` no puede ser mayor que `superior`.", call. = FALSE)
+  }
+
+  inf <- formatear_numero(inferior, digitos, idioma)
+  sup <- formatear_numero(superior, digitos, idioma)
+
+  texto <- if (idioma == "es") {
+    paste0("IC ", nivel, " %: ", inf, " a ", sup)
+  } else {
+    paste0(nivel, "% CI: ", inf, " to ", sup)
+  }
+  texto[is.na(inferior) | is.na(superior)] <- NA_character_
+  texto
+}
+
