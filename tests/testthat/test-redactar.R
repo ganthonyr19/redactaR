@@ -53,3 +53,44 @@ test_that("redacta Fisher en tablas mayores sin OR", {
 })
 
 
+hb_varones <- c(12.1, 11.5, 13.2, 12.8, 11.9, 12.4)
+hb_mujeres <- c(10.8, 11.2, 10.5, 11.9, 10.9, 11.1)
+t_welch   <- t.test(hb_varones, hb_mujeres)
+t_student <- t.test(hb_varones, hb_mujeres, var.equal = TRUE)
+
+test_that("redacta la t de Welch en espa\u00f1ol", {
+  expect_equal(
+    redactar(t_welch, variables = "hemoglobina", grupos = c("varones", "mujeres")),
+    "Se encontr\u00f3 una diferencia estad\u00edsticamente significativa en hemoglobina entre varones y mujeres (medias: 12,32 frente a 11,07; diferencia = 1,25; IC95%: 0,53 a 1,97; t(9,4) = 3,93; p = 0,003)."
+  )
+})
+
+test_that("redacta la t de Welch en ingl\u00e9s", {
+  expect_equal(
+    redactar(t_welch, variables = "hemoglobin", grupos = c("men", "women"), idioma = "en"),
+    "A statistically significant difference was found in hemoglobin between men and women (means: 12.32 vs. 11.07, difference = 1.25, 95% CI: 0.53 to 1.97, t(9.4) = 3.93, p = 0.003)."
+  )
+})
+
+test_that("la t de Student cl\u00e1sica usa grados de libertad enteros", {
+  expect_match(
+    redactar(t_student, variables = "hemoglobina", grupos = c("varones", "mujeres")),
+    "t(10) = 3,93", fixed = TRUE
+  )
+})
+
+test_that("toma los nombres de los grupos desde la f\u00f3rmula", {
+  datos <- data.frame(hb = c(hb_varones, hb_mujeres),
+                      sexo = rep(c("varones", "mujeres"), each = 6))
+  expect_match(
+    redactar(t.test(hb ~ sexo, data = datos), variables = "hemoglobina"),
+    "entre mujeres y varones", fixed = TRUE
+  )
+})
+
+test_that("rechaza la t pareada y nombres mal dados", {
+  expect_error(redactar(t.test(hb_varones, hb_mujeres, paired = TRUE)))
+  expect_error(redactar(t_welch, variables = c("hemoglobina", "sexo")))
+})
+
+

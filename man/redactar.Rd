@@ -7,9 +7,14 @@
 \usage{
 redactar(x, ...)
 
-\method{redactar}{htest}(x, variables = NULL, alfa = 0.05, idioma = c("es", "en"), ...)
-
-\method{redactar}{htest}(x, variables = NULL, alfa = 0.05, idioma = c("es", "en"), ...)
+\method{redactar}{htest}(
+  x,
+  variables = NULL,
+  grupos = NULL,
+  alfa = 0.05,
+  idioma = c("es", "en"),
+  ...
+)
 }
 \arguments{
 \item{x}{Objeto con el resultado de una prueba, por ejemplo el que
@@ -17,8 +22,14 @@ devuelve \code{chisq.test()}.}
 
 \item{...}{Argumentos que dependen del tipo de prueba.}
 
-\item{variables}{Vector con los nombres de las dos variables, por ejemplo
-\code{c("anemia", "sexo")}. Si se omite, se escribe "las variables".}
+\item{variables}{Para chi cuadrado y Fisher: vector con los nombres de las
+dos variables, por ejemplo \code{c("anemia", "sexo")}. Para la t de Student:
+nombre de la variable numérica, por ejemplo \code{"hemoglobina"}. Si se omite,
+se usa un texto general.}
+
+\item{grupos}{Solo para la t de Student: vector con los nombres de los dos
+grupos, por ejemplo \code{c("mujeres", "hombres")}. Si se omite, se toman de
+los niveles del factor.}
 
 \item{alfa}{Nivel de significancia. Por defecto, 0,05.}
 
@@ -35,10 +46,11 @@ resultados, en español o en inglés.
 prueba <- chisq.test(matrix(c(30, 10, 15, 25), nrow = 2))
 redactar(prueba, variables = c("anemia", "sexo"))
 redactar(prueba, variables = c("anemia", "sex"), idioma = "en")
-prueba <- chisq.test(matrix(c(30, 10, 15, 25), nrow = 2))
-redactar(prueba, variables = c("anemia", "sexo"))
-redactar(prueba, variables = c("anemia", "sex"), idioma = "en")
 
 fisher <- fisher.test(matrix(c(12, 3, 5, 10), nrow = 2))
 redactar(fisher, variables = c("anemia", "sexo"))
+
+t_hb <- t.test(c(12.1, 11.5, 13.2, 12.8, 11.9, 12.4),
+               c(10.8, 11.2, 10.5, 11.9, 10.9, 11.1))
+redactar(t_hb, variables = "hemoglobina", grupos = c("varones", "mujeres"))
 }

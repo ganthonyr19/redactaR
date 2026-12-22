@@ -20,59 +20,13 @@ redactar.default <- function(x, ...) {
 }
 
 #' @rdname redactar
-#' @param variables Vector con los nombres de las dos variables, por ejemplo
-#'   `c("anemia", "sexo")`. Si se omite, se escribe "las variables".
-#' @param alfa Nivel de significancia. Por defecto, 0,05.
-#' @param idioma `"es"` o `"en"`.
-#' @export
-#' @examples
-#' prueba <- chisq.test(matrix(c(30, 10, 15, 25), nrow = 2))
-#' redactar(prueba, variables = c("anemia", "sexo"))
-#' redactar(prueba, variables = c("anemia", "sex"), idioma = "en")
-redactar.htest <- function(x, variables = NULL, alfa = 0.05,
-                           idioma = c("es", "en"), ...) {
-  idioma <- match.arg(idioma)
-
-  if (!grepl("Chi-squared", x$method, fixed = TRUE)) {
-    stop("Por ahora redactar() solo admite la prueba de chi cuadrado.",
-         call. = FALSE)
-  }
-
-  if (is.null(variables)) {
-    vars <- if (idioma == "es") "las variables" else "the variables"
-  } else {
-    if (length(variables) != 2) {
-      stop("`variables` debe tener dos nombres.", call. = FALSE)
-    }
-    vars <- paste(variables, collapse = if (idioma == "es") " y " else " and ")
-  }
-
-  chi <- formatear_numero(unname(x$statistic), 2, idioma)
-  gl  <- unname(x$parameter)
-  p   <- formatear_p(x$p.value, idioma = idioma)
-  significativa <- x$p.value < alfa
-
-  if (idioma == "es") {
-    inicio <- if (significativa) {
-      "Se encontr\u00f3 una asociaci\u00f3n estad\u00edsticamente significativa entre "
-    } else {
-      "No se encontr\u00f3 una asociaci\u00f3n estad\u00edsticamente significativa entre "
-    }
-    paste0(inicio, vars, " (\u03c7\u00b2(", gl, ") = ", chi, "; ", p, ").")
-  } else {
-    inicio <- if (significativa) {
-      "A statistically significant association was found between "
-    } else {
-      "No statistically significant association was found between "
-    }
-    paste0(inicio, vars, " (\u03c7\u00b2(", gl, ") = ", chi, ", ", p, ").")
-  }
-}
-
-
-#' @rdname redactar
-#' @param variables Vector con los nombres de las dos variables, por ejemplo
-#'   `c("anemia", "sexo")`. Si se omite, se escribe "las variables".
+#' @param variables Para chi cuadrado y Fisher: vector con los nombres de las
+#'   dos variables, por ejemplo `c("anemia", "sexo")`. Para la t de Student:
+#'   nombre de la variable numérica, por ejemplo `"hemoglobina"`. Si se omite,
+#'   se usa un texto general.
+#' @param grupos Solo para la t de Student: vector con los nombres de los dos
+#'   grupos, por ejemplo `c("mujeres", "hombres")`. Si se omite, se toman de
+#'   los niveles del factor.
 #' @param alfa Nivel de significancia. Por defecto, 0,05.
 #' @param idioma `"es"` o `"en"`.
 #' @export
@@ -83,16 +37,30 @@ redactar.htest <- function(x, variables = NULL, alfa = 0.05,
 #'
 #' fisher <- fisher.test(matrix(c(12, 3, 5, 10), nrow = 2))
 #' redactar(fisher, variables = c("anemia", "sexo"))
-redactar.htest <- function(x, variables = NULL, alfa = 0.05,
+#'
+#' t_hb <- t.test(c(12.1, 11.5, 13.2, 12.8, 11.9, 12.4),
+#'                c(10.8, 11.2, 10.5, 11.9, 10.9, 11.1))
+#' redactar(t_hb, variables = "hemoglobina", grupos = c("varones", "mujeres"))
+redactar.htest <- function(x, variables = NULL, grupos = NULL, alfa = 0.05,
                            idioma = c("es", "en"), ...) {
   idioma <- match.arg(idioma)
 
-  es_chi    <- grepl("Chi-squared", x$method, fixed = TRUE)
-  es_fisher <- grepl("Fisher's Exact Test", x$method, fixed = TRUE)
-  if (!es_chi && !es_fisher) {
-    stop("Por ahora redactar() solo admite chi cuadrado y la prueba exacta de Fisher.",
+  if (grepl("Chi-squared", x$method, fixed = TRUE) ||
+      grepl("Fisher's Exact Test", x$method, fixed = TRUE)) {
+    redactar_asociacion(x, variables, alfa, idioma)
+  } else if (grepl("Two Sample t-test", x$method, fixed = TRUE)) {
+    redactar_t(x, variables, grupos, alfa, idioma)
+  } else {
+    stop("Por ahora redactar() solo admite chi cuadrado, la prueba exacta ",
+         "de Fisher y la t de Student para dos muestras independientes.",
          call. = FALSE)
   }
+}
+
+#' Redactar chi cuadrado o Fisher
+#' @noRd
+redactar_asociacion <- function(x, variables, alfa, idioma) {
+  es_chi <- grepl("Chi-squared", x$method, fixed = TRUE)
 
   if (is.null(variables)) {
     vars <- if (idioma == "es") "las variables" else "the variables"
@@ -122,22 +90,73 @@ redactar.htest <- function(x, variables = NULL, alfa = 0.05,
     }
   }
 
-  significativa <- x$p.value < alfa
-  inicio <- if (idioma == "es") {
-    if (significativa) {
-      "Se encontr\u00f3 una asociaci\u00f3n estad\u00edsticamente significativa entre "
-    } else {
-      "No se encontr\u00f3 una asociaci\u00f3n estad\u00edsticamente significativa entre "
-    }
-  } else {
-    if (significativa) {
-      "A statistically significant association was found between "
-    } else {
-      "No statistically significant association was found between "
-    }
-  }
-
-  paste0(inicio, vars, " (", estadistico, ").")
+  inicio <- frase_inicio(x$p.value < alfa, "asociacion", idioma)
+  entre  <- if (idioma == "es") " entre " else " between "
+  paste0(inicio, entre, vars, " (", estadistico, ").")
 }
 
+#' Redactar la t de Student para dos muestras independientes
+#' @noRd
+redactar_t <- function(x, variables, grupos, alfa, idioma) {
+  if (!is.null(variables) && length(variables) != 1) {
+    stop("Para la t de Student, `variables` debe ser un solo nombre.", call. = FALSE)
+  }
 
+  medias <- unname(x$estimate)
+  if (is.null(grupos)) {
+    grupos <- sub("^mean in group ", "", names(x$estimate))
+    if (any(grepl("^mean of ", grupos))) {
+      grupos <- if (idioma == "es") c("el grupo 1", "el grupo 2") else c("group 1", "group 2")
+    }
+  } else if (length(grupos) != 2) {
+    stop("`grupos` debe tener dos nombres.", call. = FALSE)
+  }
+
+  sep   <- if (idioma == "es") "; " else ", "
+  gl    <- unname(x$parameter)
+  gl    <- if (gl == round(gl)) as.character(gl) else formatear_numero(gl, 1, idioma)
+  t_val <- formatear_numero(unname(x$statistic), 2, idioma)
+  p     <- formatear_p(x$p.value, idioma = idioma)
+  nivel <- round(100 * attr(x$conf.int, "conf.level"))
+  ic    <- formatear_ic(x$conf.int[1], x$conf.int[2], nivel = nivel, idioma = idioma)
+  m1    <- formatear_numero(medias[1], 2, idioma)
+  m2    <- formatear_numero(medias[2], 2, idioma)
+  dif   <- formatear_numero(medias[1] - medias[2], 2, idioma)
+
+  if (idioma == "es") {
+    medias_txt <- paste0("medias: ", m1, " frente a ", m2)
+    dif_txt    <- paste0("diferencia = ", dif)
+    en_var     <- if (is.null(variables)) "" else paste0(" en ", variables)
+    entre      <- paste0(" entre ", grupos[1], " y ", grupos[2])
+  } else {
+    medias_txt <- paste0("means: ", m1, " vs. ", m2)
+    dif_txt    <- paste0("difference = ", dif)
+    en_var     <- if (is.null(variables)) "" else paste0(" in ", variables)
+    entre      <- paste0(" between ", grupos[1], " and ", grupos[2])
+  }
+
+  estadistico <- paste0(medias_txt, sep, dif_txt, sep, ic, sep,
+                        "t(", gl, ") = ", t_val, sep, p)
+  inicio <- frase_inicio(x$p.value < alfa, "diferencia", idioma)
+  paste0(inicio, en_var, entre, " (", estadistico, ").")
+}
+
+#' Frase inicial según significancia y tipo de resultado
+#' @noRd
+frase_inicio <- function(significativa, tipo, idioma) {
+  if (idioma == "es") {
+    objeto <- if (tipo == "asociacion") {
+      "una asociaci\u00f3n estad\u00edsticamente significativa"
+    } else {
+      "una diferencia estad\u00edsticamente significativa"
+    }
+    paste(if (significativa) "Se encontr\u00f3" else "No se encontr\u00f3", objeto)
+  } else {
+    objeto <- if (tipo == "asociacion") "association" else "difference"
+    if (significativa) {
+      paste("A statistically significant", objeto, "was found")
+    } else {
+      paste("No statistically significant", objeto, "was found")
+    }
+  }
+}
