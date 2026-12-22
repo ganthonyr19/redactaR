@@ -50,6 +50,17 @@ redactar(t_hb, variables = "hemoglobina", grupos = c("varones", "mujeres"))
 #> [1] "Se encontró una diferencia estadísticamente significativa en hemoglobina entre varones y mujeres (medias: 12,32 frente a 11,07; diferencia = 1,25; IC95%: 0,53 a 1,97; t(9,4) = 3,93; p = 0,003)."
 ```
 
+La U de Mann-Whitney redacta la mediana y el RIC de cada grupo cuando le
+pasas los datos en `muestras`:
+
+``` r
+hb_v <- c(12.1, 11.5, 13.2, 12.8, 11.9, 12.4)
+hb_m <- c(10.8, 11.2, 10.5, 11.8, 10.9, 11.1)
+redactar(wilcox.test(hb_v, hb_m), variables = "hemoglobina",
+         muestras = list(varones = hb_v, mujeres = hb_m))
+#> [1] "Se encontró una diferencia estadísticamente significativa en hemoglobina entre varones y mujeres (medianas: 12,25 [RIC: 11,95 a 12,70] frente a 11,00 [RIC: 10,83 a 11,17]; U = 35; p = 0,004)."
+```
+
 Y en inglés:
 
 ``` r
@@ -76,7 +87,7 @@ formatear_ic(1.234, 2.456)
 | Exacta de Fisher                           | Disponible   |
 | t de Student (dos grupos independientes)   | Disponible   |
 | t de Student pareada                       | Próximamente |
-| U de Mann-Whitney                          | Próximamente |
+| U de Mann-Whitney                          | Disponible   |
 | ANOVA y Kruskal-Wallis                     | Próximamente |
 | Correlación de Pearson y Spearman          | Próximamente |
 | Regresión logística (OR) y de Poisson (RP) | Próximamente |

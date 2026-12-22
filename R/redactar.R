@@ -138,19 +138,15 @@ redactar_t <- function(x, variables, grupos, alfa, idioma) {
   if (idioma == "es") {
     medias_txt <- paste0("medias: ", m1, " frente a ", m2)
     dif_txt    <- paste0("diferencia = ", dif)
-    en_var     <- if (is.null(variables)) "" else paste0(" en ", variables)
-    entre      <- paste0(" entre ", grupos[1], " y ", grupos[2])
   } else {
     medias_txt <- paste0("means: ", m1, " vs. ", m2)
     dif_txt    <- paste0("difference = ", dif)
-    en_var     <- if (is.null(variables)) "" else paste0(" in ", variables)
-    entre      <- paste0(" between ", grupos[1], " and ", grupos[2])
   }
 
   estadistico <- paste0(medias_txt, sep, dif_txt, sep, ic, sep,
                         "t(", gl, ") = ", t_val, sep, p)
   inicio <- frase_inicio(x$p.value < alfa, "diferencia", idioma)
-  paste0(inicio, en_var, entre, " (", estadistico, ").")
+  paste0(inicio, frase_grupos(variables, grupos, idioma), " (", estadistico, ").")
 }
 
 #' Frase inicial según significancia y tipo de resultado
@@ -220,16 +216,21 @@ redactar_mw <- function(x, variables, grupos, muestras, alfa, idioma) {
     estadistico <- paste0(medianas_txt, sep, estadistico)
   }
 
-  if (idioma == "es") {
-    en_var <- if (is.null(variables)) "" else paste0(" en ", variables)
-    entre  <- paste0(" entre ", grupos[1], " y ", grupos[2])
-  } else {
-    en_var <- if (is.null(variables)) "" else paste0(" in ", variables)
-    entre  <- paste0(" between ", grupos[1], " and ", grupos[2])
-  }
-
   inicio <- frase_inicio(x$p.value < alfa, "diferencia", idioma)
-  paste0(inicio, en_var, entre, " (", estadistico, ").")
+  paste0(inicio, frase_grupos(variables, grupos, idioma), " (", estadistico, ").")
 }
 
-
+#' Texto de variable y grupos comparados
+#'
+#' Arma " en hemoglobina entre varones y mujeres" (o su versión en inglés).
+#' Lo usan las pruebas que comparan dos grupos.
+#' @noRd
+frase_grupos <- function(variables, grupos, idioma) {
+  if (idioma == "es") {
+    en_var <- if (is.null(variables)) "" else paste0(" en ", variables)
+    paste0(en_var, " entre ", grupos[1], " y ", grupos[2])
+  } else {
+    en_var <- if (is.null(variables)) "" else paste0(" in ", variables)
+    paste0(en_var, " between ", grupos[1], " and ", grupos[2])
+  }
+}

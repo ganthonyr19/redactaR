@@ -59,6 +59,16 @@ t_hb <- t.test(c(12.1, 11.5, 13.2, 12.8, 11.9, 12.4),
 redactar(t_hb, variables = "hemoglobina", grupos = c("varones", "mujeres"))
 ```
 
+La U de Mann-Whitney redacta la mediana y el RIC de cada grupo cuando le
+pasas los datos en `muestras`:
+
+```{r ejemplo-mw}
+hb_v <- c(12.1, 11.5, 13.2, 12.8, 11.9, 12.4)
+hb_m <- c(10.8, 11.2, 10.5, 11.8, 10.9, 11.1)
+redactar(wilcox.test(hb_v, hb_m), variables = "hemoglobina",
+         muestras = list(varones = hb_v, mujeres = hb_m))
+```
+
 Y en inglés:
 
 ```{r ejemplo-ingles}
@@ -82,7 +92,7 @@ formatear_ic(1.234, 2.456)
 | Exacta de Fisher | Disponible |
 | t de Student (dos grupos independientes) | Disponible |
 | t de Student pareada | Próximamente |
-| U de Mann-Whitney | Próximamente |
+| U de Mann-Whitney | Disponible |
 | ANOVA y Kruskal-Wallis | Próximamente |
 | Correlación de Pearson y Spearman | Próximamente |
 | Regresión logística (OR) y de Poisson (RP) | Próximamente |
