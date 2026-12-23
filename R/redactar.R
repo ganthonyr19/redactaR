@@ -20,8 +20,8 @@ redactar.default <- function(x, ...) {
 }
 
 #' @rdname redactar
-#' @param variables Para chi cuadrado y Fisher: vector con los nombres de las
-#'   dos variables, por ejemplo `c("anemia", "sexo")`. Para la t de Student:
+#' @param variables Para chi cuadrado, Fisher y correlaciones: vector con los
+#'   nombres de las dos variables, por ejemplo `c("anemia", "sexo")`. Para la t de Student:
 #'   nombre de la variable numérica, por ejemplo `"hemoglobina"`. Si se omite,
 #'   se usa un texto general.
 #' @param grupos Para las pruebas que comparan dos grupos o dos mediciones:
@@ -75,10 +75,13 @@ redactar.htest <- function(x, variables = NULL, grupos = NULL, muestras = NULL,
     redactar_mw(x, variables, grupos, muestras, alfa, idioma)
   } else if (grepl("Kruskal-Wallis", x$method, fixed = TRUE)) {
     redactar_kw(x, variables, grupos, muestras, alfa, idioma)
+  } else if (grepl("correlation", x$method, fixed = TRUE)) {
+    redactar_cor(x, variables, alfa, idioma)
   } else {
     stop("Por ahora redactar() solo admite chi cuadrado, la prueba exacta ",
          "de Fisher, la t de Student (independiente o pareada), la U de ",
-         "Mann-Whitney, la prueba de Wilcoxon pareada y Kruskal-Wallis.",
+         "Mann-Whitney, la prueba de Wilcoxon pareada, Kruskal-Wallis y ",
+         "las correlaciones de Pearson, Spearman y Kendall.",
          call. = FALSE)
   }
 }
