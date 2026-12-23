@@ -135,7 +135,8 @@ w_par   <- wilcox.test(antes, despues, paired = TRUE)
 test_that("redacta la t pareada con medias", {
   expect_equal(
     redactar(t_par, variables = "hemoglobina",
-             muestras = list(antes = antes, "despu\u00e9s" = despues)),
+             grupos = c("antes", "despu\u00e9s"),
+             muestras = list(antes, despues)),
     "Se encontr\u00f3 una diferencia estad\u00edsticamente significativa en hemoglobina entre antes y despu\u00e9s (medias: 11,05 frente a 11,97; diferencia media = -0,92; IC95%: -1,25 a -0,58; t(5) = -7,04; p < 0,001)."
   )
 })
@@ -151,7 +152,8 @@ test_that("redacta la t pareada en ingl\u00e9s y sin muestras", {
 test_that("redacta Wilcoxon pareada con medianas", {
   expect_equal(
     redactar(w_par, variables = "hemoglobina",
-             muestras = list(antes = antes, "despu\u00e9s" = despues)),
+             grupos = c("antes", "despu\u00e9s"),
+             muestras = list(antes, despues)),
     "Se encontr\u00f3 una diferencia estad\u00edsticamente significativa en hemoglobina entre antes y despu\u00e9s (medianas: 11,00 [RIC: 10,83 a 11,17] frente a 12,05 [RIC: 11,50 a 12,45]; V = 0; p = 0,031)."
   )
 })
