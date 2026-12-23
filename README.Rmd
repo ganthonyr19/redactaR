@@ -55,14 +55,16 @@ tabla_2 <- tbl_summary(
 redactar(x = tabla_2, numero = 2, grupo = "el grupo de estudio")
 ```
 
-Y con `exportar_word()` llevas la tabla y su párrafo a Word:
+Y con `exportar_word()` llevas el párrafo, el título y la tabla a Word, con
+formato de tesis (Arial 11, interlineado 1,5, texto justificado y tabla en
+Arial 9):
 
 ```r
 exportar_word(
   archivo = "resultados.docx",
-  "Tabla 2. Características según el grupo de estudio",     # texto
-  tabla_2,                                                  # tabla
-  redactar(x = tabla_2, numero = 2, grupo = "el grupo de estudio")  # párrafo
+  redactar(x = tabla_2, numero = 2, grupo = "el grupo de estudio"),  # párrafo
+  titulo(texto = "Tabla 2. Características según el grupo de estudio"), # título
+  tabla_2                                                               # tabla
 )
 ```
 

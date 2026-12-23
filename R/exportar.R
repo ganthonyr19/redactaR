@@ -2,16 +2,25 @@
 #'
 #' Crea un documento de Word (.docx) con los elementos que le pases, en el
 #' mismo orden: los textos (por ejemplo, lo que devuelve [redactar()]) se
-#' agregan como párrafos y las tablas como tablas de Word editables.
+#' agregan como párrafos, los títulos creados con [titulo()] se centran
+#' encima de la tabla que les sigue y las tablas se agregan como tablas de
+#' Word editables.
 #'
 #' Acepta como tablas: objetos de gtsummary (`tbl_summary()`,
 #' `tbl_regression()`, etc.), objetos de flextable y data frames. Para las
 #' tablas de gtsummary se necesita tener instalado ese paquete.
 #'
+#' Por defecto, el documento usa el formato de [formato_word()]: párrafos en
+#' Arial 11 con interlineado 1,5 y justificados, y tablas en Arial 9 con
+#' notas al pie en Arial 8 en una sola línea.
+#'
 #' @param archivo Ruta del archivo .docx que se va a crear, por ejemplo
 #'   `"resultados.docx"`.
-#' @param ... Elementos del documento, en orden: textos, tablas de gtsummary,
-#'   tablas de flextable o data frames.
+#' @param ... Elementos del documento, en orden: textos, títulos creados con
+#'   [titulo()], tablas de gtsummary, tablas de flextable o data frames.
+#' @param formato Formato del documento, creado con [formato_word()]. Con
+#'   `NULL`, los textos usan el estilo normal de Word y las tablas se
+#'   exportan sin cambios.
 #' @param agregar Si `TRUE` y el archivo ya existe, agrega los elementos al
 #'   final de ese documento en lugar de crear uno nuevo. Por defecto `FALSE`.
 #' @param plantilla Ruta opcional de un .docx cuyo formato (estilos, márgenes)
@@ -23,16 +32,26 @@
 #' @export
 #' @examples
 #' archivo <- tempfile(fileext = ".docx")
-#' prueba  <- chisq.test(matrix(c(30, 10, 15, 25), nrow = 2))
+#' prueba  <- chisq.test(x = matrix(data = c(30, 10, 15, 25), nrow = 2))
 #' tabla   <- data.frame(Grupo = c("A", "B"), n = c(40, 40))
 #'
 #' exportar_word(
-#'   archivo,
-#'   "Tabla 1. Participantes por grupo",
-#'   tabla,
-#'   redactar(prueba, variables = c("anemia", "sexo"))
+#'   archivo = archivo,
+#'   redactar(x = prueba, variables = c("anemia", "sexo")),  # parrafo
+#'   titulo(texto = "Tabla 1. Participantes por grupo"),     # titulo
+#'   tabla                                                    # tabla
 #' )
-exportar_word <- function(archivo, ..., agregar = FALSE, plantilla = NULL,
+#'
+#' # Con otro formato
+#' exportar_word(
+#'   archivo = archivo,
+#'   titulo(texto = "Tabla 1. Participantes por grupo"),
+#'   tabla,
+#'   formato = formato_word(fuente = "Times New Roman", tamano_texto = 12),
+#'   sobrescribir = TRUE
+#' )
+exportar_word <- function(archivo, ..., formato = formato_word(),
+                          agregar = FALSE, plantilla = NULL,
                           sobrescribir = FALSE) {
   elementos <- list(...)
   if (length(elementos) == 0) {
@@ -41,6 +60,10 @@ exportar_word <- function(archivo, ..., agregar = FALSE, plantilla = NULL,
   }
   if (!grepl("\\.docx$", archivo, ignore.case = TRUE)) {
     stop("`archivo` debe terminar en .docx.", call. = FALSE)
+  }
+  if (!is.null(formato) && !inherits(formato, "formato_word")) {
+    stop("`formato` debe crearse con formato_word() o ser NULL.",
+         call. = FALSE)
   }
 
   existe <- file.exists(archivo)
@@ -56,19 +79,103 @@ exportar_word <- function(archivo, ..., agregar = FALSE, plantilla = NULL,
   }
 
   for (elemento in elementos) {
-    doc <- agregar_elemento(doc, elemento)
+    doc <- agregar_elemento(doc, elemento, formato)
   }
 
   print(doc, target = archivo)
   invisible(archivo)
 }
 
-#' Agregar un elemento (texto o tabla) al documento
+#' Título de una tabla para exportar_word()
+#'
+#' Marca un texto como título de tabla. En [exportar_word()], el título se
+#' escribe centrado, sin negrita y unido a la tabla que le sigue (no se
+#' separan entre páginas).
+#'
+#' @param texto Texto del título, por ejemplo
+#'   `"Tabla 1. Características de los participantes"`.
+#'
+#' @return El texto, marcado como título.
+#' @export
+#' @examples
+#' titulo(texto = "Tabla 1. Edad de los participantes")
+titulo <- function(texto) {
+  if (!is.character(texto) || length(texto) != 1) {
+    stop("`texto` debe ser un solo texto.", call. = FALSE)
+  }
+  structure(texto, class = c("titulo_word", "character"))
+}
+
+#' @export
+print.titulo_word <- function(x, ...) {
+  cat("T\u00edtulo:", unclass(x), "\n")
+  invisible(x)
+}
+
+#' Formato del documento de Word
+#'
+#' Define el formato que [exportar_word()] aplica a los párrafos, los títulos
+#' y las tablas. Los valores por defecto siguen el formato habitual de las
+#' tesis: Arial 11, interlineado 1,5 y texto justificado.
+#'
+#' @param fuente Fuente de todo el documento. Por defecto, `"Arial"`.
+#' @param tamano_texto Tamaño de los párrafos y títulos, en puntos. Por
+#'   defecto, 11.
+#' @param interlineado Interlineado de los párrafos. Por defecto, 1,5.
+#' @param alineacion Alineación de los párrafos: `"justificado"` (por
+#'   defecto), `"izquierda"`, `"centro"` o `"derecha"`.
+#' @param tamano_tabla Tamaño del contenido de las tablas, en puntos. Por
+#'   defecto, 9.
+#' @param tamano_notas Tamaño de las notas al pie de las tablas, en puntos.
+#'   Por defecto, 8.
+#' @param alto_fila Alto mínimo de las filas de las tablas, en centímetros.
+#'   Si el contenido de una celda necesita más de una línea, la fila crece.
+#'   Por defecto, 0,5.
+#' @param notas_una_linea Si `TRUE` (por defecto), las notas al pie de las
+#'   tablas se escriben en una sola línea, separadas por punto y coma.
+#'
+#' @return Un objeto de clase `formato_word` para el argumento `formato` de
+#'   [exportar_word()].
+#' @export
+#' @examples
+#' formato_word()
+#' formato_word(fuente = "Times New Roman", tamano_texto = 12, interlineado = 2)
+formato_word <- function(fuente = "Arial", tamano_texto = 11, interlineado = 1.5,
+                         alineacion = c("justificado", "izquierda", "centro",
+                                        "derecha"),
+                         tamano_tabla = 9, tamano_notas = 8, alto_fila = 0.5,
+                         notas_una_linea = TRUE) {
+  alineacion <- match.arg(alineacion)
+  structure(
+    list(fuente = fuente, tamano_texto = tamano_texto,
+         interlineado = interlineado, alineacion = alineacion,
+         tamano_tabla = tamano_tabla, tamano_notas = tamano_notas,
+         alto_fila = alto_fila, notas_una_linea = notas_una_linea),
+    class = "formato_word"
+  )
+}
+
+#' @export
+print.formato_word <- function(x, ...) {
+  cat("Formato de Word\n")
+  cat("  P\u00e1rrafos:", x$fuente, x$tamano_texto, "| interlineado",
+      x$interlineado, "|", x$alineacion, "\n")
+  cat("  Tablas:", x$fuente, x$tamano_tabla, "| notas", x$tamano_notas,
+      "| alto de fila", x$alto_fila, "cm\n")
+  cat("  Notas en una l\u00ednea:", if (x$notas_una_linea) "s\u00ed" else "no", "\n")
+  invisible(x)
+}
+
+#' Agregar un elemento (texto, título o tabla) al documento
 #' @noRd
-agregar_elemento <- function(doc, elemento) {
+agregar_elemento <- function(doc, elemento, formato = NULL) {
+  if (inherits(elemento, "titulo_word")) {
+    return(agregar_parrafo(doc, unclass(elemento), formato, titulo = TRUE))
+  }
+
   if (is.character(elemento)) {
     for (parrafo in elemento) {
-      doc <- officer::body_add_par(doc, parrafo)
+      doc <- agregar_parrafo(doc, parrafo, formato)
     }
     return(doc)
   }
@@ -84,12 +191,105 @@ agregar_elemento <- function(doc, elemento) {
   }
 
   if (inherits(elemento, "flextable")) {
+    if (!is.null(formato)) {
+      elemento <- formatear_tabla(elemento, formato)
+    }
     doc <- flextable::body_add_flextable(doc, elemento)
     return(officer::body_add_par(doc, ""))
   }
 
   stop("exportar_word() no sabe exportar objetos de clase ",
        paste(class(elemento), collapse = "/"),
-       ". Usa textos, tablas de gtsummary, flextable o data frames.",
+       ". Usa textos, t\u00edtulos, tablas de gtsummary, flextable o data frames.",
        call. = FALSE)
+}
+
+#' Agregar un párrafo o un título con el formato elegido
+#' @noRd
+agregar_parrafo <- function(doc, texto, formato, titulo = FALSE) {
+  if (is.null(formato)) {
+    return(officer::body_add_par(doc, texto))
+  }
+  alineaciones <- c(justificado = "justify", izquierda = "left",
+                    centro = "center", derecha = "right")
+  letra <- officer::fp_text_lite(font.family = formato$fuente,
+                                 font.size = formato$tamano_texto,
+                                 bold = FALSE)
+  if (titulo) {
+    parrafo <- officer::fp_par(text.align = "center", line_spacing = 1,
+                               padding.top = 0, padding.bottom = 0,
+                               keep_with_next = TRUE)
+  } else {
+    parrafo <- officer::fp_par(text.align = alineaciones[[formato$alineacion]],
+                               line_spacing = formato$interlineado,
+                               padding.top = 0,
+                               padding.bottom = formato$tamano_texto)
+  }
+  officer::body_add_fpar(doc, officer::fpar(officer::ftext(texto, letra),
+                                            fp_p = parrafo))
+}
+
+#' Dar formato a una tabla de flextable
+#' @noRd
+formatear_tabla <- function(ft, formato) {
+  if (formato$notas_una_linea) {
+    ft <- notas_en_una_linea(ft)
+  }
+  ft <- flextable::font(ft, fontname = formato$fuente, part = "all")
+  ft <- flextable::fontsize(ft, size = formato$tamano_tabla, part = "header")
+  ft <- flextable::fontsize(ft, size = formato$tamano_tabla, part = "body")
+  ft <- flextable::fontsize(ft, size = formato$tamano_notas, part = "footer")
+  ft <- flextable::padding(ft, padding.top = 0, padding.bottom = 0,
+                           part = "all")
+  ft <- flextable::line_spacing(ft, space = 1, part = "all")
+  for (parte in c("header", "body")) {
+    if (flextable::nrow_part(ft, parte) > 0) {
+      ft <- flextable::height(ft, height = formato$alto_fila, part = parte,
+                              unit = "cm")
+      ft <- flextable::hrule(ft, rule = "atleast", part = parte)
+    }
+  }
+  if (flextable::nrow_part(ft, "footer") > 0) {
+    ft <- flextable::hrule(ft, rule = "auto", part = "footer")
+  }
+  ft
+}
+
+#' Unir las notas al pie de una tabla en una sola línea
+#'
+#' Cada nota conserva su superíndice y se separa de la siguiente con punto y
+#' coma: "1n (%); Mediana (Q1, Q3); 2Prueba exacta de Fisher".
+#' @noRd
+notas_en_una_linea <- function(ft) {
+  if (flextable::nrow_part(ft, "footer") < 2) {
+    return(ft)
+  }
+  trozos <- flextable::information_data_chunk(ft)
+  trozos <- trozos[trozos$.part == "footer" &
+                     trozos$.col_id == ft$col_keys[1] &
+                     !is.na(trozos$txt) & trozos$txt != "", ]
+  if (nrow(trozos) == 0) {
+    return(ft)
+  }
+
+  partes <- list()
+  for (fila in unique(trozos$.row_id)) {
+    de_fila <- trozos[trozos$.row_id == fila, ]
+    if (length(partes) > 0) {
+      partes <- c(partes, list(flextable::as_chunk("; ")))
+    }
+    for (k in seq_len(nrow(de_fila))) {
+      txt <- de_fila$txt[k]
+      if (identical(de_fila$vertical.align[k], "superscript")) {
+        partes <- c(partes, list(flextable::as_sup(txt)))
+      } else {
+        partes <- c(partes, list(flextable::as_chunk(txt)))
+      }
+    }
+  }
+
+  ft <- flextable::delete_part(ft, part = "footer")
+  flextable::add_footer_lines(
+    ft, values = flextable::as_paragraph(list_values = partes)
+  )
 }

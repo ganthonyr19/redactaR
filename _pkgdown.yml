@@ -43,6 +43,8 @@ reference:
 - title: Exportar
   contents:
   - exportar_word
+  - titulo
+  - formato_word
 - title: Formato
   contents:
   - starts_with("formatear_")

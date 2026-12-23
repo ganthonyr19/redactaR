@@ -7,6 +7,7 @@
 exportar_word(
   archivo,
   ...,
+  formato = formato_word(),
   agregar = FALSE,
   plantilla = NULL,
   sobrescribir = FALSE
@@ -16,8 +17,12 @@ exportar_word(
 \item{archivo}{Ruta del archivo .docx que se va a crear, por ejemplo
 \code{"resultados.docx"}.}
 
-\item{...}{Elementos del documento, en orden: textos, tablas de gtsummary,
-tablas de flextable o data frames.}
+\item{...}{Elementos del documento, en orden: textos, títulos creados con
+\code{\link[=titulo]{titulo()}}, tablas de gtsummary, tablas de flextable o data frames.}
+
+\item{formato}{Formato del documento, creado con \code{\link[=formato_word]{formato_word()}}. Con
+\code{NULL}, los textos usan el estilo normal de Word y las tablas se
+exportan sin cambios.}
 
 \item{agregar}{Si \code{TRUE} y el archivo ya existe, agrega los elementos al
 final de ese documento en lugar de crear uno nuevo. Por defecto \code{FALSE}.}
@@ -34,22 +39,37 @@ La ruta del archivo, de forma invisible.
 \description{
 Crea un documento de Word (.docx) con los elementos que le pases, en el
 mismo orden: los textos (por ejemplo, lo que devuelve \code{\link[=redactar]{redactar()}}) se
-agregan como párrafos y las tablas como tablas de Word editables.
+agregan como párrafos, los títulos creados con \code{\link[=titulo]{titulo()}} se centran
+encima de la tabla que les sigue y las tablas se agregan como tablas de
+Word editables.
 }
 \details{
 Acepta como tablas: objetos de gtsummary (\code{tbl_summary()},
 \code{tbl_regression()}, etc.), objetos de flextable y data frames. Para las
 tablas de gtsummary se necesita tener instalado ese paquete.
+
+Por defecto, el documento usa el formato de \code{\link[=formato_word]{formato_word()}}: párrafos en
+Arial 11 con interlineado 1,5 y justificados, y tablas en Arial 9 con
+notas al pie en Arial 8 en una sola línea.
 }
 \examples{
 archivo <- tempfile(fileext = ".docx")
-prueba  <- chisq.test(matrix(c(30, 10, 15, 25), nrow = 2))
+prueba  <- chisq.test(x = matrix(data = c(30, 10, 15, 25), nrow = 2))
 tabla   <- data.frame(Grupo = c("A", "B"), n = c(40, 40))
 
 exportar_word(
-  archivo,
-  "Tabla 1. Participantes por grupo",
+  archivo = archivo,
+  redactar(x = prueba, variables = c("anemia", "sexo")),  # parrafo
+  titulo(texto = "Tabla 1. Participantes por grupo"),     # titulo
+  tabla                                                    # tabla
+)
+
+# Con otro formato
+exportar_word(
+  archivo = archivo,
+  titulo(texto = "Tabla 1. Participantes por grupo"),
   tabla,
-  redactar(prueba, variables = c("anemia", "sexo"))
+  formato = formato_word(fuente = "Times New Roman", tamano_texto = 12),
+  sobrescribir = TRUE
 )
 }

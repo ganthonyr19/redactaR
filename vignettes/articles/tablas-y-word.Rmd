@@ -53,17 +53,56 @@ Mann-Whitney o Kruskal-Wallis. Si quieres t de Student o ANOVA, indícalo en
 
 ## Exportar a Word
 
-`exportar_word()` crea un documento de Word con textos y tablas (de
-gtsummary, flextable o data frames) en el orden que indiques:
+`exportar_word()` crea un documento de Word con textos, títulos y tablas (de
+gtsummary, flextable o data frames) en el orden que indiques. Después de
+`archivo`, los elementos van sin nombre:
 
 ```r
 exportar_word(
   archivo = "resultados.docx",
-  # Después de `archivo`, los elementos van sin nombre, en el orden en que
-  # aparecerán en el Word:
-  "Tabla 1. Características de los participantes",          # texto
-  tabla,                                                    # tabla
-  redactar(x = tabla, numero = 1, unidad = "pacientes")     # párrafo
+  redactar(x = tabla_2, numero = 2, grupo = "el grupo de estudio"),  # párrafo
+  titulo(texto = "Tabla 2. Características según el grupo de estudio"), # título
+  tabla_2                                                               # tabla
 )
 ```
 
+`titulo()` centra el texto encima de la tabla que le sigue y lo mantiene unido
+a ella. Un texto sin `titulo()` se escribe como párrafo.
+
+### Formato
+
+Por defecto, `exportar_word()` usa `formato_word()`:
+
+| Elemento | Formato |
+|---|---|
+| Párrafos | Arial 11, interlineado 1,5, justificados |
+| Títulos | Arial 11, centrados, sin negrita |
+| Tablas | Arial 9, sin espacio antes ni después, filas de 0,5 cm como mínimo |
+| Notas al pie | Arial 8, en una sola línea separadas por punto y coma |
+
+Puedes cambiar cualquiera de esos valores:
+
+```r
+exportar_word(
+  archivo = "resultados.docx",
+  redactar(x = tabla_2, numero = 2),
+  titulo(texto = "Tabla 2. Características según el grupo de estudio"),
+  tabla_2,
+  formato = formato_word(fuente = "Times New Roman", tamano_texto = 12,
+                         interlineado = 2)
+)
+```
+
+Con `formato = NULL`, los textos usan el estilo normal de Word y las tablas se
+exportan tal como vienen.
+
+### Idioma y decimales de la tabla
+
+Los textos de la tabla («Característica», «Mediana», «p-valor»), la coma
+decimal y el número de decimales los decide gtsummary, no redactaR. Para tener
+la tabla en español y con coma decimal, escribe esto antes de crear tus
+tablas:
+
+```r
+theme_gtsummary_language(language = "es", decimal.mark = ",", big.mark = " ")
+```

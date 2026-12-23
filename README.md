@@ -45,14 +45,16 @@ redactar(x = tabla_2, numero = 2, grupo = "el grupo de estudio")
 #> [1] "La tabla 2 presenta la distribución de las variables según el grupo de estudio. La frecuencia de anemia fue de 70,0% (n = 7) en caso y 20,0% (n = 2) en control, sin diferencias estadísticamente significativas según el grupo de estudio (prueba exacta de Fisher, p = 0,070). La mediana de hemoglobina fue de 11,3 (Q1-Q3: 10,9-11,6) en caso y 13,1 (Q1-Q3: 12,8-13,3) en control, con diferencias estadísticamente significativas según el grupo de estudio (U de Mann-Whitney, p < 0,001)."
 ```
 
-Y con `exportar_word()` llevas la tabla y su párrafo a Word:
+Y con `exportar_word()` llevas el párrafo, el título y la tabla a Word,
+con formato de tesis (Arial 11, interlineado 1,5, texto justificado y
+tabla en Arial 9):
 
 ``` r
 exportar_word(
   archivo = "resultados.docx",
-  "Tabla 2. Características según el grupo de estudio",     # texto
-  tabla_2,                                                  # tabla
-  redactar(x = tabla_2, numero = 2, grupo = "el grupo de estudio")  # párrafo
+  redactar(x = tabla_2, numero = 2, grupo = "el grupo de estudio"),  # párrafo
+  titulo(texto = "Tabla 2. Características según el grupo de estudio"), # título
+  tabla_2                                                               # tabla
 )
 ```
 
