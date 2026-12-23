@@ -61,6 +61,17 @@ redactar(wilcox.test(hb_v, hb_m), variables = "hemoglobina",
 #> [1] "Se encontró una diferencia estadísticamente significativa en hemoglobina entre varones y mujeres (medianas: 12,25 [RIC: 11,95 a 12,70] frente a 11,00 [RIC: 10,83 a 11,17]; U = 35; p = 0,004)."
 ```
 
+Para mediciones repetidas en los mismos pacientes (antes y después), usa
+la t pareada o la prueba de Wilcoxon pareada:
+
+``` r
+antes   <- c(10.8, 11.2, 10.5, 11.8, 10.9, 11.1)
+despues <- c(11.8, 12.5, 11.1, 12.7, 11.4, 12.3)
+redactar(t.test(antes, despues, paired = TRUE), variables = "hemoglobina",
+         muestras = list(antes = antes, "después" = despues))
+#> [1] "Se encontró una diferencia estadísticamente significativa en hemoglobina entre antes y después (medias: 11,05 frente a 11,97; diferencia media = -0,92; IC95%: -1,25 a -0,58; t(5) = -7,04; p < 0,001)."
+```
+
 Y en inglés:
 
 ``` r
@@ -86,7 +97,8 @@ formatear_ic(1.234, 2.456)
 | Chi cuadrado                               | Disponible   |
 | Exacta de Fisher                           | Disponible   |
 | t de Student (dos grupos independientes)   | Disponible   |
-| t de Student pareada                       | Próximamente |
+| t de Student pareada                       | Disponible   |
+| Wilcoxon pareada (rangos con signo)        | Disponible   |
 | U de Mann-Whitney                          | Disponible   |
 | ANOVA y Kruskal-Wallis                     | Próximamente |
 | Correlación de Pearson y Spearman          | Próximamente |
