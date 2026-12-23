@@ -87,6 +87,16 @@ redactar(aov(hb ~ edad, data = datos), variables = "hemoglobina")
 #> [1] "Se encontró una diferencia estadísticamente significativa en hemoglobina entre adolescentes, adultos y adultos mayores (medias: 11,05, 12,32 y 13,47; F(2, 15) = 33,24; p < 0,001; η² = 0,82)."
 ```
 
+Las correlaciones de Pearson, Spearman y Kendall incluyen el sentido y
+la fuerza de la relación (umbrales de Cohen, 1988):
+
+``` r
+edad <- c(18, 22, 25, 30, 34, 38, 42, 47, 51, 55)
+hb   <- c(11.2, 11.0, 11.8, 12.1, 11.9, 12.6, 12.4, 13.1, 12.9, 13.5)
+redactar(cor.test(edad, hb), variables = c("edad", "hemoglobina"))
+#> [1] "Se encontró una correlación positiva fuerte y estadísticamente significativa entre edad y hemoglobina (r = 0,96; IC95%: 0,82 a 0,99; p < 0,001)."
+```
+
 Y en inglés:
 
 ``` r
@@ -118,7 +128,7 @@ formatear_ic(1.234, 2.456)
 | ANOVA de un factor                         | Disponible   |
 | Kruskal-Wallis                             | Disponible   |
 | Comparaciones post hoc (Tukey, Dunn)       | Próximamente |
-| Correlación de Pearson y Spearman          | Próximamente |
+| Correlación de Pearson, Spearman y Kendall | Disponible   |
 | Regresión logística (OR) y de Poisson (RP) | Próximamente |
 
 ## English
