@@ -28,14 +28,17 @@ dos variables, por ejemplo \code{c("anemia", "sexo")}. Para la t de Student:
 nombre de la variable numérica, por ejemplo \code{"hemoglobina"}. Si se omite,
 se usa un texto general.}
 
-\item{grupos}{Solo para la t de Student: vector con los nombres de los dos
-grupos, por ejemplo \code{c("mujeres", "hombres")}. Si se omite, se toman de
-los niveles del factor.}
+\item{grupos}{Para las pruebas que comparan dos grupos o dos mediciones:
+vector con sus nombres, por ejemplo \code{c("mujeres", "hombres")} o
+\code{c("antes", "después")}. Si se omite, se toman de \code{muestras} o de los
+niveles del factor.}
 
-\item{muestras}{Solo para la U de Mann-Whitney: lista con los dos vectores
-de datos, en el mismo orden que en la prueba, por ejemplo
-\code{list(varones = hb_v, mujeres = hb_m)}. Se usa para redactar la mediana
-y el RIC de cada grupo; si la lista tiene nombres, se usan como \code{grupos}.}
+\item{muestras}{Para la U de Mann-Whitney y las pruebas pareadas: lista
+con los dos vectores de datos, en el mismo orden que en la prueba, por
+ejemplo \code{list(varones = hb_v, mujeres = hb_m)} o
+\code{list(antes = hb_0, despues = hb_1)}. Se usa para redactar las medias (t
+pareada) o las medianas y el RIC (Mann-Whitney y Wilcoxon); si la lista
+tiene nombres, se usan como \code{grupos}.}
 
 \item{alfa}{Nivel de significancia. Por defecto, 0,05.}
 
@@ -64,4 +67,9 @@ hb_v <- c(12.1, 11.5, 13.2, 12.8, 11.9, 12.4)
 hb_m <- c(10.8, 11.2, 10.5, 11.8, 10.9, 11.1)
 redactar(wilcox.test(hb_v, hb_m), variables = "hemoglobina",
          muestras = list(varones = hb_v, mujeres = hb_m))
+
+antes   <- c(10.8, 11.2, 10.5, 11.8, 10.9, 11.1)
+despues <- c(11.8, 12.5, 11.1, 12.7, 11.4, 12.3)
+redactar(t.test(antes, despues, paired = TRUE), variables = "hemoglobina",
+         muestras = list(antes = antes, despues = despues))
 }
