@@ -69,6 +69,16 @@ redactar(wilcox.test(hb_v, hb_m), variables = "hemoglobina",
          muestras = list(varones = hb_v, mujeres = hb_m))
 ```
 
+Para mediciones repetidas en los mismos pacientes (antes y después), usa la t
+pareada o la prueba de Wilcoxon pareada:
+
+```{r ejemplo-pareada}
+antes   <- c(10.8, 11.2, 10.5, 11.8, 10.9, 11.1)
+despues <- c(11.8, 12.5, 11.1, 12.7, 11.4, 12.3)
+redactar(t.test(antes, despues, paired = TRUE), variables = "hemoglobina",
+         muestras = list(antes = antes, "después" = despues))
+```
+
 Y en inglés:
 
 ```{r ejemplo-ingles}
@@ -91,7 +101,8 @@ formatear_ic(1.234, 2.456)
 | Chi cuadrado | Disponible |
 | Exacta de Fisher | Disponible |
 | t de Student (dos grupos independientes) | Disponible |
-| t de Student pareada | Próximamente |
+| t de Student pareada | Disponible |
+| Wilcoxon pareada (rangos con signo) | Disponible |
 | U de Mann-Whitney | Disponible |
 | ANOVA y Kruskal-Wallis | Próximamente |
 | Correlación de Pearson y Spearman | Próximamente |
