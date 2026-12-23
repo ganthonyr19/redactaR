@@ -11,6 +11,7 @@
   etiquetas = NULL,
   medida = NULL,
   robusta = NULL,
+  crudos = FALSE,
   nivel = 95,
   alfa = 0.05,
   idioma = c("es", "en"),
@@ -36,6 +37,9 @@
 \item{robusta}{Si se usa varianza robusta. Por defecto \code{TRUE} para Poisson
 y \code{FALSE} para la logística.}
 
+\item{crudos}{Si se redactan también las medidas crudas junto a las
+ajustadas (por ejemplo, RPc y RPa). Por defecto \code{FALSE}.}
+
 \item{nivel}{Nivel de confianza en porcentaje. Por defecto, 95.}
 
 \item{alfa}{Nivel de significancia. Por defecto, 0,05.}
@@ -54,6 +58,10 @@ regresión de Poisson usa por defecto varianza robusta (sandwich), como se
 recomienda para estimar razones de prevalencia con desenlaces binarios.
 }
 \details{
+Con \code{crudos = TRUE}, cada variable se redacta con su medida cruda (de un
+modelo con esa sola variable) y la ajustada (del modelo completo). Los
+modelos crudos usan las mismas observaciones que el modelo ajustado.
+
 Los intervalos de confianza son de Wald: exp(coeficiente ± z × error
 estándar), con el error estándar robusto cuando \code{robusta = TRUE}.
 }
@@ -68,4 +76,5 @@ datos <- data.frame(
 )
 modelo <- glm(anemia ~ sexo + edad, family = poisson, data = datos)
 redactar(modelo, terminos = "sexo")
+redactar(modelo, terminos = "edad", crudos = TRUE)
 }

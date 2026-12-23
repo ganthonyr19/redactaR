@@ -49,3 +49,37 @@ test_that("rechaza familias, interacciones y variables no soportadas", {
   expect_error(redactar(glm(anemia ~ sexo * edad, family = binomial, data = datos_reg)))
   expect_error(redactar(logistica, terminos = "peso"))
 })
+
+test_that("redacta medidas crudas y ajustadas", {
+  expect_equal(
+    redactar(poisson_m, terminos = "edad", crudos = TRUE),
+    "Se encontr\u00f3 una asociaci\u00f3n estad\u00edsticamente significativa entre edad y anemia, tanto en el an\u00e1lisis crudo (RPc = 0,94; IC95%: 0,90 a 0,98; p = 0,007) como en el ajustado (RPa = 0,94; IC95%: 0,91 a 0,98; p = 0,006)."
+  )
+})
+
+test_that("crudos y ajustados no significativos usan ni... ni...", {
+  expect_match(
+    redactar(poisson_m, terminos = "sexo", crudos = TRUE),
+    "ni en el an\u00e1lisis crudo (RPc = 0,67", fixed = TRUE
+  )
+})
+
+test_that("crudos en ingl\u00e9s", {
+  expect_match(
+    redactar(logistica, terminos = "edad", crudos = TRUE, idioma = "en"),
+    "in both the crude (ORc = 0.92", fixed = TRUE
+  )
+})
+
+test_that("crudos exige un modelo con m\u00e1s de una variable", {
+  expect_error(redactar(glm(anemia ~ edad, family = poisson, data = datos_reg),
+                        crudos = TRUE))
+})
+
+test_that("redacta crudos con variables transformadas", {
+  expect_match(
+    redactar(glm(anemia ~ sexo + log(edad), family = poisson, data = datos_reg),
+             terminos = "log(edad)", crudos = TRUE),
+    "entre log(edad) y anemia", fixed = TRUE
+  )
+})
