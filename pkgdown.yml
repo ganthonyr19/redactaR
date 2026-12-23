@@ -1,0 +1,13 @@
+pandoc: 3.8.3
+pkgdown: 2.2.1
+pkgdown_sha: ~
+articles:
+  articles/idioma-y-formato: idioma-y-formato.html
+  articles/primeros-pasos: primeros-pasos.html
+  articles/pruebas-de-hipotesis: pruebas-de-hipotesis.html
+  articles/regresion: regresion.html
+  articles/tablas-y-word: tablas-y-word.html
+last_built: 2026-12-23T21:07Z
+urls:
+  reference: https://ganthonyr19.github.io/redactaR/reference
+  article: https://ganthonyr19.github.io/redactaR/articles

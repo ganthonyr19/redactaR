@@ -1,0 +1,31 @@
+# Package index
+
+## Redactar resultados
+
+- [`redactar()`](https://ganthonyr19.github.io/redactaR/reference/redactar.md)
+  : Redactar un resultado estadístico
+- [`redactar(`*`<TukeyHSD>`*`)`](https://ganthonyr19.github.io/redactaR/reference/redactar.TukeyHSD.md)
+  : Redactar comparaciones post hoc de Tukey
+- [`redactar(`*`<aov>`*`)`](https://ganthonyr19.github.io/redactaR/reference/redactar.aov.md)
+  : Redactar un ANOVA de un factor
+- [`redactar(`*`<glm>`*`)`](https://ganthonyr19.github.io/redactaR/reference/redactar.glm.md)
+  : Redactar una regresión logística o de Poisson
+- [`redactar(`*`<pairwise.htest>`*`)`](https://ganthonyr19.github.io/redactaR/reference/redactar.pairwise.htest.md)
+  : Redactar comparaciones por pares
+- [`redactar(`*`<tbl_summary>`*`)`](https://ganthonyr19.github.io/redactaR/reference/redactar.tbl_summary.md)
+  [`redactar(`*`<tbl_stack>`*`)`](https://ganthonyr19.github.io/redactaR/reference/redactar.tbl_summary.md)
+  : Redactar una tabla descriptiva de gtsummary
+
+## Exportar
+
+- [`exportar_word()`](https://ganthonyr19.github.io/redactaR/reference/exportar_word.md)
+  : Exportar textos y tablas a Word
+
+## Formato
+
+- [`formatear_ic()`](https://ganthonyr19.github.io/redactaR/reference/formatear_ic.md)
+  : Formatear un intervalo de confianza
+- [`formatear_n()`](https://ganthonyr19.github.io/redactaR/reference/formatear_n.md)
+  : Formatear un conteo con separador de miles
+- [`formatear_p()`](https://ganthonyr19.github.io/redactaR/reference/formatear_p.md)
+  : Formatear un valor p
