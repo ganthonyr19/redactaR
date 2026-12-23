@@ -84,13 +84,13 @@ grupo, F y el tamaño del efecto (η²); Kruskal-Wallis funciona igual que
 Mann-Whitney:
 
 ```{r ejemplo-anova}
-datos <- data.frame(
+datos_edad <- data.frame(
   hb   = c(10.8, 11.2, 10.5, 11.8, 10.9, 11.1,
            12.1, 11.5, 13.2, 12.8, 11.9, 12.4,
            13.0, 13.6, 12.9, 14.1, 13.4, 13.8),
   edad = factor(rep(c("adolescentes", "adultos", "adultos mayores"), each = 6))
 )
-redactar(aov(hb ~ edad, data = datos), variables = "hemoglobina")
+redactar(aov(hb ~ edad, data = datos_edad), variables = "hemoglobina")
 ```
 
 Las correlaciones de Pearson, Spearman y Kendall incluyen el sentido y la
@@ -117,6 +117,20 @@ datos <- data.frame(
 )
 modelo <- glm(anemia ~ sexo + edad, family = poisson, data = datos)
 redactar(modelo, terminos = "edad")
+```
+
+Con `crudos = TRUE` se redactan juntas la medida cruda y la ajustada:
+
+```{r ejemplo-crudos}
+redactar(modelo, terminos = "edad", crudos = TRUE)
+```
+
+Después de un ANOVA o de Kruskal-Wallis, también puedes redactar las
+comparaciones post hoc con `TukeyHSD()`, `pairwise.wilcox.test()` o
+`pairwise.t.test()`:
+
+```{r ejemplo-posthoc}
+redactar(TukeyHSD(aov(hb ~ edad, data = datos_edad)))
 ```
 
 Y en inglés:
@@ -146,10 +160,11 @@ formatear_ic(1.234, 2.456)
 | U de Mann-Whitney | Disponible |
 | ANOVA de un factor | Disponible |
 | Kruskal-Wallis | Disponible |
-| Comparaciones post hoc (Tukey, Dunn) | Próximamente |
+| Post hoc: Tukey y comparaciones por pares (Wilcoxon, t) | Disponible |
+| Post hoc de Dunn | Próximamente |
 | Correlación de Pearson, Spearman y Kendall | Disponible |
 | Regresión logística (OR) y de Poisson (RP) | Disponible |
-| OR/RP crudos y ajustados en una sola oración | Próximamente |
+| OR/RP crudos y ajustados en una sola oración | Disponible |
 
 ## English
 

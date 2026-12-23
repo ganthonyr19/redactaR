@@ -77,13 +77,13 @@ grupo, F y el tamaño del efecto (η²); Kruskal-Wallis funciona igual que
 Mann-Whitney:
 
 ``` r
-datos <- data.frame(
+datos_edad <- data.frame(
   hb   = c(10.8, 11.2, 10.5, 11.8, 10.9, 11.1,
            12.1, 11.5, 13.2, 12.8, 11.9, 12.4,
            13.0, 13.6, 12.9, 14.1, 13.4, 13.8),
   edad = factor(rep(c("adolescentes", "adultos", "adultos mayores"), each = 6))
 )
-redactar(aov(hb ~ edad, data = datos), variables = "hemoglobina")
+redactar(aov(hb ~ edad, data = datos_edad), variables = "hemoglobina")
 #> [1] "Se encontró una diferencia estadísticamente significativa en hemoglobina entre adolescentes, adultos y adultos mayores (medias: 11,05, 12,32 y 13,47; F(2, 15) = 33,24; p < 0,001; η² = 0,82)."
 ```
 
@@ -115,6 +115,22 @@ redactar(modelo, terminos = "edad")
 #> [1] "Se encontró una asociación estadísticamente significativa entre edad y anemia (RP = 0,94; IC95%: 0,91 a 0,98; p = 0,006)."
 ```
 
+Con `crudos = TRUE` se redactan juntas la medida cruda y la ajustada:
+
+``` r
+redactar(modelo, terminos = "edad", crudos = TRUE)
+#> [1] "Se encontró una asociación estadísticamente significativa entre edad y anemia, tanto en el análisis crudo (RPc = 0,94; IC95%: 0,90 a 0,98; p = 0,007) como en el ajustado (RPa = 0,94; IC95%: 0,91 a 0,98; p = 0,006)."
+```
+
+Después de un ANOVA o de Kruskal-Wallis, también puedes redactar las
+comparaciones post hoc con `TukeyHSD()`, `pairwise.wilcox.test()` o
+`pairwise.t.test()`:
+
+``` r
+redactar(TukeyHSD(aov(hb ~ edad, data = datos_edad)))
+#> [1] "Las comparaciones post hoc de Tukey mostraron diferencias estadísticamente significativas entre adultos y adolescentes (diferencia = 1,27; IC95%: 0,50 a 2,04; p = 0,002), entre adultos mayores y adolescentes (diferencia = 2,42; IC95%: 1,65 a 3,19; p < 0,001) y entre adultos mayores y adultos (diferencia = 1,15; IC95%: 0,38 a 1,92; p = 0,004)."
+```
+
 Y en inglés:
 
 ``` r
@@ -135,20 +151,21 @@ formatear_ic(1.234, 2.456)
 
 ## Qué incluye por ahora
 
-| Prueba                                       | Estado       |
-|----------------------------------------------|--------------|
-| Chi cuadrado                                 | Disponible   |
-| Exacta de Fisher                             | Disponible   |
-| t de Student (dos grupos independientes)     | Disponible   |
-| t de Student pareada                         | Disponible   |
-| Wilcoxon pareada (rangos con signo)          | Disponible   |
-| U de Mann-Whitney                            | Disponible   |
-| ANOVA de un factor                           | Disponible   |
-| Kruskal-Wallis                               | Disponible   |
-| Comparaciones post hoc (Tukey, Dunn)         | Próximamente |
-| Correlación de Pearson, Spearman y Kendall   | Disponible   |
-| Regresión logística (OR) y de Poisson (RP)   | Disponible   |
-| OR/RP crudos y ajustados en una sola oración | Próximamente |
+| Prueba                                                  | Estado       |
+|---------------------------------------------------------|--------------|
+| Chi cuadrado                                            | Disponible   |
+| Exacta de Fisher                                        | Disponible   |
+| t de Student (dos grupos independientes)                | Disponible   |
+| t de Student pareada                                    | Disponible   |
+| Wilcoxon pareada (rangos con signo)                     | Disponible   |
+| U de Mann-Whitney                                       | Disponible   |
+| ANOVA de un factor                                      | Disponible   |
+| Kruskal-Wallis                                          | Disponible   |
+| Post hoc: Tukey y comparaciones por pares (Wilcoxon, t) | Disponible   |
+| Post hoc de Dunn                                        | Próximamente |
+| Correlación de Pearson, Spearman y Kendall              | Disponible   |
+| Regresión logística (OR) y de Poisson (RP)              | Disponible   |
+| OR/RP crudos y ajustados en una sola oración            | Disponible   |
 
 ## English
 
