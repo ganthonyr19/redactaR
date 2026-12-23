@@ -133,6 +133,41 @@ comparaciones post hoc con `TukeyHSD()`, `pairwise.wilcox.test()` o
 redactar(TukeyHSD(aov(hb ~ edad, data = datos_edad)))
 ```
 
+## Tablas de gtsummary
+
+Si tus tablas están hechas con gtsummary, `redactar()` escribe el párrafo de
+la tabla completa, con las cifras tomadas de la propia tabla:
+
+```{r ejemplo-tabla, message = FALSE}
+library(gtsummary)
+tabla <- tbl_summary(
+  data.frame(
+    sexo = c(rep("Hombre", 13), rep("Mujer", 7)),
+    edad = c(25, 31, 45, 52, 38, 61, 47, 33, 58, 40,
+             29, 66, 51, 44, 37, 55, 48, 62, 35, 42)
+  ),
+  label = list(sexo ~ "Sexo", edad ~ "Edad"),
+  statistic = list(all_continuous() ~ "{mean} ({sd})")
+)
+redactar(tabla, numero = 1, unidad = "pacientes")
+```
+
+## Exportar a Word
+
+`exportar_word()` crea un documento de Word con textos y tablas (de
+gtsummary, flextable o data frames) en el orden que indiques:
+
+```r
+exportar_word(
+  "resultados.docx",
+  "Tabla 1. Características de los participantes",
+  tabla,
+  redactar(tabla, numero = 1, unidad = "pacientes")
+)
+```
+
+## En inglés
+
 Y en inglés:
 
 ```{r ejemplo-ingles}
@@ -162,6 +197,9 @@ formatear_ic(1.234, 2.456)
 | Kruskal-Wallis | Disponible |
 | Post hoc: Tukey y comparaciones por pares (Wilcoxon, t) | Disponible |
 | Post hoc de Dunn | Próximamente |
+| Párrafo de tablas descriptivas de gtsummary | Disponible |
+| Párrafo de tablas bivariadas y de regresión de gtsummary | Próximamente |
+| Exportar textos y tablas a Word | Disponible |
 | Correlación de Pearson, Spearman y Kendall | Disponible |
 | Regresión logística (OR) y de Poisson (RP) | Disponible |
 | OR/RP crudos y ajustados en una sola oración | Disponible |

@@ -131,6 +131,42 @@ redactar(TukeyHSD(aov(hb ~ edad, data = datos_edad)))
 #> [1] "Las comparaciones post hoc de Tukey mostraron diferencias estadísticamente significativas entre adultos y adolescentes (diferencia = 1,27; IC95%: 0,50 a 2,04; p = 0,002), entre adultos mayores y adolescentes (diferencia = 2,42; IC95%: 1,65 a 3,19; p < 0,001) y entre adultos mayores y adultos (diferencia = 1,15; IC95%: 0,38 a 1,92; p = 0,004)."
 ```
 
+## Tablas de gtsummary
+
+Si tus tablas están hechas con gtsummary, `redactar()` escribe el
+párrafo de la tabla completa, con las cifras tomadas de la propia tabla:
+
+``` r
+library(gtsummary)
+tabla <- tbl_summary(
+  data.frame(
+    sexo = c(rep("Hombre", 13), rep("Mujer", 7)),
+    edad = c(25, 31, 45, 52, 38, 61, 47, 33, 58, 40,
+             29, 66, 51, 44, 37, 55, 48, 62, 35, 42)
+  ),
+  label = list(sexo ~ "Sexo", edad ~ "Edad"),
+  statistic = list(all_continuous() ~ "{mean} ({sd})")
+)
+redactar(tabla, numero = 1, unidad = "pacientes")
+#> [1] "Se analizó a un total de 20 pacientes. La tabla 1 presenta las características de la muestra de estudio. En cuanto a sexo, predominó la categoría hombre (65,0%; n = 13). La media de edad fue de 45,0 (DE = 11,7)."
+```
+
+## Exportar a Word
+
+`exportar_word()` crea un documento de Word con textos y tablas (de
+gtsummary, flextable o data frames) en el orden que indiques:
+
+``` r
+exportar_word(
+  "resultados.docx",
+  "Tabla 1. Características de los participantes",
+  tabla,
+  redactar(tabla, numero = 1, unidad = "pacientes")
+)
+```
+
+## En inglés
+
 Y en inglés:
 
 ``` r
@@ -151,21 +187,24 @@ formatear_ic(1.234, 2.456)
 
 ## Qué incluye por ahora
 
-| Prueba                                                  | Estado       |
-|---------------------------------------------------------|--------------|
-| Chi cuadrado                                            | Disponible   |
-| Exacta de Fisher                                        | Disponible   |
-| t de Student (dos grupos independientes)                | Disponible   |
-| t de Student pareada                                    | Disponible   |
-| Wilcoxon pareada (rangos con signo)                     | Disponible   |
-| U de Mann-Whitney                                       | Disponible   |
-| ANOVA de un factor                                      | Disponible   |
-| Kruskal-Wallis                                          | Disponible   |
-| Post hoc: Tukey y comparaciones por pares (Wilcoxon, t) | Disponible   |
-| Post hoc de Dunn                                        | Próximamente |
-| Correlación de Pearson, Spearman y Kendall              | Disponible   |
-| Regresión logística (OR) y de Poisson (RP)              | Disponible   |
-| OR/RP crudos y ajustados en una sola oración            | Disponible   |
+| Prueba                                                   | Estado       |
+|----------------------------------------------------------|--------------|
+| Chi cuadrado                                             | Disponible   |
+| Exacta de Fisher                                         | Disponible   |
+| t de Student (dos grupos independientes)                 | Disponible   |
+| t de Student pareada                                     | Disponible   |
+| Wilcoxon pareada (rangos con signo)                      | Disponible   |
+| U de Mann-Whitney                                        | Disponible   |
+| ANOVA de un factor                                       | Disponible   |
+| Kruskal-Wallis                                           | Disponible   |
+| Post hoc: Tukey y comparaciones por pares (Wilcoxon, t)  | Disponible   |
+| Post hoc de Dunn                                         | Próximamente |
+| Párrafo de tablas descriptivas de gtsummary              | Disponible   |
+| Párrafo de tablas bivariadas y de regresión de gtsummary | Próximamente |
+| Exportar textos y tablas a Word                          | Disponible   |
+| Correlación de Pearson, Spearman y Kendall               | Disponible   |
+| Regresión logística (OR) y de Poisson (RP)               | Disponible   |
+| OR/RP crudos y ajustados en una sola oración             | Disponible   |
 
 ## English
 
