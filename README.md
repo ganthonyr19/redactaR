@@ -97,6 +97,24 @@ redactar(cor.test(edad, hb), variables = c("edad", "hemoglobina"))
 #> [1] "Se encontró una correlación positiva fuerte y estadísticamente significativa entre edad y hemoglobina (r = 0,96; IC95%: 0,82 a 0,99; p < 0,001)."
 ```
 
+Con modelos de regresión logística (OR) y de Poisson (RP, con varianza
+robusta por defecto), `redactar()` escribe una oración por variable. Con
+`terminos` eliges cuáles redactar:
+
+``` r
+datos <- data.frame(
+  anemia = c(1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0,
+             0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0),
+  sexo   = factor(rep(c("mujer", "varon"), each = 20)),
+  edad   = c(25, 42, 29, 45, 47, 17, 33, 45, 34, 31, 48, 30, 38, 34, 18,
+             46, 23, 16, 26, 47, 45, 39, 37, 49, 37, 39, 33, 35, 25, 20,
+             48, 46, 38, 42, 16, 31, 41, 22, 26, 23)
+)
+modelo <- glm(anemia ~ sexo + edad, family = poisson, data = datos)
+redactar(modelo, terminos = "edad")
+#> [1] "Se encontró una asociación estadísticamente significativa entre edad y anemia (RP = 0,94; IC95%: 0,91 a 0,98; p = 0,006)."
+```
+
 Y en inglés:
 
 ``` r
@@ -117,19 +135,20 @@ formatear_ic(1.234, 2.456)
 
 ## Qué incluye por ahora
 
-| Prueba                                     | Estado       |
-|--------------------------------------------|--------------|
-| Chi cuadrado                               | Disponible   |
-| Exacta de Fisher                           | Disponible   |
-| t de Student (dos grupos independientes)   | Disponible   |
-| t de Student pareada                       | Disponible   |
-| Wilcoxon pareada (rangos con signo)        | Disponible   |
-| U de Mann-Whitney                          | Disponible   |
-| ANOVA de un factor                         | Disponible   |
-| Kruskal-Wallis                             | Disponible   |
-| Comparaciones post hoc (Tukey, Dunn)       | Próximamente |
-| Correlación de Pearson, Spearman y Kendall | Disponible   |
-| Regresión logística (OR) y de Poisson (RP) | Próximamente |
+| Prueba                                       | Estado       |
+|----------------------------------------------|--------------|
+| Chi cuadrado                                 | Disponible   |
+| Exacta de Fisher                             | Disponible   |
+| t de Student (dos grupos independientes)     | Disponible   |
+| t de Student pareada                         | Disponible   |
+| Wilcoxon pareada (rangos con signo)          | Disponible   |
+| U de Mann-Whitney                            | Disponible   |
+| ANOVA de un factor                           | Disponible   |
+| Kruskal-Wallis                               | Disponible   |
+| Comparaciones post hoc (Tukey, Dunn)         | Próximamente |
+| Correlación de Pearson, Spearman y Kendall   | Disponible   |
+| Regresión logística (OR) y de Poisson (RP)   | Disponible   |
+| OR/RP crudos y ajustados en una sola oración | Próximamente |
 
 ## English
 
