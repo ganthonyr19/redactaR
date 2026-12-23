@@ -1,15 +1,20 @@
 #' Redactar una tabla descriptiva de gtsummary
 #'
 #' Redacta el párrafo de resultados de una tabla creada con
-#' `gtsummary::tbl_summary()` sin `by`: el total de la muestra, la categoría
-#' más frecuente de cada variable categórica, la media o mediana de cada
-#' variable numérica y los datos perdidos. Solo redacta cifras; la
-#' interpretación queda a cargo del autor.
+#' `gtsummary::tbl_summary()`. Solo redacta cifras; la interpretación queda a
+#' cargo del autor.
+#'
+#' Sin `by` (tabla descriptiva): el total de la muestra, la categoría más
+#' frecuente de cada variable categórica, la media o mediana de cada variable
+#' numérica y los datos perdidos.
+#'
+#' Con `by` (tabla bivariada): para cada variable, sus valores en cada grupo
+#' y, si la tabla tiene `add_p()`, la prueba usada y su valor p.
 #'
 #' También acepta tablas unidas con `gtsummary::tbl_stack()`.
 #'
-#' @param x Tabla creada con `gtsummary::tbl_summary()` (sin `by`) o con
-#'   `gtsummary::tbl_stack()`.
+#' @param x Tabla creada con `gtsummary::tbl_summary()` (con o sin `by`) o
+#'   con `gtsummary::tbl_stack()`.
 #' @param numero Número de la tabla para el texto, por ejemplo `1`. Si se
 #'   omite, se escribe "La tabla presenta...".
 #' @param contenido Qué presenta la tabla, por ejemplo
@@ -17,6 +22,12 @@
 #' @param unidad Unidad de análisis en plural, por ejemplo `"hogares"`.
 #' @param niveles Número de categorías que se mencionan en las variables con
 #'   tres o más categorías. Por defecto, 2 (la más frecuente y la siguiente).
+#'   Solo se usa en tablas sin `by`.
+#' @param grupo Solo para tablas con `by`: cómo nombrar la variable de grupo
+#'   en el texto, por ejemplo `"el periodo de estudio"`. Si se omite, se usa
+#'   su etiqueta o su nombre.
+#' @param alfa Nivel de significancia para las tablas con `by` y `add_p()`.
+#'   Por defecto, 0,05.
 #' @param idioma `"es"` o `"en"`.
 #' @param ... No se usa.
 #'
@@ -34,17 +45,19 @@
 #'   statistic = list(gtsummary::all_continuous() ~ "{mean} ({sd})")
 #' )
 #' redactar(tabla, numero = 1, unidad = "pacientes")
+#'
+#' tabla_sexo <- gtsummary::add_p(gtsummary::tbl_summary(datos, by = sexo))
+#' redactar(tabla_sexo, numero = 2, grupo = "el sexo")
 redactar.tbl_summary <- function(x, numero = NULL, contenido = NULL,
-                                 unidad = NULL, niveles = 2,
-                                 idioma = c("es", "en"), ...) {
+                                 unidad = NULL, niveles = 2, grupo = NULL,
+                                 alfa = 0.05, idioma = c("es", "en"), ...) {
   idioma <- match.arg(idioma)
   if (!requireNamespace("gtsummary", quietly = TRUE)) {
     stop("Para redactar tablas de gtsummary instala ese paquete: ",
          "install.packages(\"gtsummary\").", call. = FALSE)
   }
   if (length(x$inputs$by) > 0) {
-    stop("Por ahora redactar() solo admite tablas de gtsummary sin `by`.",
-         call. = FALSE)
+    return(redactar_bivariado(x, numero, contenido, grupo, alfa, idioma))
   }
 
   total <- nrow(x$inputs$data)

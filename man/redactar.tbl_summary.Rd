@@ -11,6 +11,8 @@
   contenido = NULL,
   unidad = NULL,
   niveles = 2,
+  grupo = NULL,
+  alfa = 0.05,
   idioma = c("es", "en"),
   ...
 )
@@ -26,8 +28,8 @@
 )
 }
 \arguments{
-\item{x}{Tabla creada con \code{gtsummary::tbl_summary()} (sin \code{by}) o con
-\code{gtsummary::tbl_stack()}.}
+\item{x}{Tabla creada con \code{gtsummary::tbl_summary()} (con o sin \code{by}) o
+con \code{gtsummary::tbl_stack()}.}
 
 \item{numero}{Número de la tabla para el texto, por ejemplo \code{1}. Si se
 omite, se escribe "La tabla presenta...".}
@@ -38,7 +40,15 @@ omite, se escribe "La tabla presenta...".}
 \item{unidad}{Unidad de análisis en plural, por ejemplo \code{"hogares"}.}
 
 \item{niveles}{Número de categorías que se mencionan en las variables con
-tres o más categorías. Por defecto, 2 (la más frecuente y la siguiente).}
+tres o más categorías. Por defecto, 2 (la más frecuente y la siguiente).
+Solo se usa en tablas sin \code{by}.}
+
+\item{grupo}{Solo para tablas con \code{by}: cómo nombrar la variable de grupo
+en el texto, por ejemplo \code{"el periodo de estudio"}. Si se omite, se usa
+su etiqueta o su nombre.}
+
+\item{alfa}{Nivel de significancia para las tablas con \code{by} y \code{add_p()}.
+Por defecto, 0,05.}
 
 \item{idioma}{\code{"es"} o \code{"en"}.}
 
@@ -49,12 +59,17 @@ Texto con el párrafo de resultados.
 }
 \description{
 Redacta el párrafo de resultados de una tabla creada con
-\code{gtsummary::tbl_summary()} sin \code{by}: el total de la muestra, la categoría
-más frecuente de cada variable categórica, la media o mediana de cada
-variable numérica y los datos perdidos. Solo redacta cifras; la
-interpretación queda a cargo del autor.
+\code{gtsummary::tbl_summary()}. Solo redacta cifras; la interpretación queda a
+cargo del autor.
 }
 \details{
+Sin \code{by} (tabla descriptiva): el total de la muestra, la categoría más
+frecuente de cada variable categórica, la media o mediana de cada variable
+numérica y los datos perdidos.
+
+Con \code{by} (tabla bivariada): para cada variable, sus valores en cada grupo
+y, si la tabla tiene \code{add_p()}, la prueba usada y su valor p.
+
 También acepta tablas unidas con \code{gtsummary::tbl_stack()}.
 }
 \examples{
@@ -70,5 +85,8 @@ tabla <- gtsummary::tbl_summary(
   statistic = list(gtsummary::all_continuous() ~ "{mean} ({sd})")
 )
 redactar(tabla, numero = 1, unidad = "pacientes")
+
+tabla_sexo <- gtsummary::add_p(gtsummary::tbl_summary(datos, by = sexo))
+redactar(tabla_sexo, numero = 2, grupo = "el sexo")
 \dontshow{\}) # examplesIf}
 }

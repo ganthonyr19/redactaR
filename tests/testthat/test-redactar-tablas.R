@@ -66,8 +66,4 @@ test_that("alterna el inicio de las frases", {
   expect_match(oracion_categorica("a", c("x", "y"), c(3, 1), c(.75, .25), 2, "es", 4), "^En cuanto a")
 })
 
-test_that("rechaza tablas con by por ahora", {
-  skip_if_not_installed("gtsummary")
-  tabla <- gtsummary::tbl_summary(datos_tab[c("sexo", "edad")], by = sexo)
-  expect_error(redactar(tabla))
-})
+
