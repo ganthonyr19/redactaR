@@ -23,8 +23,8 @@ devuelve \code{chisq.test()}.}
 
 \item{...}{Argumentos que dependen del tipo de prueba.}
 
-\item{variables}{Para chi cuadrado y Fisher: vector con los nombres de las
-dos variables, por ejemplo \code{c("anemia", "sexo")}. Para la t de Student:
+\item{variables}{Para chi cuadrado, Fisher y correlaciones: vector con los
+nombres de las dos variables, por ejemplo \code{c("anemia", "sexo")}. Para la t de Student:
 nombre de la variable numérica, por ejemplo \code{"hemoglobina"}. Si se omite,
 se usa un texto general.}
 
