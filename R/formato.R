@@ -88,3 +88,37 @@ formatear_ic <- function(inferior, superior, nivel = 95, digitos = 2,
   texto
 }
 
+#' Formatear un conteo con separador de miles
+#'
+#' Escribe los conteos con espacio como separador de miles en español
+#' ("277 136") y con coma en inglés ("277,136").
+#'
+#' @param n Vector numérico de conteos.
+#' @param idioma `"es"` o `"en"`.
+#'
+#' @return Vector de texto.
+#' @export
+#' @examples
+#' formatear_n(277136)
+#' formatear_n(277136, idioma = "en")
+formatear_n <- function(n, idioma = c("es", "en")) {
+  idioma <- match.arg(idioma)
+  marca  <- if (idioma == "es") " " else ","
+  texto  <- formatC(round(n), format = "d", big.mark = marca)
+  texto[is.na(n)] <- NA_character_
+  texto
+}
+
+#' Formatear una proporción como porcentaje
+#'
+#' Función interna: 0,681 pasa a "68,1%". Los valores mayores que cero pero
+#' menores de 0,05% se escriben "<0,1%".
+#' @noRd
+formatear_porcentaje <- function(p, idioma = "es", digitos = 1) {
+  texto <- paste0(formatear_numero(100 * p, digitos, idioma), "%")
+  pequeno <- !is.na(p) & p > 0 & 100 * p < 0.05
+  texto[pequeno] <- paste0("<", formatear_numero(0.1, digitos, idioma), "%")
+  texto
+}
+
+
