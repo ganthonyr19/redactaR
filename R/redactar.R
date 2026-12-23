@@ -334,7 +334,7 @@ validar_muestras <- function(muestras, k = 2) {
   invisible(TRUE)
 }
 
-#' Resumir un vector como mediana [RIC: P25 a P75]
+#' Resumir un vector como mediana y rango intercuartílico (P25 a P75)
 #' @noRd
 mediana_ric <- function(v, idioma) {
   q   <- stats::quantile(v, c(0.5, 0.25, 0.75), na.rm = TRUE, names = FALSE)
