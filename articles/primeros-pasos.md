@@ -109,7 +109,7 @@ o
 | Párrafo de tablas descriptivas de gtsummary | Disponible |
 | Párrafo de tablas bivariadas de gtsummary (`by` + [`add_p()`](https://www.danieldsjoberg.com/gtsummary/reference/add_p.html)) | Disponible |
 | Párrafo de tablas de regresión de gtsummary | Próximamente |
-| Exportar textos y tablas a Word | Disponible |
+| Exportar textos, títulos y tablas a Word con formato de tesis | Disponible |
 | Correlación de Pearson, Spearman y Kendall | Disponible |
 | Regresión logística (OR) y de Poisson (RP) | Disponible |
 | OR/RP crudos y ajustados en una sola oración | Disponible |

@@ -111,20 +111,80 @@ siempre nombra la prueba que se usó.</p>
 <div class="section level2">
 <h2 id="exportar-a-word">Exportar a Word<a class="anchor" aria-label="anchor" href="#exportar-a-word"></a>
 </h2>
-<p><code><a href="../reference/exportar_word.html">exportar_word()</a></code> crea un documento de Word con textos y
-tablas (de gtsummary, flextable o data frames) en el orden que
-indiques:</p>
+<p><code><a href="../reference/exportar_word.html">exportar_word()</a></code> crea un documento de Word con textos,
+títulos y tablas (de gtsummary, flextable o data frames) en el orden que
+indiques. Después de <code>archivo</code>, los elementos van sin
+nombre:</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/exportar_word.html">exportar_word</a></span><span class="op">(</span></span>
 <span>  archivo <span class="op">=</span> <span class="st">"resultados.docx"</span>,</span>
-<span>  <span class="co"># Después de `archivo`, los elementos van sin nombre, en el orden en que</span></span>
-<span>  <span class="co"># aparecerán en el Word:</span></span>
-<span>  <span class="st">"Tabla 1. Características de los participantes"</span>,          <span class="co"># texto</span></span>
-<span>  <span class="va">tabla</span>,                                                    <span class="co"># tabla</span></span>
-<span>  <span class="fu"><a href="../reference/redactar.html">redactar</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">tabla</span>, numero <span class="op">=</span> <span class="fl">1</span>, unidad <span class="op">=</span> <span class="st">"pacientes"</span><span class="op">)</span>     <span class="co"># párrafo</span></span>
+<span>  <span class="fu"><a href="../reference/redactar.html">redactar</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">tabla_2</span>, numero <span class="op">=</span> <span class="fl">2</span>, grupo <span class="op">=</span> <span class="st">"el grupo de estudio"</span><span class="op">)</span>,  <span class="co"># párrafo</span></span>
+<span>  <span class="fu"><a href="../reference/titulo.html">titulo</a></span><span class="op">(</span>texto <span class="op">=</span> <span class="st">"Tabla 2. Características según el grupo de estudio"</span><span class="op">)</span>, <span class="co"># título</span></span>
+<span>  <span class="va">tabla_2</span>                                                               <span class="co"># tabla</span></span>
 <span><span class="op">)</span></span></code></pre></div>
+<p><code><a href="../reference/titulo.html">titulo()</a></code> centra el texto encima de la tabla que le sigue
+y lo mantiene unido a ella. Un texto sin <code><a href="../reference/titulo.html">titulo()</a></code> se
+escribe como párrafo.</p>
+<div class="section level3">
+<h3 id="formato">Formato<a class="anchor" aria-label="anchor" href="#formato"></a>
+</h3>
+<p>Por defecto, <code><a href="../reference/exportar_word.html">exportar_word()</a></code> usa
+<code><a href="../reference/formato_word.html">formato_word()</a></code>:</p>
+<table class="table">
+<colgroup>
+<col width="50%">
+<col width="50%">
+</colgroup>
+<thead><tr class="header">
+<th>Elemento</th>
+<th>Formato</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>Párrafos</td>
+<td>Arial 11, interlineado 1,5, justificados</td>
+</tr>
+<tr class="even">
+<td>Títulos</td>
+<td>Arial 11, centrados, sin negrita</td>
+</tr>
+<tr class="odd">
+<td>Tablas</td>
+<td>Arial 9, sin espacio antes ni después, filas de 0,5 cm como
+mínimo</td>
+</tr>
+<tr class="even">
+<td>Notas al pie</td>
+<td>Arial 8, en una sola línea separadas por punto y coma</td>
+</tr>
+</tbody>
+</table>
+<p>Puedes cambiar cualquiera de esos valores:</p>
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/exportar_word.html">exportar_word</a></span><span class="op">(</span></span>
+<span>  archivo <span class="op">=</span> <span class="st">"resultados.docx"</span>,</span>
+<span>  <span class="fu"><a href="../reference/redactar.html">redactar</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">tabla_2</span>, numero <span class="op">=</span> <span class="fl">2</span><span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="../reference/titulo.html">titulo</a></span><span class="op">(</span>texto <span class="op">=</span> <span class="st">"Tabla 2. Características según el grupo de estudio"</span><span class="op">)</span>,</span>
+<span>  <span class="va">tabla_2</span>,</span>
+<span>  formato <span class="op">=</span> <span class="fu"><a href="../reference/formato_word.html">formato_word</a></span><span class="op">(</span>fuente <span class="op">=</span> <span class="st">"Times New Roman"</span>, tamano_texto <span class="op">=</span> <span class="fl">12</span>,</span>
+<span>                         interlineado <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+<p>Con <code>formato = NULL</code>, los textos usan el estilo normal de
+Word y las tablas se exportan tal como vienen.</p>
 </div>
-  </main>
+<div class="section level3">
+<h3 id="idioma-y-decimales-de-la-tabla">Idioma y decimales de la tabla<a class="anchor" aria-label="anchor" href="#idioma-y-decimales-de-la-tabla"></a>
+</h3>
+<p>Los textos de la tabla («Característica», «Mediana», «p-valor»), la
+coma decimal y el número de decimales los decide gtsummary, no redactaR.
+Para tener la tabla en español y con coma decimal, escribe esto antes de
+crear tus tablas:</p>
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://www.danieldsjoberg.com/gtsummary/reference/theme_gtsummary.html" class="external-link">theme_gtsummary_language</a></span><span class="op">(</span>language <span class="op">=</span> <span class="st">"es"</span>, decimal.mark <span class="op">=</span> <span class="st">","</span>, big.mark <span class="op">=</span> <span class="st">" "</span><span class="op">)</span></span></code></pre></div>
+</div>
+</div>
+  </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
+    </nav></aside>
 </div>
 
 

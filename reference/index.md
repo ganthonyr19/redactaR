@@ -20,6 +20,10 @@
 
 - [`exportar_word()`](https://ganthonyr19.github.io/redactaR/reference/exportar_word.md)
   : Exportar textos y tablas a Word
+- [`titulo()`](https://ganthonyr19.github.io/redactaR/reference/titulo.md)
+  : Título de una tabla para exportar_word()
+- [`formato_word()`](https://ganthonyr19.github.io/redactaR/reference/formato_word.md)
+  : Formato del documento de Word
 
 ## Formato
 

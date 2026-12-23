@@ -92,13 +92,13 @@
 <span></span>
 <span><span class="fu"><a href="reference/redactar.html">redactar</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">tabla_2</span>, numero <span class="op">=</span> <span class="fl">2</span>, grupo <span class="op">=</span> <span class="st">"el grupo de estudio"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] "La tabla 2 presenta la distribución de las variables según el grupo de estudio. La frecuencia de anemia fue de 70,0% (n = 7) en caso y 20,0% (n = 2) en control, sin diferencias estadísticamente significativas según el grupo de estudio (prueba exacta de Fisher, p = 0,070). La mediana de hemoglobina fue de 11,3 (Q1-Q3: 10,9-11,6) en caso y 13,1 (Q1-Q3: 12,8-13,3) en control, con diferencias estadísticamente significativas según el grupo de estudio (U de Mann-Whitney, p &lt; 0,001)."</span></span></code></pre></div>
-<p>Y con <code><a href="reference/exportar_word.html">exportar_word()</a></code> llevas la tabla y su párrafo a Word:</p>
+<p>Y con <code><a href="reference/exportar_word.html">exportar_word()</a></code> llevas el párrafo, el título y la tabla a Word, con formato de tesis (Arial 11, interlineado 1,5, texto justificado y tabla en Arial 9):</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/exportar_word.html">exportar_word</a></span><span class="op">(</span></span>
 <span>  archivo <span class="op">=</span> <span class="st">"resultados.docx"</span>,</span>
-<span>  <span class="st">"Tabla 2. Características según el grupo de estudio"</span>,     <span class="co"># texto</span></span>
-<span>  <span class="va">tabla_2</span>,                                                  <span class="co"># tabla</span></span>
-<span>  <span class="fu"><a href="reference/redactar.html">redactar</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">tabla_2</span>, numero <span class="op">=</span> <span class="fl">2</span>, grupo <span class="op">=</span> <span class="st">"el grupo de estudio"</span><span class="op">)</span>  <span class="co"># párrafo</span></span>
+<span>  <span class="fu"><a href="reference/redactar.html">redactar</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">tabla_2</span>, numero <span class="op">=</span> <span class="fl">2</span>, grupo <span class="op">=</span> <span class="st">"el grupo de estudio"</span><span class="op">)</span>,  <span class="co"># párrafo</span></span>
+<span>  <span class="fu"><a href="reference/titulo.html">titulo</a></span><span class="op">(</span>texto <span class="op">=</span> <span class="st">"Tabla 2. Características según el grupo de estudio"</span><span class="op">)</span>, <span class="co"># título</span></span>
+<span>  <span class="va">tabla_2</span>                                                               <span class="co"># tabla</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <!-- GIF de demostración: guardar en man/figures/demo.gif y descomentar
 ![](man/figures/demo.gif)
