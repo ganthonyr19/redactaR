@@ -1,0 +1,48 @@
+url: https://ganthonyr19.github.io/redactaR/
+lang: es
+template:
+  bootstrap: 5
+
+navbar:
+  structure:
+    left:  [intro, reference, articles]
+    right: [search, github]
+  components:
+    intro:
+      text: Primeros pasos
+      href: articles/primeros-pasos.html
+    reference:
+      text: Funciones
+      href: reference/index.html
+    articles:
+      text: Ejemplos
+      menu:
+      - text: Pruebas de hipótesis
+        href: articles/pruebas-de-hipotesis.html
+      - text: Regresión
+        href: articles/regresion.html
+      - text: Tablas de gtsummary y Word
+        href: articles/tablas-y-word.html
+      - text: Inglés y funciones de formato
+        href: articles/idioma-y-formato.html
+
+articles:
+- title: Ejemplos
+  contents:
+  - articles/primeros-pasos
+  - articles/pruebas-de-hipotesis
+  - articles/regresion
+  - articles/tablas-y-word
+  - articles/idioma-y-formato
+
+reference:
+- title: Redactar resultados
+  contents:
+  - redactar
+  - starts_with("redactar.")
+- title: Exportar
+  contents:
+  - exportar_word
+- title: Formato
+  contents:
+  - starts_with("formatear_")

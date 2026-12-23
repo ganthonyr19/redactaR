@@ -1,0 +1,115 @@
+---
+title: "Primeros pasos"
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+```
+
+`redactar()` es una sola función. Recibe en `x` el resultado de tu análisis
+y, según qué objeto sea, acepta unos argumentos u otros:
+
+```r
+# Pruebas de hipótesis: chisq.test(), fisher.test(), t.test(),
+# wilcox.test(), kruskal.test(), cor.test()
+redactar(
+  x,
+  variables = NULL,
+  grupos = NULL,
+  muestras = NULL,
+  alfa = 0.05,
+  idioma = c("es", "en")
+)
+
+# ANOVA de un factor: aov()
+redactar(
+  x,
+  variables = NULL,
+  grupos = NULL,
+  alfa = 0.05,
+  idioma = c("es", "en")
+)
+
+# Post hoc: TukeyHSD(), pairwise.wilcox.test(), pairwise.t.test()
+redactar(
+  x,
+  alfa = 0.05,
+  idioma = c("es", "en")
+)
+
+# Regresión logística y de Poisson: glm()
+redactar(
+  x,
+  desenlace = NULL,
+  terminos = NULL,
+  etiquetas = NULL,
+  medida = NULL,
+  robusta = NULL,
+  crudos = FALSE,
+  nivel = 95,
+  alfa = 0.05,
+  idioma = c("es", "en")
+)
+
+# Tablas de gtsummary: tbl_summary() (con o sin by) y tbl_stack()
+redactar(
+  x,
+  numero = NULL,
+  contenido = NULL,
+  unidad = NULL,
+  niveles = 2,
+  grupo = NULL,
+  alfa = 0.05,
+  idioma = c("es", "en")
+)
+```
+
+## Argumentos
+
+| Argumento | Qué es |
+|---|---|
+| `x` | El resultado de tu análisis: una prueba, un modelo o una tabla de gtsummary. |
+| `variables` | Nombres de las variables para el texto, por ejemplo `c("anemia", "sexo")`. |
+| `grupos` | Nombres de los grupos que se comparan, por ejemplo `c("varones", "mujeres")`. |
+| `muestras` | Lista con los datos de cada grupo, para redactar medianas y RIC. Por ejemplo `list(varones = hb_v, mujeres = hb_m)`. |
+| `desenlace` | Nombre del desenlace del modelo, por ejemplo `"anemia"`. |
+| `terminos` | Variables del modelo que se redactan. Por defecto, todas. |
+| `etiquetas` | Nombres de esas variables para el texto. |
+| `medida` | Nombre de la medida. Por defecto, `"OR"` (logística) o `"RP"` (Poisson). |
+| `robusta` | Si se usa varianza robusta. Por defecto, `TRUE` en Poisson. |
+| `crudos` | Si se redactan también las medidas crudas junto a las ajustadas. |
+| `nivel` | Nivel de confianza en porcentaje. Por defecto, 95. |
+| `numero` | Número de la tabla, por ejemplo `1` → "La tabla 1 presenta...". |
+| `contenido` | Qué presenta la tabla, por ejemplo `"las características de los pacientes"`. |
+| `unidad` | Unidad de análisis en plural, por ejemplo `"pacientes"`. |
+| `niveles` | Cuántas categorías se mencionan en las variables con tres o más. Por defecto, 2. |
+| `grupo` | En tablas con `by`, cómo nombrar la variable de grupo, por ejemplo `"el sexo"`. |
+| `alfa` | Nivel de significancia. Por defecto, 0,05. |
+| `idioma` | `"es"` (por defecto) o `"en"`. |
+
+En RStudio puedes ver la ayuda completa de cada caso con `?redactar`
+(pruebas de hipótesis), `?redactar.aov`, `?redactar.TukeyHSD`,
+`?redactar.glm` o `?redactar.tbl_summary`.
+
+## Qué incluye por ahora
+
+| Prueba | Estado |
+|---|---|
+| Chi cuadrado | Disponible |
+| Exacta de Fisher | Disponible |
+| t de Student (dos grupos independientes) | Disponible |
+| t de Student pareada | Disponible |
+| Wilcoxon pareada (rangos con signo) | Disponible |
+| U de Mann-Whitney | Disponible |
+| ANOVA de un factor | Disponible |
+| Kruskal-Wallis | Disponible |
+| Post hoc: Tukey y comparaciones por pares (Wilcoxon, t) | Disponible |
+| Post hoc de Dunn | Próximamente |
+| Párrafo de tablas descriptivas de gtsummary | Disponible |
+| Párrafo de tablas bivariadas de gtsummary (`by` + `add_p()`) | Disponible |
+| Párrafo de tablas de regresión de gtsummary | Próximamente |
+| Exportar textos y tablas a Word | Disponible |
+| Correlación de Pearson, Spearman y Kendall | Disponible |
+| Regresión logística (OR) y de Poisson (RP) | Disponible |
+| OR/RP crudos y ajustados en una sola oración | Disponible |
+
