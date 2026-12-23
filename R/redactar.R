@@ -73,10 +73,12 @@ redactar.htest <- function(x, variables = NULL, grupos = NULL, muestras = NULL,
              (grepl("Wilcoxon signed rank", x$method, fixed = TRUE) &&
               es_pareada(x))) {
     redactar_mw(x, variables, grupos, muestras, alfa, idioma)
+  } else if (grepl("Kruskal-Wallis", x$method, fixed = TRUE)) {
+    redactar_kw(x, variables, grupos, muestras, alfa, idioma)
   } else {
     stop("Por ahora redactar() solo admite chi cuadrado, la prueba exacta ",
          "de Fisher, la t de Student (independiente o pareada), la U de ",
-         "Mann-Whitney y la prueba de Wilcoxon pareada.",
+         "Mann-Whitney, la prueba de Wilcoxon pareada y Kruskal-Wallis.",
          call. = FALSE)
   }
 }
@@ -202,14 +204,7 @@ redactar_mw <- function(x, variables, grupos, muestras, alfa, idioma) {
 
   if (!is.null(muestras)) {
     validar_muestras(muestras)
-    resumen <- vapply(muestras, function(v) {
-      q <- stats::quantile(v, c(0.5, 0.25, 0.75), na.rm = TRUE, names = FALSE)
-      ric <- if (idioma == "es") "RIC" else "IQR"
-      paste0(formatear_numero(q[1], 2, idioma), " [", ric, ": ",
-             formatear_numero(q[2], 2, idioma),
-             if (idioma == "es") " a " else " to ",
-             formatear_numero(q[3], 2, idioma), "]")
-    }, character(1))
+    resumen <- vapply(muestras, mediana_ric, character(1), idioma = idioma)
     medianas_txt <- if (idioma == "es") {
       paste0("medianas: ", resumen[1], " frente a ", resumen[2])
     } else {
@@ -225,16 +220,34 @@ redactar_mw <- function(x, variables, grupos, muestras, alfa, idioma) {
 #' Texto de variable y grupos comparados
 #'
 #' Arma " en hemoglobina entre varones y mujeres" (o su versión en inglés).
-#' Lo usan las pruebas que comparan dos grupos.
+#' Admite dos o más grupos: " entre A, B y C".
 #' @noRd
 frase_grupos <- function(variables, grupos, idioma) {
   if (idioma == "es") {
     en_var <- if (is.null(variables)) "" else paste0(" en ", variables)
-    paste0(en_var, " entre ", grupos[1], " y ", grupos[2])
+    paste0(en_var, " entre ", lista_texto(grupos, idioma))
   } else {
     en_var <- if (is.null(variables)) "" else paste0(" in ", variables)
-    paste0(en_var, " between ", grupos[1], " and ", grupos[2])
+    paste0(en_var, " between ", lista_texto(grupos, idioma))
   }
+}
+
+#' Unir elementos en una lista de texto
+#'
+#' `c("A", "B", "C")` se vuelve "A, B y C" en español y "A, B, and C" en
+#' inglés. Con dos elementos: "A y B" / "A and B".
+#' @noRd
+lista_texto <- function(x, idioma) {
+  n <- length(x)
+  if (n == 1) {
+    return(x)
+  }
+  conector <- if (idioma == "es") " y " else " and "
+  if (n == 2) {
+    return(paste0(x[1], conector, x[2]))
+  }
+  ultimo <- if (idioma == "es") " y " else ", and "
+  paste0(paste(x[-n], collapse = ", "), ultimo, x[n])
 }
 
 #' Redactar la t de Student pareada
@@ -283,11 +296,14 @@ es_pareada <- function(x) {
 }
 
 #' Elegir los nombres de los grupos o mediciones
+#'
+#' Usa `grupos` si se dieron; si no, los nombres de `muestras`; si tampoco,
+#' un texto por defecto. `k` es el número de grupos (2 por defecto).
 #' @noRd
-elegir_grupos <- function(grupos, muestras, pareada, idioma) {
+elegir_grupos <- function(grupos, muestras, pareada, idioma, k = 2) {
   if (!is.null(grupos)) {
-    if (length(grupos) != 2) {
-      stop("`grupos` debe tener dos nombres.", call. = FALSE)
+    if (length(grupos) != k) {
+      stop("`grupos` debe tener ", k, " nombres.", call. = FALSE)
     }
     return(grupos)
   }
@@ -301,17 +317,30 @@ elegir_grupos <- function(grupos, muestras, pareada, idioma) {
       c("the first measurement", "the second measurement")
     }
   } else {
-    if (idioma == "es") c("el grupo 1", "el grupo 2") else c("group 1", "group 2")
+    if (idioma == "es") paste("el grupo", seq_len(k)) else paste("group", seq_len(k))
   }
 }
 
 #' Validar el argumento muestras
+#'
+#' Debe ser una lista de `k` vectores numéricos (2 por defecto).
 #' @noRd
-validar_muestras <- function(muestras) {
-  if (!is.list(muestras) || length(muestras) != 2 ||
+validar_muestras <- function(muestras, k = 2) {
+  if (!is.list(muestras) || length(muestras) != k ||
       !all(vapply(muestras, is.numeric, logical(1)))) {
-    stop("`muestras` debe ser una lista con dos vectores num\u00e9ricos.",
+    stop("`muestras` debe ser una lista con ", k, " vectores num\u00e9ricos.",
          call. = FALSE)
   }
   invisible(TRUE)
+}
+
+#' Resumir un vector como mediana [RIC: P25 a P75]
+#' @noRd
+mediana_ric <- function(v, idioma) {
+  q   <- stats::quantile(v, c(0.5, 0.25, 0.75), na.rm = TRUE, names = FALSE)
+  ric <- if (idioma == "es") "RIC" else "IQR"
+  paste0(formatear_numero(q[1], 2, idioma), " [", ric, ": ",
+         formatear_numero(q[2], 2, idioma),
+         if (idioma == "es") " a " else " to ",
+         formatear_numero(q[3], 2, idioma), "]")
 }
