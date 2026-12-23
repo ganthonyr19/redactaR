@@ -24,13 +24,16 @@ redactar.default <- function(x, ...) {
 #'   dos variables, por ejemplo `c("anemia", "sexo")`. Para la t de Student:
 #'   nombre de la variable numérica, por ejemplo `"hemoglobina"`. Si se omite,
 #'   se usa un texto general.
-#' @param grupos Solo para la t de Student: vector con los nombres de los dos
-#'   grupos, por ejemplo `c("mujeres", "hombres")`. Si se omite, se toman de
-#'   los niveles del factor.
-#' @param muestras Solo para la U de Mann-Whitney: lista con los dos vectores
-#'   de datos, en el mismo orden que en la prueba, por ejemplo
-#'   `list(varones = hb_v, mujeres = hb_m)`. Se usa para redactar la mediana
-#'   y el RIC de cada grupo; si la lista tiene nombres, se usan como `grupos`.
+#' @param grupos Para las pruebas que comparan dos grupos o dos mediciones:
+#'   vector con sus nombres, por ejemplo `c("mujeres", "hombres")` o
+#'   `c("antes", "después")`. Si se omite, se toman de `muestras` o de los
+#'   niveles del factor.
+#' @param muestras Para la U de Mann-Whitney y las pruebas pareadas: lista
+#'   con los dos vectores de datos, en el mismo orden que en la prueba, por
+#'   ejemplo `list(varones = hb_v, mujeres = hb_m)` o
+#'   `list(antes = hb_0, despues = hb_1)`. Se usa para redactar las medias (t
+#'   pareada) o las medianas y el RIC (Mann-Whitney y Wilcoxon); si la lista
+#'   tiene nombres, se usan como `grupos`.
 #' @param alfa Nivel de significancia. Por defecto, 0,05.
 #' @param idioma `"es"` o `"en"`.
 #' @export
@@ -50,6 +53,11 @@ redactar.default <- function(x, ...) {
 #' hb_m <- c(10.8, 11.2, 10.5, 11.8, 10.9, 11.1)
 #' redactar(wilcox.test(hb_v, hb_m), variables = "hemoglobina",
 #'          muestras = list(varones = hb_v, mujeres = hb_m))
+#'
+#' antes   <- c(10.8, 11.2, 10.5, 11.8, 10.9, 11.1)
+#' despues <- c(11.8, 12.5, 11.1, 12.7, 11.4, 12.3)
+#' redactar(t.test(antes, despues, paired = TRUE), variables = "hemoglobina",
+#'          muestras = list(antes = antes, despues = despues))
 redactar.htest <- function(x, variables = NULL, grupos = NULL, muestras = NULL,
                            alfa = 0.05, idioma = c("es", "en"), ...) {
   idioma <- match.arg(idioma)
@@ -59,12 +67,16 @@ redactar.htest <- function(x, variables = NULL, grupos = NULL, muestras = NULL,
     redactar_asociacion(x, variables, alfa, idioma)
   } else if (grepl("Two Sample t-test", x$method, fixed = TRUE)) {
     redactar_t(x, variables, grupos, alfa, idioma)
-  } else if (grepl("Wilcoxon rank sum", x$method, fixed = TRUE)) {
+  } else if (grepl("Paired t-test", x$method, fixed = TRUE)) {
+    redactar_t_pareada(x, variables, grupos, muestras, alfa, idioma)
+  } else if (grepl("Wilcoxon rank sum", x$method, fixed = TRUE) ||
+             (grepl("Wilcoxon signed rank", x$method, fixed = TRUE) &&
+              es_pareada(x))) {
     redactar_mw(x, variables, grupos, muestras, alfa, idioma)
   } else {
     stop("Por ahora redactar() solo admite chi cuadrado, la prueba exacta ",
-         "de Fisher, la t de Student y la U de Mann-Whitney para dos muestras ",
-         "independientes.",
+         "de Fisher, la t de Student (independiente o pareada), la U de ",
+         "Mann-Whitney y la prueba de Wilcoxon pareada.",
          call. = FALSE)
   }
 }
@@ -170,36 +182,26 @@ frase_inicio <- function(significativa, tipo, idioma) {
 }
 
 
-#' Redactar la U de Mann-Whitney
+#' Redactar la U de Mann-Whitney o la prueba de Wilcoxon pareada
 #' @noRd
 redactar_mw <- function(x, variables, grupos, muestras, alfa, idioma) {
   if (!is.null(variables) && length(variables) != 1) {
-    stop("Para la U de Mann-Whitney, `variables` debe ser un solo nombre.",
+    stop("Para esta prueba, `variables` debe ser un solo nombre.",
          call. = FALSE)
   }
 
-  if (is.null(grupos)) {
-    if (!is.null(muestras) && !is.null(names(muestras))) {
-      grupos <- names(muestras)
-    } else {
-      grupos <- if (idioma == "es") c("el grupo 1", "el grupo 2") else c("group 1", "group 2")
-    }
-  } else if (length(grupos) != 2) {
-    stop("`grupos` debe tener dos nombres.", call. = FALSE)
-  }
+  pareada <- grepl("signed rank", x$method, fixed = TRUE)
+  grupos  <- elegir_grupos(grupos, muestras, pareada, idioma)
 
-  sep <- if (idioma == "es") "; " else ", "
-  u   <- unname(x$statistic)
-  u   <- if (u == round(u)) as.character(u) else formatear_numero(u, 1, idioma)
-  p   <- formatear_p(x$p.value, idioma = idioma)
-  estadistico <- paste0("U = ", u, sep, p)
+  sep   <- if (idioma == "es") "; " else ", "
+  u     <- unname(x$statistic)
+  u     <- if (u == round(u)) as.character(u) else formatear_numero(u, 1, idioma)
+  p     <- formatear_p(x$p.value, idioma = idioma)
+  letra <- if (pareada) "V" else "U"
+  estadistico <- paste0(letra, " = ", u, sep, p)
 
   if (!is.null(muestras)) {
-    if (!is.list(muestras) || length(muestras) != 2 ||
-        !all(vapply(muestras, is.numeric, logical(1)))) {
-      stop("`muestras` debe ser una lista con dos vectores num\u00e9ricos.",
-           call. = FALSE)
-    }
+    validar_muestras(muestras)
     resumen <- vapply(muestras, function(v) {
       q <- stats::quantile(v, c(0.5, 0.25, 0.75), na.rm = TRUE, names = FALSE)
       ric <- if (idioma == "es") "RIC" else "IQR"
@@ -233,4 +235,83 @@ frase_grupos <- function(variables, grupos, idioma) {
     en_var <- if (is.null(variables)) "" else paste0(" in ", variables)
     paste0(en_var, " between ", grupos[1], " and ", grupos[2])
   }
+}
+
+#' Redactar la t de Student pareada
+#' @noRd
+redactar_t_pareada <- function(x, variables, grupos, muestras, alfa, idioma) {
+  if (!is.null(variables) && length(variables) != 1) {
+    stop("Para la t pareada, `variables` debe ser un solo nombre.", call. = FALSE)
+  }
+  grupos <- elegir_grupos(grupos, muestras, pareada = TRUE, idioma)
+
+  sep   <- if (idioma == "es") "; " else ", "
+  gl    <- unname(x$parameter)
+  t_val <- formatear_numero(unname(x$statistic), 2, idioma)
+  p     <- formatear_p(x$p.value, idioma = idioma)
+  nivel <- round(100 * attr(x$conf.int, "conf.level"))
+  ic    <- formatear_ic(x$conf.int[1], x$conf.int[2], nivel = nivel, idioma = idioma)
+  dif   <- formatear_numero(unname(x$estimate), 2, idioma)
+  dif_txt <- paste0(if (idioma == "es") "diferencia media = " else "mean difference = ", dif)
+
+  estadistico <- paste0(dif_txt, sep, ic, sep, "t(", gl, ") = ", t_val, sep, p)
+
+  if (!is.null(muestras)) {
+    validar_muestras(muestras)
+    m1 <- formatear_numero(mean(muestras[[1]], na.rm = TRUE), 2, idioma)
+    m2 <- formatear_numero(mean(muestras[[2]], na.rm = TRUE), 2, idioma)
+    medias_txt <- if (idioma == "es") {
+      paste0("medias: ", m1, " frente a ", m2)
+    } else {
+      paste0("means: ", m1, " vs. ", m2)
+    }
+    estadistico <- paste0(medias_txt, sep, estadistico)
+  }
+
+  inicio <- frase_inicio(x$p.value < alfa, "diferencia", idioma)
+  paste0(inicio, frase_grupos(variables, grupos, idioma), " (", estadistico, ").")
+}
+
+#' Saber si una prueba de Wilcoxon de rangos con signo es pareada
+#'
+#' La versión de una muestra (`wilcox.test(x, mu = 0)`) tiene el mismo
+#' nombre de método; la pareada compara dos vectores ("a and b") o usa
+#' `Pair(a, b)` en la fórmula.
+#' @noRd
+es_pareada <- function(x) {
+  grepl(" and ", x$data.name, fixed = TRUE) || grepl("^Pair\\(", x$data.name)
+}
+
+#' Elegir los nombres de los grupos o mediciones
+#' @noRd
+elegir_grupos <- function(grupos, muestras, pareada, idioma) {
+  if (!is.null(grupos)) {
+    if (length(grupos) != 2) {
+      stop("`grupos` debe tener dos nombres.", call. = FALSE)
+    }
+    return(grupos)
+  }
+  if (!is.null(muestras) && !is.null(names(muestras))) {
+    return(names(muestras))
+  }
+  if (pareada) {
+    if (idioma == "es") {
+      c("la primera medici\u00f3n", "la segunda medici\u00f3n")
+    } else {
+      c("the first measurement", "the second measurement")
+    }
+  } else {
+    if (idioma == "es") c("el grupo 1", "el grupo 2") else c("group 1", "group 2")
+  }
+}
+
+#' Validar el argumento muestras
+#' @noRd
+validar_muestras <- function(muestras) {
+  if (!is.list(muestras) || length(muestras) != 2 ||
+      !all(vapply(muestras, is.numeric, logical(1)))) {
+    stop("`muestras` debe ser una lista con dos vectores num\u00e9ricos.",
+         call. = FALSE)
+  }
+  invisible(TRUE)
 }

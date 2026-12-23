@@ -88,8 +88,8 @@ test_that("toma los nombres de los grupos desde la f\u00f3rmula", {
   )
 })
 
-test_that("rechaza la t pareada y nombres mal dados", {
-  expect_error(redactar(t.test(hb_varones, hb_mujeres, paired = TRUE)))
+test_that("rechaza la t de una muestra y nombres mal dados", {
+  expect_error(redactar(t.test(hb_varones, mu = 12)))
   expect_error(redactar(t_welch, variables = c("hemoglobina", "sexo")))
 })
 
@@ -123,6 +123,41 @@ test_that("sin muestras redacta solo U y p", {
 
 test_that("Mann-Whitney valida sus entradas", {
   expect_error(redactar(mw, muestras = list(hb_v)))
-  expect_error(redactar(suppressWarnings(wilcox.test(hb_v, hb_m, paired = TRUE))))
+  expect_error(redactar(suppressWarnings(wilcox.test(hb_v, mu = 12))))
 })
 
+
+antes   <- c(10.8, 11.2, 10.5, 11.8, 10.9, 11.1)
+despues <- c(11.8, 12.5, 11.1, 12.7, 11.4, 12.3)
+t_par   <- t.test(antes, despues, paired = TRUE)
+w_par   <- wilcox.test(antes, despues, paired = TRUE)
+
+test_that("redacta la t pareada con medias", {
+  expect_equal(
+    redactar(t_par, variables = "hemoglobina",
+             muestras = list(antes = antes, "despu\u00e9s" = despues)),
+    "Se encontr\u00f3 una diferencia estad\u00edsticamente significativa en hemoglobina entre antes y despu\u00e9s (medias: 11,05 frente a 11,97; diferencia media = -0,92; IC95%: -1,25 a -0,58; t(5) = -7,04; p < 0,001)."
+  )
+})
+
+test_that("redacta la t pareada en ingl\u00e9s y sin muestras", {
+  expect_equal(
+    redactar(t_par, variables = "hemoglobin", grupos = c("before", "after"),
+             idioma = "en"),
+    "A statistically significant difference was found in hemoglobin between before and after (mean difference = -0.92, 95% CI: -1.25 to -0.58, t(5) = -7.04, p < 0.001)."
+  )
+})
+
+test_that("redacta Wilcoxon pareada con medianas", {
+  expect_equal(
+    redactar(w_par, variables = "hemoglobina",
+             muestras = list(antes = antes, "despu\u00e9s" = despues)),
+    "Se encontr\u00f3 una diferencia estad\u00edsticamente significativa en hemoglobina entre antes y despu\u00e9s (medianas: 11,00 [RIC: 10,83 a 11,17] frente a 12,05 [RIC: 11,50 a 12,45]; V = 0; p = 0,031)."
+  )
+})
+
+test_that("sin nombres usa primera y segunda medici\u00f3n", {
+  expect_match(redactar(w_par),
+               "entre la primera medici\u00f3n y la segunda medici\u00f3n",
+               fixed = TRUE)
+})
