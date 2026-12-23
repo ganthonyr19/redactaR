@@ -60,6 +60,11 @@ exportar_word(
 )
 ```
 
+Así se ve en Word:
+
+![Párrafo de resultados, título y tabla exportados a Word con
+redactaR](reference/figures/resultado-word.png)
+
 ## Más ejemplos
 
 [`redactar()`](https://ganthonyr19.github.io/redactaR/reference/redactar.md)
