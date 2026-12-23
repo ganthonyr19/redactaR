@@ -72,6 +72,21 @@ redactar(t.test(antes, despues, paired = TRUE), variables = "hemoglobina",
 #> [1] "Se encontró una diferencia estadísticamente significativa en hemoglobina entre antes y después (medias: 11,05 frente a 11,97; diferencia media = -0,92; IC95%: -1,25 a -0,58; t(5) = -7,04; p < 0,001)."
 ```
 
+Para tres o más grupos, el ANOVA de un factor redacta las medias de cada
+grupo, F y el tamaño del efecto (η²); Kruskal-Wallis funciona igual que
+Mann-Whitney:
+
+``` r
+datos <- data.frame(
+  hb   = c(10.8, 11.2, 10.5, 11.8, 10.9, 11.1,
+           12.1, 11.5, 13.2, 12.8, 11.9, 12.4,
+           13.0, 13.6, 12.9, 14.1, 13.4, 13.8),
+  edad = factor(rep(c("adolescentes", "adultos", "adultos mayores"), each = 6))
+)
+redactar(aov(hb ~ edad, data = datos), variables = "hemoglobina")
+#> [1] "Se encontró una diferencia estadísticamente significativa en hemoglobina entre adolescentes, adultos y adultos mayores (medias: 11,05, 12,32 y 13,47; F(2, 15) = 33,24; p < 0,001; η² = 0,82)."
+```
+
 Y en inglés:
 
 ``` r
@@ -100,7 +115,9 @@ formatear_ic(1.234, 2.456)
 | t de Student pareada                       | Disponible   |
 | Wilcoxon pareada (rangos con signo)        | Disponible   |
 | U de Mann-Whitney                          | Disponible   |
-| ANOVA y Kruskal-Wallis                     | Próximamente |
+| ANOVA de un factor                         | Disponible   |
+| Kruskal-Wallis                             | Disponible   |
+| Comparaciones post hoc (Tukey, Dunn)       | Próximamente |
 | Correlación de Pearson y Spearman          | Próximamente |
 | Regresión logística (OR) y de Poisson (RP) | Próximamente |
 
