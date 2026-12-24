@@ -12,6 +12,8 @@
   : Redactar una regresión logística o de Poisson
 - [`redactar(`*`<pairwise.htest>`*`)`](https://ganthonyr19.github.io/redactaR/reference/redactar.pairwise.htest.md)
   : Redactar comparaciones por pares
+- [`redactar(`*`<tbl_merge>`*`)`](https://ganthonyr19.github.io/redactaR/reference/redactar.tbl_merge.md)
+  : Redactar tablas unidas con tbl_merge()
 - [`redactar(`*`<tbl_regression>`*`)`](https://ganthonyr19.github.io/redactaR/reference/redactar.tbl_regression.md)
   : Redactar una tabla de regresión de gtsummary
 - [`redactar(`*`<tbl_summary>`*`)`](https://ganthonyr19.github.io/redactaR/reference/redactar.tbl_summary.md)
