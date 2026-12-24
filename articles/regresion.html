@@ -173,6 +173,45 @@ texto usaría el nombre de la columna:</p>
 <p>Con un solo nombre en <code>medida</code>, por ejemplo
 <code>"RP"</code>, el texto usa “RPc” y “RPa”.</p>
 </div>
+<div class="section level2">
+<h2 id="tablas-estratificadas">Tablas estratificadas<a class="anchor" aria-label="anchor" href="#tablas-estratificadas"></a>
+</h2>
+<p>Si ajustas el mismo modelo en cada estrato (por ejemplo, en cada
+periodo o zona) y unes las tablas con <code><a href="https://www.danieldsjoberg.com/gtsummary/reference/tbl_merge.html" class="external-link">tbl_merge()</a></code>,
+<code><a href="../reference/redactar.html">redactar()</a></code> escribe, para cada variable, su medida en cada
+estrato e indica en cuáles la asociación es significativa. Los nombres
+de los estratos se toman de <code>tab_spanner</code>, y con
+<code>estrato</code> indicas según qué se estratificó.</p>
+<p>Para separar los datos de cada estrato usa
+<code><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">dplyr::filter()</a></code>, que conserva las etiquetas de las
+variables. Con <code>datos[...]</code> o <code><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset()</a></code> se
+pierden y el texto usaría los nombres de las columnas.</p>
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">modelo_zona</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">z</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">datos_zona</span> <span class="op">&lt;-</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">gestantes</span>, <span class="va">zona</span> <span class="op">==</span> <span class="va">z</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/stats/glm.html" class="external-link">glm</a></span><span class="op">(</span></span>
+<span>    formula <span class="op">=</span> <span class="op">(</span><span class="va">anemia</span> <span class="op">==</span> <span class="st">"Sí"</span><span class="op">)</span> <span class="op">~</span> <span class="va">grupo</span> <span class="op">+</span> <span class="va">edad_gestacional</span> <span class="op">+</span> <span class="va">nivel_educativo</span>,</span>
+<span>    family <span class="op">=</span> <span class="va">poisson</span>,</span>
+<span>    data <span class="op">=</span> <span class="va">datos_zona</span></span>
+<span>  <span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>    <span class="fu"><a href="https://www.danieldsjoberg.com/gtsummary/reference/tbl_regression.html" class="external-link">tbl_regression</a></span><span class="op">(</span>exponentiate <span class="op">=</span> <span class="cn">TRUE</span>, tidy_fun <span class="op">=</span> <span class="va">robusta</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span></span>
+<span><span class="va">tabla_6</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://www.danieldsjoberg.com/gtsummary/reference/tbl_merge.html" class="external-link">tbl_merge</a></span><span class="op">(</span></span>
+<span>  tbls <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="fu">modelo_zona</span><span class="op">(</span><span class="st">"Urbana"</span><span class="op">)</span>, <span class="fu">modelo_zona</span><span class="op">(</span><span class="st">"Rural"</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>  tab_spanner <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Urbana"</span>, <span class="st">"Rural"</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="../reference/redactar.html">redactar</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">tabla_6</span>, desenlace <span class="op">=</span> <span class="st">"anemia"</span>, numero <span class="op">=</span> <span class="fl">6</span>, estrato <span class="op">=</span> <span class="st">"zona"</span>,</span>
+<span>         medida <span class="op">=</span> <span class="st">"RPaj"</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] "La tabla 6 presenta los modelos de regresión de Poisson para anemia, estratificados por zona. En cuanto a grupo de estudio, frente a control, la categoría intervención se asoció con menor prevalencia de anemia en urbana y rural (RPaj = 0,56 en urbana y 0,49 en rural; p = 0,018 y p &lt; 0,001, respectivamente). Respecto a edad gestacional, cada unidad adicional se asoció con mayor prevalencia de anemia en rural (RPaj = 1,02; p = 0,021), pero no en urbana (RPaj = 1,02; p = 0,234)."</span></span></code></pre></div>
+<p>Por defecto el texto lleva solo la medida y el valor p de cada
+estrato; los intervalos de confianza están en la tabla. Si los necesitas
+en el texto, usa <code>ic = TRUE</code>:</p>
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/redactar.html">redactar</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">tabla_6</span>, desenlace <span class="op">=</span> <span class="st">"anemia"</span>, estrato <span class="op">=</span> <span class="st">"zona"</span>, ic <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] "La tabla presenta los modelos de regresión de Poisson para anemia, estratificados por zona. En cuanto a grupo de estudio, frente a control, la categoría intervención se asoció con menor prevalencia de anemia en urbana y rural (RP = 0,56 [IC95%: 0,35 a 0,91] en urbana y 0,49 [IC95%: 0,35 a 0,70] en rural; p = 0,018 y p &lt; 0,001, respectivamente). Respecto a edad gestacional, cada unidad adicional se asoció con mayor prevalencia de anemia en rural (RP = 1,02 [IC95%: 1,003 a 1,039]; p = 0,021), pero no en urbana (RP = 1,02 [IC95%: 0,99 a 1,05]; p = 0,234)."</span></span></code></pre></div>
+</div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>
 </div>

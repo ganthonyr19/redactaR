@@ -131,3 +131,52 @@ redactar(x = tabla_5, desenlace = "anemia", numero = 5,
 
 Con un solo nombre en `medida`, por ejemplo `"RP"`, el texto usa “RPc” y
 “RPa”.
+
+## Tablas estratificadas
+
+Si ajustas el mismo modelo en cada estrato (por ejemplo, en cada periodo
+o zona) y unes las tablas con
+[`tbl_merge()`](https://www.danieldsjoberg.com/gtsummary/reference/tbl_merge.html),
+[`redactar()`](https://ganthonyr19.github.io/redactaR/reference/redactar.md)
+escribe, para cada variable, su medida en cada estrato e indica en
+cuáles la asociación es significativa. Los nombres de los estratos se
+toman de `tab_spanner`, y con `estrato` indicas según qué se
+estratificó.
+
+Para separar los datos de cada estrato usa
+[`dplyr::filter()`](https://dplyr.tidyverse.org/reference/filter.html),
+que conserva las etiquetas de las variables. Con `datos[...]` o
+[`subset()`](https://rdrr.io/r/base/subset.html) se pierden y el texto
+usaría los nombres de las columnas.
+
+``` r
+
+modelo_zona <- function(z) {
+  datos_zona <- dplyr::filter(gestantes, zona == z)
+  glm(
+    formula = (anemia == "Sí") ~ grupo + edad_gestacional + nivel_educativo,
+    family = poisson,
+    data = datos_zona
+  ) |>
+    tbl_regression(exponentiate = TRUE, tidy_fun = robusta)
+}
+
+tabla_6 <- tbl_merge(
+  tbls = list(modelo_zona("Urbana"), modelo_zona("Rural")),
+  tab_spanner = c("Urbana", "Rural")
+)
+
+redactar(x = tabla_6, desenlace = "anemia", numero = 6, estrato = "zona",
+         medida = "RPaj")
+#> [1] "La tabla 6 presenta los modelos de regresión de Poisson para anemia, estratificados por zona. En cuanto a grupo de estudio, frente a control, la categoría intervención se asoció con menor prevalencia de anemia en urbana y rural (RPaj = 0,56 en urbana y 0,49 en rural; p = 0,018 y p < 0,001, respectivamente). Respecto a edad gestacional, cada unidad adicional se asoció con mayor prevalencia de anemia en rural (RPaj = 1,02; p = 0,021), pero no en urbana (RPaj = 1,02; p = 0,234)."
+```
+
+Por defecto el texto lleva solo la medida y el valor p de cada estrato;
+los intervalos de confianza están en la tabla. Si los necesitas en el
+texto, usa `ic = TRUE`:
+
+``` r
+
+redactar(x = tabla_6, desenlace = "anemia", estrato = "zona", ic = TRUE)
+#> [1] "La tabla presenta los modelos de regresión de Poisson para anemia, estratificados por zona. En cuanto a grupo de estudio, frente a control, la categoría intervención se asoció con menor prevalencia de anemia en urbana y rural (RP = 0,56 [IC95%: 0,35 a 0,91] en urbana y 0,49 [IC95%: 0,35 a 0,70] en rural; p = 0,018 y p < 0,001, respectivamente). Respecto a edad gestacional, cada unidad adicional se asoció con mayor prevalencia de anemia en rural (RP = 1,02 [IC95%: 1,003 a 1,039]; p = 0,021), pero no en urbana (RP = 1,02 [IC95%: 0,99 a 1,05]; p = 0,234)."
+```

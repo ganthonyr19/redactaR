@@ -71,6 +71,20 @@ redactar(
   alfa = 0.05,
   idioma = c("es", "en")
 )
+
+# Tablas de regresión estratificadas: tbl_merge() de varias tbl_regression()
+redactar(
+  x,
+  desenlace = NULL,
+  numero = NULL,
+  terminos = NULL,
+  incluir = c("significativas", "todas"),
+  medida = NULL,
+  estrato = "estrato",
+  ic = FALSE,
+  alfa = 0.05,
+  idioma = c("es", "en")
+)
 ```
 
 ## Argumentos
@@ -94,6 +108,8 @@ redactar(
 | `niveles` | Cuántas categorías se mencionan en las variables con tres o más. Por defecto, 2. |
 | `grupo` | En tablas con `by`, cómo nombrar la variable de grupo, por ejemplo `"el sexo"`. |
 | `incluir` | En tablas de regresión: `"significativas"` (por defecto) redacta solo las variables con p menor que `alfa`; `"todas"`, todas. |
+| `estrato` | En tablas estratificadas, según qué se estratificó, por ejemplo `"periodo"`. |
+| `ic` | En tablas estratificadas, si `TRUE` escribe el intervalo de confianza de cada estrato. |
 | `alfa` | Nivel de significancia. Por defecto, 0,05. |
 | `idioma` | `"es"` (por defecto) o `"en"`. |
 

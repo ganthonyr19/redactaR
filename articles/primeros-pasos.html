@@ -136,6 +136,20 @@ argumentos u otros:</p>
 <span>  medida <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  alfa <span class="op">=</span> <span class="fl">0.05</span>,</span>
 <span>  idioma <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"es"</span>, <span class="st">"en"</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Tablas de regresión estratificadas: tbl_merge() de varias tbl_regression()</span></span>
+<span><span class="fu"><a href="../reference/redactar.html">redactar</a></span><span class="op">(</span></span>
+<span>  <span class="va">x</span>,</span>
+<span>  desenlace <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  numero <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  terminos <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  incluir <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"significativas"</span>, <span class="st">"todas"</span><span class="op">)</span>,</span>
+<span>  medida <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  estrato <span class="op">=</span> <span class="st">"estrato"</span>,</span>
+<span>  ic <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  alfa <span class="op">=</span> <span class="fl">0.05</span>,</span>
+<span>  idioma <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"es"</span>, <span class="st">"en"</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <div class="section level2">
 <h2 id="argumentos">Argumentos<a class="anchor" aria-label="anchor" href="#argumentos"></a>
@@ -233,6 +247,16 @@ por ejemplo <code>"el sexo"</code>.</td>
 <td>En tablas de regresión: <code>"significativas"</code> (por defecto)
 redacta solo las variables con p menor que <code>alfa</code>;
 <code>"todas"</code>, todas.</td>
+</tr>
+<tr class="even">
+<td><code>estrato</code></td>
+<td>En tablas estratificadas, según qué se estratificó, por ejemplo
+<code>"periodo"</code>.</td>
+</tr>
+<tr class="odd">
+<td><code>ic</code></td>
+<td>En tablas estratificadas, si <code>TRUE</code> escribe el intervalo
+de confianza de cada estrato.</td>
 </tr>
 <tr class="even">
 <td><code>alfa</code></td>
