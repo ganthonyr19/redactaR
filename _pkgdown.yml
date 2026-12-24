@@ -9,6 +9,8 @@ template:
     heading_font: {google: "Playfair Display"}
 
 navbar:
+  bg: primary
+  type: dark
   structure:
     left:  [intro, reference, articles]
     right: [search, github]
