@@ -2,6 +2,11 @@ url: https://ganthonyr19.github.io/redactaR/
 lang: es
 template:
   bootstrap: 5
+  bslib:
+    primary: "#5E1A2A"
+    link-color: "#5E1A2A"
+    navbar-bg: "#5E1A2A"
+    heading_font: {google: "Playfair Display"}
 
 navbar:
   structure:
