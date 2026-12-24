@@ -33,7 +33,7 @@ tabla_2 <- tbl_summary(
   by = grupo,
   include = c(edad, zona, hemoglobina, anemia)
 ) |>
-  add_p()
+  add_p(pvalue_fun = label_style_pvalue(digits = 3))  # p con 3 decimales
 
 redactar(x = tabla_2, numero = 2, grupo = "el grupo de estudio")
 #> [1] "La tabla 2 presenta la distribución de las variables según el grupo de estudio. La mediana de edad fue de 25,5 (Q1-Q3: 21,0-30,0) en control y 26,0 (Q1-Q3: 23,0-30,0) en intervención, sin diferencias estadísticamente significativas según el grupo de estudio (U de Mann-Whitney, p = 0,192). En cuanto a zona de residencia, la categoría urbana representó 52,0% (n = 78) en control y 51,3% (n = 77) en intervención, sin diferencias estadísticamente significativas según el grupo de estudio (chi cuadrado, p = 0,908). La mediana de hemoglobina fue de 10,9 (Q1-Q3: 10,3-11,4) en control y 11,6 (Q1-Q3: 10,8-12,3) en intervención, con diferencias estadísticamente significativas según el grupo de estudio (U de Mann-Whitney, p < 0,001). La frecuencia de anemia fue de 58,0% (n = 87) en control y 30,0% (n = 45) en intervención, con diferencias estadísticamente significativas según el grupo de estudio (chi cuadrado, p < 0,001)."

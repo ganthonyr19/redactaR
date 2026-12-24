@@ -50,10 +50,33 @@ tabla_2 <- tbl_summary(
   by = grupo,
   include = c(edad, zona, nivel_educativo, hemoglobina, anemia)
 ) |>
-  add_p()
+  add_p(pvalue_fun = label_style_pvalue(digits = 3))
 redactar(x = tabla_2, numero = 2, grupo = "el grupo de estudio")
 #> [1] "La tabla 2 presenta la distribución de las variables según el grupo de estudio. La mediana de edad fue de 25,5 (Q1-Q3: 21,0-30,0) en control y 26,0 (Q1-Q3: 23,0-30,0) en intervención. En cuanto a zona de residencia, la categoría urbana representó 52,0% (n = 78) en control y 51,3% (n = 77) en intervención. Respecto a nivel educativo, la categoría más frecuente fue secundaria en todos los grupos (54,4% en control y 52,4% en intervención). La mediana de hemoglobina fue de 10,9 (Q1-Q3: 10,3-11,4) en control y 11,6 (Q1-Q3: 10,8-12,3) en intervención. La frecuencia de anemia fue de 58,0% (n = 87) en control y 30,0% (n = 45) en intervención."
 ```
+
+### Valor p con tres decimales
+
+[`redactar()`](https://ganthonyr19.github.io/redactaR/reference/redactar.md)
+escribe el valor p con tres decimales (p = 0,192), como piden la mayoría
+de tesis y revistas. Por defecto, gtsummary muestra un solo decimal
+cuando p es mayor de 0,1 (0,2), y la tabla y el texto no coincidirían.
+Para que coincidan, pide tres decimales en
+[`add_p()`](https://www.danieldsjoberg.com/gtsummary/reference/add_p.html):
+
+``` r
+
+add_p(pvalue_fun = label_style_pvalue(digits = 3))
+```
+
+O fíjalo una sola vez, al inicio de tu script, para todas las tablas:
+
+``` r
+
+set_gtsummary_theme(list("pkgwide-fn:pvalue_fun" = label_style_pvalue(digits = 3)))
+```
+
+### Prueba usada
 
 Ojo: por defecto,
 [`add_p()`](https://www.danieldsjoberg.com/gtsummary/reference/add_p.html)
