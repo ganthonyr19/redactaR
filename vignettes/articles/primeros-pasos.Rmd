@@ -63,7 +63,8 @@ redactar(
   idioma = c("es", "en")
 )
 
-# Tablas de regresión de gtsummary: tbl_regression()
+# Tablas de regresión de gtsummary: tbl_regression() y
+# tbl_merge() de un análisis crudo (tbl_uvregression()) y uno ajustado
 redactar(
   x,
   desenlace = NULL,
@@ -87,7 +88,7 @@ redactar(
 | `desenlace` | Nombre del desenlace del modelo, por ejemplo `"anemia"`. |
 | `terminos` | Variables del modelo que se redactan. Por defecto, todas. |
 | `etiquetas` | Nombres de esas variables para el texto. |
-| `medida` | Nombre de la medida. Por defecto, `"OR"` (logística) o `"RP"` (Poisson). |
+| `medida` | Nombre de la medida. Por defecto, `"OR"` (logística) o `"RP"` (Poisson). En tablas con crudo y ajustado acepta dos nombres, por ejemplo `c("RPcr", "RPaj")`. |
 | `robusta` | Si se usa varianza robusta. Por defecto, `TRUE` en Poisson. |
 | `crudos` | Si se redactan también las medidas crudas junto a las ajustadas. |
 | `nivel` | Nivel de confianza en porcentaje. Por defecto, 95. |
