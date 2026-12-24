@@ -182,8 +182,9 @@ oracion_regresion <- function(termino, desenlace, medida, est, nivel, alfa,
 #' @noRd
 oracion_cruda_ajustada <- function(termino, desenlace, medida, crudo, ajustado,
                                    nivel, alfa, idioma) {
-  txt_c <- texto_medida(paste0(medida, "c"), crudo, nivel, idioma)
-  txt_a <- texto_medida(paste0(medida, "a"), ajustado, nivel, idioma)
+  medidas <- if (length(medida) == 2) medida else paste0(medida, c("c", "a"))
+  txt_c <- texto_medida(medidas[1], crudo, nivel, idioma)
+  txt_a <- texto_medida(medidas[2], ajustado, nivel, idioma)
   sig_c <- crudo$p < alfa
   sig_a <- ajustado$p < alfa
 
