@@ -55,3 +55,6 @@ reference:
 - title: Formato
   contents:
   - starts_with("formatear_")
+- title: Datos de ejemplo
+  contents:
+  - gestantes

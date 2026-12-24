@@ -12,36 +12,39 @@ library(gtsummary)
 ```
 
 Si tus tablas están hechas con gtsummary, `redactar()` escribe el párrafo de
-la tabla completa, con las cifras tomadas de la propia tabla:
+la tabla completa, con las cifras tomadas de la propia tabla. Los ejemplos usan
+`gestantes`, datos simulados de un estudio de anemia que vienen con redactaR
+(`?gestantes`).
+
+## Tabla descriptiva
 
 ```{r, message = FALSE}
-tabla <- tbl_summary(
-  data = data.frame(
-    sexo = c(rep("Hombre", 13), rep("Mujer", 7)),
-    edad = c(25, 31, 45, 52, 38, 61, 47, 33, 58, 40,
-             29, 66, 51, 44, 37, 55, 48, 62, 35, 42)
-  ),
-  label = list(sexo ~ "Sexo", edad ~ "Edad"),
-  statistic = list(all_continuous() ~ "{mean} ({sd})")
-)
-redactar(x = tabla, numero = 1, unidad = "pacientes")
+tabla_1 <- tbl_summary(data = gestantes, include = -c(id, grupo))
+redactar(x = tabla_1, numero = 1, unidad = "gestantes")
 ```
+
+Si una tabla presenta la media y la desviación estándar, el texto también:
+
+```{r, message = FALSE}
+tbl_summary(
+  data = gestantes,
+  include = c(edad, hemoglobina),
+  statistic = list(all_continuous() ~ "{mean} ({sd})")
+) |>
+  redactar(numero = 1, unidad = "gestantes")
+```
+
+## Tabla con grupos y valor p
 
 También redacta tablas con `by` y `add_p()`: los valores de cada grupo, la
 prueba que usó gtsummary y su valor p. Con `grupo` indicas cómo nombrar la
 variable de grupo en el texto:
 
 ```{r, message = FALSE}
-datos <- data.frame(
-  grupo  = rep(c("Control", "Caso"), each = 10),
-  anemia = c(rep("Sí", 2), rep("No", 8), rep("Sí", 7), rep("No", 3)),
-  hb     = c(13.1, 12.8, 13.5, 12.9, 13.3, 12.7, 13.0, 13.6, 12.5, 13.2,
-             11.2, 10.8, 11.5, 11.9, 10.5, 11.1, 12.0, 11.4, 10.9, 11.6)
-)
 tabla_2 <- tbl_summary(
-  data = datos,
+  data = gestantes,
   by = grupo,
-  label = list(anemia ~ "Anemia", hb ~ "Hemoglobina")
+  include = c(edad, zona, nivel_educativo, hemoglobina, anemia)
 ) |>
   add_p()
 redactar(x = tabla_2, numero = 2, grupo = "el grupo de estudio")
