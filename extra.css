@@ -5,6 +5,12 @@
   width: 200px;
 }
 
+/* El encabezado de la portada se ajusta al título, sin espacio extra:
+   pkgdown le da una altura mínima pensada para stickers pequeños */
+.template-home .page-header {
+  min-height: 0;
+}
+
 /* En las demás páginas */
 img.logo {
   width: 200px;
