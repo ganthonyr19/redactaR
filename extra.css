@@ -1,0 +1,18 @@
+/* Sticker de redactaR */
+
+/* En la portada se muestra el sticker grande y centrado del README,
+   así que se oculta el pequeño que pkgdown pone a la derecha */
+.template-home img.logo {
+  display: none;
+}
+
+/* En las demás páginas, el sticker un poco más grande */
+img.logo {
+  width: 140px;
+}
+
+@media (max-width: 575.98px) {
+  img.logo {
+    width: 90px;
+  }
+}
