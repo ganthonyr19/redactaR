@@ -1,7 +1,5 @@
 # redactaR
 
-![Sticker de redactaR](reference/figures/logo.png)
-
 **redactaR** convierte los resultados de tus análisis en R en el párrafo
 de resultados listo para tu tesis o artículo, redactado en español, con
 coma decimal y el formato que piden las facultades y revistas de
