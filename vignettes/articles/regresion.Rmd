@@ -113,3 +113,43 @@ redactar(x = tabla_5, desenlace = "anemia", numero = 5,
 Con un solo nombre en `medida`, por ejemplo `"RP"`, el texto usa "RPc" y
 "RPa".
 
+## Tablas estratificadas
+
+Si ajustas el mismo modelo en cada estrato (por ejemplo, en cada periodo o
+zona) y unes las tablas con `tbl_merge()`, `redactar()` escribe, para cada
+variable, su medida en cada estrato e indica en cuáles la asociación es
+significativa. Los nombres de los estratos se toman de `tab_spanner`, y con
+`estrato` indicas según qué se estratificó.
+
+Para separar los datos de cada estrato usa `dplyr::filter()`, que conserva las
+etiquetas de las variables. Con `datos[...]` o `subset()` se pierden y el texto
+usaría los nombres de las columnas.
+
+```{r, message = FALSE}
+modelo_zona <- function(z) {
+  datos_zona <- dplyr::filter(gestantes, zona == z)
+  glm(
+    formula = (anemia == "Sí") ~ grupo + edad_gestacional + nivel_educativo,
+    family = poisson,
+    data = datos_zona
+  ) |>
+    tbl_regression(exponentiate = TRUE, tidy_fun = robusta)
+}
+
+tabla_6 <- tbl_merge(
+  tbls = list(modelo_zona("Urbana"), modelo_zona("Rural")),
+  tab_spanner = c("Urbana", "Rural")
+)
+
+redactar(x = tabla_6, desenlace = "anemia", numero = 6, estrato = "zona",
+         medida = "RPaj")
+```
+
+Por defecto el texto lleva solo la medida y el valor p de cada estrato; los
+intervalos de confianza están en la tabla. Si los necesitas en el texto, usa
+`ic = TRUE`:
+
+```{r}
+redactar(x = tabla_6, desenlace = "anemia", estrato = "zona", ic = TRUE)
+```
+
