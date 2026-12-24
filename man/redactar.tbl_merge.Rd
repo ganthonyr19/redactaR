@@ -11,15 +11,17 @@
   terminos = NULL,
   incluir = c("significativas", "todas"),
   medida = NULL,
+  estrato = "estrato",
+  ic = FALSE,
   alfa = 0.05,
   idioma = c("es", "en"),
   ...
 )
 }
 \arguments{
-\item{x}{Tabla creada con \code{gtsummary::tbl_merge()} a partir de
-\code{tbl_uvregression()} (crudo) y \code{tbl_regression()} (ajustado), ambas con
-\code{exponentiate = TRUE}.}
+\item{x}{Tabla creada con \code{gtsummary::tbl_merge()} a partir de tablas con
+\code{exponentiate = TRUE}: \code{tbl_uvregression()} y \code{tbl_regression()} (crudo
+y ajustado), o varias \code{tbl_regression()} (estratificado).}
 
 \item{desenlace}{Nombre del desenlace para el texto, por ejemplo
 \code{"bajo peso al nacer"}. Si se omite, se usa el nombre de la variable del
@@ -35,10 +37,18 @@ significativas.}
 \item{incluir}{\code{"significativas"} (por defecto) para redactar solo las
 variables con p menor que \code{alfa}, o \code{"todas"}.}
 
-\item{medida}{Nombre de la medida. Con un nombre, por ejemplo \code{"RP"}, se
-escribe "RPc" para la cruda y "RPa" para la ajustada. Con dos, por
-ejemplo \code{c("RPcr", "RPaj")}, se usan tal cual. Por defecto \code{"OR"} para
-la logística y \code{"RP"} para Poisson.}
+\item{medida}{Nombre de la medida. Por defecto \code{"OR"} para la logística y
+\code{"RP"} para Poisson. En tablas con crudo y ajustado, con un nombre, por
+ejemplo \code{"RP"}, se escribe "RPc" y "RPa"; con dos, por ejemplo
+\code{c("RPcr", "RPaj")}, se usan tal cual.}
+
+\item{estrato}{Solo para tablas estratificadas: según qué se estratificó,
+para la primera oración, por ejemplo \code{"periodo"} ("...estratificados por
+periodo"). Por defecto, \code{"estrato"}.}
+
+\item{ic}{Solo para tablas estratificadas: si \code{TRUE}, escribe el intervalo
+de confianza de cada estrato. Por defecto \code{FALSE}, para que la oración
+no sea muy larga: los intervalos están en la tabla.}
 
 \item{alfa}{Nivel de significancia. Por defecto, 0,05.}
 
@@ -50,17 +60,24 @@ la logística y \code{"RP"} para Poisson.}
 Texto con el párrafo de resultados.
 }
 \description{
-Redacta el párrafo de resultados de una tabla creada con
-\code{gtsummary::tbl_merge()} que une un análisis crudo
-(\code{gtsummary::tbl_uvregression()}) y uno ajustado
-(\code{gtsummary::tbl_regression()}), en ese orden. Cada variable se redacta
-con su medida cruda y la ajustada, tomadas de la propia tabla.
+Redacta el párrafo de resultados de una tabla de regresión creada con
+\code{gtsummary::tbl_merge()}. Las cifras se toman de la propia tabla. Admite
+dos casos:
 }
 \details{
+\itemize{
+\item \strong{Crudo y ajustado:} un análisis crudo (\code{gtsummary::tbl_uvregression()})
+y uno ajustado (\code{gtsummary::tbl_regression()}), en ese orden. Cada
+variable se redacta con su medida cruda y la ajustada.
+\item \strong{Estratificado:} el mismo modelo (\code{gtsummary::tbl_regression()})
+ajustado en cada estrato, por ejemplo en cada periodo. Cada variable se
+redacta con su medida en cada estrato. Los nombres de los estratos se
+toman de \code{tab_spanner}.
+}
+
 Por defecto solo se redactan las variables con asociación
-estadísticamente significativa en el análisis crudo, en el ajustado o en
-ambos. Con \code{incluir = "todas"} se redactan todas, y con \code{terminos} eliges
-cuáles.
+estadísticamente significativa en al menos uno de los análisis. Con
+\code{incluir = "todas"} se redactan todas, y con \code{terminos} eliges cuáles.
 }
 \examples{
 \dontshow{if (requireNamespace("gtsummary", quietly = TRUE) && requireNamespace("broom.helpers", quietly = TRUE)) withAutoprint(\{ # examplesIf}
@@ -83,5 +100,17 @@ tabla_5 <- gtsummary::tbl_merge(
 )
 redactar(x = tabla_5, desenlace = "anemia", numero = 5,
          medida = c("RPcr", "RPaj"))
+
+# Estratificado: el mismo modelo en cada zona de residencia
+por_zona <- lapply(c("Urbana", "Rural"), function(z) {
+  gtsummary::tbl_regression(
+    x = glm(formula = an ~ grupo + edad, family = poisson,
+            data = gestantes[gestantes$zona == z, ]),
+    exponentiate = TRUE
+  )
+})
+tabla_6 <- gtsummary::tbl_merge(tbls = por_zona,
+                                tab_spanner = c("Urbana", "Rural"))
+redactar(x = tabla_6, desenlace = "anemia", numero = 6, estrato = "zona")
 \dontshow{\}) # examplesIf}
 }
