@@ -5,6 +5,7 @@ datos_reg$anemia01 <- as.integer(datos_reg$anemia != "No")
 
 test_that("redacta solo las variables significativas por defecto", {
   skip_if_not_installed("gtsummary")
+  skip_if_not_installed("broom.helpers")
   skip_if_not_installed("parameters")
   # Las categor\u00edas con tildes solo se leen bien en sesiones UTF-8
   skip_if_not(l10n_info()$`UTF-8`)
@@ -23,6 +24,7 @@ test_that("redacta solo las variables significativas por defecto", {
 
 test_that("las cifras coinciden con redactar() sobre el glm robusto", {
   skip_if_not_installed("gtsummary")
+  skip_if_not_installed("broom.helpers")
   skip_if_not_installed("parameters")
   skip_if_not(l10n_info()$`UTF-8`)
   modelo <- glm(I(bajo_peso != "No") ~ anemia + zona + edad,
@@ -36,6 +38,7 @@ test_that("las cifras coinciden con redactar() sobre el glm robusto", {
 
 test_that("incluir, terminos y medida cambian lo redactado", {
   skip_if_not_installed("gtsummary")
+  skip_if_not_installed("broom.helpers")
   modelo <- glm(anemia01 ~ grupo + nivel_educativo, family = poisson,
                 data = datos_reg)
   tabla <- gtsummary::tbl_regression(modelo, exponentiate = TRUE)
@@ -50,6 +53,7 @@ test_that("incluir, terminos y medida cambian lo redactado", {
 
 test_that("regresi\u00f3n log\u00edstica, sin significativas e ingl\u00e9s", {
   skip_if_not_installed("gtsummary")
+  skip_if_not_installed("broom.helpers")
   logit <- glm(anemia01 ~ grupo, family = binomial, data = datos_reg)
   tabla <- gtsummary::tbl_regression(logit, exponentiate = TRUE)
   expect_match(redactar(tabla, desenlace = "anemia"), "menor probabilidad de anemia (OR = ", fixed = TRUE)

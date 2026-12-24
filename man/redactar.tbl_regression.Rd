@@ -62,7 +62,7 @@ Para una regresión de Poisson con varianza robusta, crea la tabla así:
 \verb{tbl_regression(modelo, exponentiate = TRUE, tidy_fun = \\(x, ...) tidy_robust(x, vcov = "HC0", ...))}.
 }
 \examples{
-\dontshow{if (requireNamespace("gtsummary", quietly = TRUE) && requireNamespace("parameters", quietly = TRUE)) withAutoprint(\{ # examplesIf}
+\dontshow{if (requireNamespace("gtsummary", quietly = TRUE) && requireNamespace("broom.helpers", quietly = TRUE) && requireNamespace("parameters", quietly = TRUE)) (if (getRversion() >= "3.4") withAutoprint else force)(\{ # examplesIf}
 gestantes$bpn <- as.integer(gestantes$bajo_peso != "No")
 modelo <- glm(formula = bpn ~ anemia + zona + edad, family = poisson,
               data = gestantes)
