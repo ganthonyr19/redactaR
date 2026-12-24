@@ -33,3 +33,36 @@ redactar(x = modelo, terminos = "anemia", desenlace = "bajo peso al nacer",
          crudos = TRUE)
 ```
 
+## Tablas de regresión de gtsummary
+
+Si presentas el modelo con `tbl_regression()`, `redactar()` escribe el párrafo
+de la tabla con las cifras que ella muestra. Por defecto solo redacta las
+variables con asociación estadísticamente significativa; con
+`incluir = "todas"` redacta todas.
+
+Para que la tabla use varianza robusta, como se recomienda en la regresión de
+Poisson para razones de prevalencia, usa `tidy_robust()` de gtsummary
+(necesita el paquete parameters):
+
+```{r, message = FALSE}
+library(gtsummary)
+
+modelo_anemia <- glm(
+  formula = (anemia == "Sí") ~ grupo + zona + nivel_educativo + edad_gestacional,
+  family = poisson,
+  data = gestantes
+)
+
+tabla_4 <- tbl_regression(
+  x = modelo_anemia,
+  exponentiate = TRUE,
+  tidy_fun = \(x, ...) tidy_robust(x, vcov = "HC0", ...)
+)
+
+redactar(x = tabla_4, desenlace = "anemia", numero = 4, medida = "RPaj")
+```
+
+Sin `tidy_fun`, gtsummary usa la varianza clásica del modelo y los intervalos
+de confianza y valores p cambian. Como `redactar()` toma las cifras de la
+tabla, el texto siempre coincide con lo que la tabla muestra.
+
