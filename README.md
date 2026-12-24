@@ -1,7 +1,10 @@
 
 <!-- README.md se genera a partir de README.Rmd. Edita este archivo. -->
+<p align="center">
+<img src="man/figures/logo.png" width="240" alt="Sticker de redactaR" />
+</p>
 
-# redactaR <img src="man/figures/logo.png" align="right" height="139" alt="Sticker de redactaR" />
+# redactaR
 
 **redactaR** convierte los resultados de tus análisis en R en el párrafo
 de resultados listo para tu tesis o artículo, redactado en español, con
