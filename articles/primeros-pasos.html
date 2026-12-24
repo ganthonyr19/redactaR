@@ -125,7 +125,8 @@ argumentos u otros:</p>
 <span>  idioma <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"es"</span>, <span class="st">"en"</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># Tablas de regresión de gtsummary: tbl_regression()</span></span>
+<span><span class="co"># Tablas de regresión de gtsummary: tbl_regression() y</span></span>
+<span><span class="co"># tbl_merge() de un análisis crudo (tbl_uvregression()) y uno ajustado</span></span>
 <span><span class="fu"><a href="../reference/redactar.html">redactar</a></span><span class="op">(</span></span>
 <span>  <span class="va">x</span>,</span>
 <span>  desenlace <span class="op">=</span> <span class="cn">NULL</span>,</span>
@@ -185,7 +186,8 @@ ejemplo <code>list(varones = hb_v, mujeres = hb_m)</code>.</td>
 <tr class="even">
 <td><code>medida</code></td>
 <td>Nombre de la medida. Por defecto, <code>"OR"</code> (logística) o
-<code>"RP"</code> (Poisson).</td>
+<code>"RP"</code> (Poisson). En tablas con crudo y ajustado acepta dos
+nombres, por ejemplo <code>c("RPcr", "RPaj")</code>.</td>
 </tr>
 <tr class="odd">
 <td><code>robusta</code></td>

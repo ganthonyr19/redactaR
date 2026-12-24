@@ -72,3 +72,62 @@ intervalos de confianza y valores p cambian. Como
 [`redactar()`](https://ganthonyr19.github.io/redactaR/reference/redactar.md)
 toma las cifras de la tabla, el texto siempre coincide con lo que la
 tabla muestra.
+
+## Tablas con análisis crudo y ajustado
+
+Si unes con
+[`tbl_merge()`](https://www.danieldsjoberg.com/gtsummary/reference/tbl_merge.html)
+el análisis crudo
+([`tbl_uvregression()`](https://www.danieldsjoberg.com/gtsummary/reference/tbl_uvregression.html))
+y el ajustado
+([`tbl_regression()`](https://www.danieldsjoberg.com/gtsummary/reference/tbl_regression.html)),
+en ese orden,
+[`redactar()`](https://ganthonyr19.github.io/redactaR/reference/redactar.md)
+escribe cada variable con su medida cruda y la ajustada. Por defecto
+incluye las variables significativas en el crudo, en el ajustado o en
+ambos.
+
+[`tbl_uvregression()`](https://www.danieldsjoberg.com/gtsummary/reference/tbl_uvregression.html)
+usa, para cada variable, todas las observaciones sin datos perdidos en
+esa variable, así que el N del análisis crudo puede ser distinto del
+ajustado. Para que sean comparables, quita antes los datos perdidos de
+las variables del modelo. Hazlo con
+[`tidyr::drop_na()`](https://tidyr.tidyverse.org/reference/drop_na.html),
+que conserva las etiquetas de las variables;
+[`subset()`](https://rdrr.io/r/base/subset.html) o `[` las borran y el
+texto usaría el nombre de la columna:
+
+``` r
+
+datos_modelo <- tidyr::drop_na(gestantes, anemia, grupo, zona, edad_gestacional)
+robusta <- \(x, ...) tidy_robust(x, vcov = "HC0", ...)
+
+crudo <- tbl_uvregression(
+  data = datos_modelo,
+  y = anemia == "Sí",
+  include = c(grupo, zona, edad_gestacional),
+  method = glm,
+  method.args = list(family = poisson),
+  exponentiate = TRUE,
+  tidy_fun = robusta
+)
+
+ajustado <- tbl_regression(
+  x = glm(formula = (anemia == "Sí") ~ grupo + zona + edad_gestacional,
+          family = poisson, data = datos_modelo),
+  exponentiate = TRUE,
+  tidy_fun = robusta
+)
+
+tabla_5 <- tbl_merge(
+  tbls = list(crudo, ajustado),
+  tab_spanner = c("Crudo", "Ajustado")
+)
+
+redactar(x = tabla_5, desenlace = "anemia", numero = 5,
+         medida = c("RPcr", "RPaj"))
+#> [1] "La tabla 5 presenta los modelos de regresión de Poisson crudo y ajustado para anemia. Se encontró una asociación estadísticamente significativa entre grupo de estudio (intervención frente a control) y anemia, tanto en el análisis crudo (RPcr = 0,50; IC95%: 0,38 a 0,67; p < 0,001) como en el ajustado (RPaj = 0,50; IC95%: 0,38 a 0,67; p < 0,001). Se encontró una asociación estadísticamente significativa entre zona de residencia (rural frente a urbana) y anemia, tanto en el análisis crudo (RPcr = 1,50; IC95%: 1,15 a 1,95; p = 0,003) como en el ajustado (RPaj = 1,55; IC95%: 1,20 a 1,99; p < 0,001). No se encontró una asociación estadísticamente significativa entre edad gestacional y anemia en el análisis crudo (RPcr = 1,02; IC95%: 0,998 a 1,033; p = 0,078), pero sí en el ajustado (RPaj = 1,02; IC95%: 1,001 a 1,033; p = 0,037)."
+```
+
+Con un solo nombre en `medida`, por ejemplo `"RP"`, el texto usa “RPc” y
+“RPa”.

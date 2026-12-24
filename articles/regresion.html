@@ -125,7 +125,56 @@ modelo y los intervalos de confianza y valores p cambian. Como
 <code><a href="../reference/redactar.html">redactar()</a></code> toma las cifras de la tabla, el texto siempre
 coincide con lo que la tabla muestra.</p>
 </div>
-  </main>
+<div class="section level2">
+<h2 id="tablas-con-análisis-crudo-y-ajustado">Tablas con análisis crudo y ajustado<a class="anchor" aria-label="anchor" href="#tablas-con-an%C3%A1lisis-crudo-y-ajustado"></a>
+</h2>
+<p>Si unes con <code><a href="https://www.danieldsjoberg.com/gtsummary/reference/tbl_merge.html" class="external-link">tbl_merge()</a></code> el análisis crudo
+(<code><a href="https://www.danieldsjoberg.com/gtsummary/reference/tbl_uvregression.html" class="external-link">tbl_uvregression()</a></code>) y el ajustado
+(<code><a href="https://www.danieldsjoberg.com/gtsummary/reference/tbl_regression.html" class="external-link">tbl_regression()</a></code>), en ese orden, <code><a href="../reference/redactar.html">redactar()</a></code>
+escribe cada variable con su medida cruda y la ajustada. Por defecto
+incluye las variables significativas en el crudo, en el ajustado o en
+ambos.</p>
+<p><code><a href="https://www.danieldsjoberg.com/gtsummary/reference/tbl_uvregression.html" class="external-link">tbl_uvregression()</a></code> usa, para cada variable, todas las
+observaciones sin datos perdidos en esa variable, así que el N del
+análisis crudo puede ser distinto del ajustado. Para que sean
+comparables, quita antes los datos perdidos de las variables del modelo.
+Hazlo con <code><a href="https://tidyr.tidyverse.org/reference/drop_na.html" class="external-link">tidyr::drop_na()</a></code>, que conserva las etiquetas de
+las variables; <code><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset()</a></code> o <code>[</code> las borran y el
+texto usaría el nombre de la columna:</p>
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">datos_modelo</span> <span class="op">&lt;-</span> <span class="fu">tidyr</span><span class="fu">::</span><span class="fu"><a href="https://tidyr.tidyverse.org/reference/drop_na.html" class="external-link">drop_na</a></span><span class="op">(</span><span class="va">gestantes</span>, <span class="va">anemia</span>, <span class="va">grupo</span>, <span class="va">zona</span>, <span class="va">edad_gestacional</span><span class="op">)</span></span>
+<span><span class="va">robusta</span> <span class="op">&lt;-</span> \<span class="op">(</span><span class="va">x</span>, <span class="va">...</span><span class="op">)</span> <span class="fu"><a href="https://www.danieldsjoberg.com/gtsummary/reference/custom_tidiers.html" class="external-link">tidy_robust</a></span><span class="op">(</span><span class="va">x</span>, vcov <span class="op">=</span> <span class="st">"HC0"</span>, <span class="va">...</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">crudo</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://www.danieldsjoberg.com/gtsummary/reference/tbl_uvregression.html" class="external-link">tbl_uvregression</a></span><span class="op">(</span></span>
+<span>  data <span class="op">=</span> <span class="va">datos_modelo</span>,</span>
+<span>  y <span class="op">=</span> <span class="va">anemia</span> <span class="op">==</span> <span class="st">"Sí"</span>,</span>
+<span>  include <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">grupo</span>, <span class="va">zona</span>, <span class="va">edad_gestacional</span><span class="op">)</span>,</span>
+<span>  method <span class="op">=</span> <span class="va">glm</span>,</span>
+<span>  method.args <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>family <span class="op">=</span> <span class="va">poisson</span><span class="op">)</span>,</span>
+<span>  exponentiate <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  tidy_fun <span class="op">=</span> <span class="va">robusta</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">ajustado</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://www.danieldsjoberg.com/gtsummary/reference/tbl_regression.html" class="external-link">tbl_regression</a></span><span class="op">(</span></span>
+<span>  x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/glm.html" class="external-link">glm</a></span><span class="op">(</span>formula <span class="op">=</span> <span class="op">(</span><span class="va">anemia</span> <span class="op">==</span> <span class="st">"Sí"</span><span class="op">)</span> <span class="op">~</span> <span class="va">grupo</span> <span class="op">+</span> <span class="va">zona</span> <span class="op">+</span> <span class="va">edad_gestacional</span>,</span>
+<span>          family <span class="op">=</span> <span class="va">poisson</span>, data <span class="op">=</span> <span class="va">datos_modelo</span><span class="op">)</span>,</span>
+<span>  exponentiate <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  tidy_fun <span class="op">=</span> <span class="va">robusta</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">tabla_5</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://www.danieldsjoberg.com/gtsummary/reference/tbl_merge.html" class="external-link">tbl_merge</a></span><span class="op">(</span></span>
+<span>  tbls <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="va">crudo</span>, <span class="va">ajustado</span><span class="op">)</span>,</span>
+<span>  tab_spanner <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Crudo"</span>, <span class="st">"Ajustado"</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="../reference/redactar.html">redactar</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">tabla_5</span>, desenlace <span class="op">=</span> <span class="st">"anemia"</span>, numero <span class="op">=</span> <span class="fl">5</span>,</span>
+<span>         medida <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"RPcr"</span>, <span class="st">"RPaj"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] "La tabla 5 presenta los modelos de regresión de Poisson crudo y ajustado para anemia. Se encontró una asociación estadísticamente significativa entre grupo de estudio (intervención frente a control) y anemia, tanto en el análisis crudo (RPcr = 0,50; IC95%: 0,38 a 0,67; p &lt; 0,001) como en el ajustado (RPaj = 0,50; IC95%: 0,38 a 0,67; p &lt; 0,001). Se encontró una asociación estadísticamente significativa entre zona de residencia (rural frente a urbana) y anemia, tanto en el análisis crudo (RPcr = 1,50; IC95%: 1,15 a 1,95; p = 0,003) como en el ajustado (RPaj = 1,55; IC95%: 1,20 a 1,99; p &lt; 0,001). No se encontró una asociación estadísticamente significativa entre edad gestacional y anemia en el análisis crudo (RPcr = 1,02; IC95%: 0,998 a 1,033; p = 0,078), pero sí en el ajustado (RPaj = 1,02; IC95%: 1,001 a 1,033; p = 0,037)."</span></span></code></pre></div>
+<p>Con un solo nombre en <code>medida</code>, por ejemplo
+<code>"RP"</code>, el texto usa “RPc” y “RPa”.</p>
+</div>
+  </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
+    </nav></aside>
 </div>
 
 
