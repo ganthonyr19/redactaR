@@ -91,6 +91,40 @@ la ajustada:</p>
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/redactar.html">redactar</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">modelo</span>, terminos <span class="op">=</span> <span class="st">"anemia"</span>, desenlace <span class="op">=</span> <span class="st">"bajo peso al nacer"</span>,</span>
 <span>         crudos <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] "Se encontró una asociación estadísticamente significativa entre anemia (Sí frente a No) y bajo peso al nacer, tanto en el análisis crudo (RPc = 1,84; IC95%: 1,05 a 3,21; p = 0,032) como en el ajustado (RPa = 1,77; IC95%: 1,01 a 3,09; p = 0,047)."</span></span></code></pre></div>
+<div class="section level2">
+<h2 id="tablas-de-regresión-de-gtsummary">Tablas de regresión de gtsummary<a class="anchor" aria-label="anchor" href="#tablas-de-regresi%C3%B3n-de-gtsummary"></a>
+</h2>
+<p>Si presentas el modelo con <code><a href="https://www.danieldsjoberg.com/gtsummary/reference/tbl_regression.html" class="external-link">tbl_regression()</a></code>,
+<code><a href="../reference/redactar.html">redactar()</a></code> escribe el párrafo de la tabla con las cifras
+que ella muestra. Por defecto solo redacta las variables con asociación
+estadísticamente significativa; con <code>incluir = "todas"</code>
+redacta todas.</p>
+<p>Para que la tabla use varianza robusta, como se recomienda en la
+regresión de Poisson para razones de prevalencia, usa
+<code><a href="https://www.danieldsjoberg.com/gtsummary/reference/custom_tidiers.html" class="external-link">tidy_robust()</a></code> de gtsummary (necesita el paquete
+parameters):</p>
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/ddsjoberg/gtsummary" class="external-link">gtsummary</a></span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">modelo_anemia</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/glm.html" class="external-link">glm</a></span><span class="op">(</span></span>
+<span>  formula <span class="op">=</span> <span class="op">(</span><span class="va">anemia</span> <span class="op">==</span> <span class="st">"Sí"</span><span class="op">)</span> <span class="op">~</span> <span class="va">grupo</span> <span class="op">+</span> <span class="va">zona</span> <span class="op">+</span> <span class="va">nivel_educativo</span> <span class="op">+</span> <span class="va">edad_gestacional</span>,</span>
+<span>  family <span class="op">=</span> <span class="va">poisson</span>,</span>
+<span>  data <span class="op">=</span> <span class="va">gestantes</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">tabla_4</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://www.danieldsjoberg.com/gtsummary/reference/tbl_regression.html" class="external-link">tbl_regression</a></span><span class="op">(</span></span>
+<span>  x <span class="op">=</span> <span class="va">modelo_anemia</span>,</span>
+<span>  exponentiate <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  tidy_fun <span class="op">=</span> \<span class="op">(</span><span class="va">x</span>, <span class="va">...</span><span class="op">)</span> <span class="fu"><a href="https://www.danieldsjoberg.com/gtsummary/reference/custom_tidiers.html" class="external-link">tidy_robust</a></span><span class="op">(</span><span class="va">x</span>, vcov <span class="op">=</span> <span class="st">"HC0"</span>, <span class="va">...</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="../reference/redactar.html">redactar</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">tabla_4</span>, desenlace <span class="op">=</span> <span class="st">"anemia"</span>, numero <span class="op">=</span> <span class="fl">4</span>, medida <span class="op">=</span> <span class="st">"RPaj"</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] "La tabla 4 presenta el modelo de regresión de Poisson para anemia. En cuanto a grupo de estudio, frente a control, la categoría intervención se asoció con menor prevalencia de anemia (RPaj = 0,52; IC95%: 0,39 a 0,69; p &lt; 0,001). Respecto a zona de residencia, frente a urbana, la categoría rural se asoció con mayor prevalencia de anemia (RPaj = 1,62; IC95%: 1,24 a 2,11; p &lt; 0,001). En relación con edad gestacional, cada unidad adicional se asoció con mayor prevalencia de anemia (RPaj = 1,02; IC95%: 1,004 a 1,036; p = 0,014)."</span></span></code></pre></div>
+<p>Sin <code>tidy_fun</code>, gtsummary usa la varianza clásica del
+modelo y los intervalos de confianza y valores p cambian. Como
+<code><a href="../reference/redactar.html">redactar()</a></code> toma las cifras de la tabla, el texto siempre
+coincide con lo que la tabla muestra.</p>
+</div>
   </main>
 </div>
 

@@ -116,10 +116,6 @@ redactar(tabla, numero = 1, unidad = "pacientes")
 #> [1] "Se analizó a un total de 20 pacientes. La tabla 1 presenta las características de la muestra de estudio. En cuanto a sexo, predominó la categoría hombre (65,0%; n = 13). La media de edad fue de 45,0 (DE = 11,7)."
 
 tabla_sexo <- gtsummary::add_p(gtsummary::tbl_summary(datos, by = sexo))
-#> The following errors were returned during `add_p()`:
-#> ✖ For variable `edad` (`sexo`) and "estimate", "std.error", "parameter",
-#>   "statistic", "conf.low", "conf.high", and "p.value" statistics: The package
-#>   "broom" (>= 1.0.8) is required.
 redactar(tabla_sexo, numero = 2, grupo = "el sexo")
-#> [1] "La tabla 2 presenta la distribución de las variables según el sexo. La mediana de edad fue de 45,0 (Q1-Q3: 33,0-52,0) en hombre y 44,0 (Q1-Q3: 37,0-55,0) en mujer."
+#> [1] "La tabla 2 presenta la distribución de las variables según el sexo. La mediana de edad fue de 45,0 (Q1-Q3: 33,0-52,0) en hombre y 44,0 (Q1-Q3: 37,0-55,0) en mujer, sin diferencias estadísticamente significativas según el sexo (U de Mann-Whitney, p = 0,757)."
 ```
