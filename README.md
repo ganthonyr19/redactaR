@@ -1,7 +1,7 @@
 
 <!-- README.md se genera a partir de README.Rmd. Edita este archivo. -->
 
-# redactaR <a href="https://ganthonyr19.github.io/redactaR/"><img src="man/figures/logo.png" align="right" height="180" alt="Sticker de redactaR" /></a>
+# redactaR <a href="https://ganthonyr19.github.io/redactaR/"><img src="man/figures/logo.png" align="right" height="200" alt="Sticker de redactaR" /></a>
 
 **redactaR** convierte los resultados de tus análisis en R en el párrafo
 de resultados listo para tu tesis o artículo, redactado en español, con
