@@ -73,42 +73,48 @@
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/ddsjoberg/gtsummary" class="external-link">gtsummary</a></span><span class="op">)</span></span></code></pre></div>
 <p>Si tus tablas están hechas con gtsummary, <code><a href="../reference/redactar.html">redactar()</a></code>
 escribe el párrafo de la tabla completa, con las cifras tomadas de la
-propia tabla:</p>
+propia tabla. Los ejemplos usan <code>gestantes</code>, datos simulados
+de un estudio de anemia que vienen con redactaR
+(<code><a href="../reference/gestantes.html">?gestantes</a></code>).</p>
+<div class="section level2">
+<h2 id="tabla-descriptiva">Tabla descriptiva<a class="anchor" aria-label="anchor" href="#tabla-descriptiva"></a>
+</h2>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">tabla</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://www.danieldsjoberg.com/gtsummary/reference/tbl_summary.html" class="external-link">tbl_summary</a></span><span class="op">(</span></span>
-<span>  data <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
-<span>    sexo <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="st">"Hombre"</span>, <span class="fl">13</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="st">"Mujer"</span>, <span class="fl">7</span><span class="op">)</span><span class="op">)</span>,</span>
-<span>    edad <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">25</span>, <span class="fl">31</span>, <span class="fl">45</span>, <span class="fl">52</span>, <span class="fl">38</span>, <span class="fl">61</span>, <span class="fl">47</span>, <span class="fl">33</span>, <span class="fl">58</span>, <span class="fl">40</span>,</span>
-<span>             <span class="fl">29</span>, <span class="fl">66</span>, <span class="fl">51</span>, <span class="fl">44</span>, <span class="fl">37</span>, <span class="fl">55</span>, <span class="fl">48</span>, <span class="fl">62</span>, <span class="fl">35</span>, <span class="fl">42</span><span class="op">)</span></span>
-<span>  <span class="op">)</span>,</span>
-<span>  label <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="va">sexo</span> <span class="op">~</span> <span class="st">"Sexo"</span>, <span class="va">edad</span> <span class="op">~</span> <span class="st">"Edad"</span><span class="op">)</span>,</span>
+<code class="sourceCode R"><span><span class="va">tabla_1</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://www.danieldsjoberg.com/gtsummary/reference/tbl_summary.html" class="external-link">tbl_summary</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">gestantes</span>, include <span class="op">=</span> <span class="op">-</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">id</span>, <span class="va">grupo</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/redactar.html">redactar</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">tabla_1</span>, numero <span class="op">=</span> <span class="fl">1</span>, unidad <span class="op">=</span> <span class="st">"gestantes"</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] "Se analizó a un total de 300 gestantes. La tabla 1 presenta las características de la muestra de estudio. La mediana de edad fue de 26,0 (Q1-Q3: 22,0-30,0). En cuanto a zona de residencia, predominó la categoría urbana (51,7%; n = 155). Respecto a nivel educativo, la categoría más frecuente fue secundaria (53,4%; n = 156), seguida de primaria (26,7%; n = 78). La mediana de edad gestacional fue de 25,0 (Q1-Q3: 18,0-32,0). La mediana de hemoglobina fue de 11,1 (Q1-Q3: 10,5-11,9). La frecuencia de anemia fue de 44,0% (n = 132). La frecuencia de bajo peso al nacer fue de 14,7% (n = 44). Se registraron datos perdidos en nivel educativo (n = 8) y edad gestacional (n = 5)."</span></span></code></pre></div>
+<p>Si una tabla presenta la media y la desviación estándar, el texto
+también:</p>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://www.danieldsjoberg.com/gtsummary/reference/tbl_summary.html" class="external-link">tbl_summary</a></span><span class="op">(</span></span>
+<span>  data <span class="op">=</span> <span class="va">gestantes</span>,</span>
+<span>  include <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">edad</span>, <span class="va">hemoglobina</span><span class="op">)</span>,</span>
 <span>  statistic <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="fu"><a href="https://www.danieldsjoberg.com/gtsummary/reference/select_helpers.html" class="external-link">all_continuous</a></span><span class="op">(</span><span class="op">)</span> <span class="op">~</span> <span class="st">"{mean} ({sd})"</span><span class="op">)</span></span>
-<span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/redactar.html">redactar</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">tabla</span>, numero <span class="op">=</span> <span class="fl">1</span>, unidad <span class="op">=</span> <span class="st">"pacientes"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "Se analizó a un total de 20 pacientes. La tabla 1 presenta las características de la muestra de estudio. En cuanto a sexo, predominó la categoría hombre (65,0%; n = 13). La media de edad fue de 45,0 (DE = 11,7)."</span></span></code></pre></div>
+<span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="../reference/redactar.html">redactar</a></span><span class="op">(</span>numero <span class="op">=</span> <span class="fl">1</span>, unidad <span class="op">=</span> <span class="st">"gestantes"</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] "Se analizó a un total de 300 gestantes. La tabla 1 presenta las características de la muestra de estudio. La media de edad fue de 26,3 (DE = 5,6). La media de hemoglobina fue de 11,2 (DE = 1,1)."</span></span></code></pre></div>
+</div>
+<div class="section level2">
+<h2 id="tabla-con-grupos-y-valor-p">Tabla con grupos y valor p<a class="anchor" aria-label="anchor" href="#tabla-con-grupos-y-valor-p"></a>
+</h2>
 <p>También redacta tablas con <code>by</code> y <code><a href="https://www.danieldsjoberg.com/gtsummary/reference/add_p.html" class="external-link">add_p()</a></code>:
 los valores de cada grupo, la prueba que usó gtsummary y su valor p. Con
 <code>grupo</code> indicas cómo nombrar la variable de grupo en el
 texto:</p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">datos</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
-<span>  grupo  <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Control"</span>, <span class="st">"Caso"</span><span class="op">)</span>, each <span class="op">=</span> <span class="fl">10</span><span class="op">)</span>,</span>
-<span>  anemia <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="st">"Sí"</span>, <span class="fl">2</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="st">"No"</span>, <span class="fl">8</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="st">"Sí"</span>, <span class="fl">7</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="st">"No"</span>, <span class="fl">3</span><span class="op">)</span><span class="op">)</span>,</span>
-<span>  hb     <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">13.1</span>, <span class="fl">12.8</span>, <span class="fl">13.5</span>, <span class="fl">12.9</span>, <span class="fl">13.3</span>, <span class="fl">12.7</span>, <span class="fl">13.0</span>, <span class="fl">13.6</span>, <span class="fl">12.5</span>, <span class="fl">13.2</span>,</span>
-<span>             <span class="fl">11.2</span>, <span class="fl">10.8</span>, <span class="fl">11.5</span>, <span class="fl">11.9</span>, <span class="fl">10.5</span>, <span class="fl">11.1</span>, <span class="fl">12.0</span>, <span class="fl">11.4</span>, <span class="fl">10.9</span>, <span class="fl">11.6</span><span class="op">)</span></span>
-<span><span class="op">)</span></span>
-<span><span class="va">tabla_2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://www.danieldsjoberg.com/gtsummary/reference/tbl_summary.html" class="external-link">tbl_summary</a></span><span class="op">(</span></span>
-<span>  data <span class="op">=</span> <span class="va">datos</span>,</span>
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">tabla_2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://www.danieldsjoberg.com/gtsummary/reference/tbl_summary.html" class="external-link">tbl_summary</a></span><span class="op">(</span></span>
+<span>  data <span class="op">=</span> <span class="va">gestantes</span>,</span>
 <span>  by <span class="op">=</span> <span class="va">grupo</span>,</span>
-<span>  label <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="va">anemia</span> <span class="op">~</span> <span class="st">"Anemia"</span>, <span class="va">hb</span> <span class="op">~</span> <span class="st">"Hemoglobina"</span><span class="op">)</span></span>
+<span>  include <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">edad</span>, <span class="va">zona</span>, <span class="va">nivel_educativo</span>, <span class="va">hemoglobina</span>, <span class="va">anemia</span><span class="op">)</span></span>
 <span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://www.danieldsjoberg.com/gtsummary/reference/add_p.html" class="external-link">add_p</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/redactar.html">redactar</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">tabla_2</span>, numero <span class="op">=</span> <span class="fl">2</span>, grupo <span class="op">=</span> <span class="st">"el grupo de estudio"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "La tabla 2 presenta la distribución de las variables según el grupo de estudio. La frecuencia de anemia fue de 70,0% (n = 7) en caso y 20,0% (n = 2) en control. La mediana de hemoglobina fue de 11,3 (Q1-Q3: 10,9-11,6) en caso y 13,1 (Q1-Q3: 12,8-13,3) en control."</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] "La tabla 2 presenta la distribución de las variables según el grupo de estudio. La mediana de edad fue de 25,5 (Q1-Q3: 21,0-30,0) en control y 26,0 (Q1-Q3: 23,0-30,0) en intervención. En cuanto a zona de residencia, la categoría urbana representó 52,0% (n = 78) en control y 51,3% (n = 77) en intervención. Respecto a nivel educativo, la categoría más frecuente fue secundaria en todos los grupos (54,4% en control y 52,4% en intervención). La mediana de hemoglobina fue de 10,9 (Q1-Q3: 10,3-11,4) en control y 11,6 (Q1-Q3: 10,8-12,3) en intervención. La frecuencia de anemia fue de 58,0% (n = 87) en control y 30,0% (n = 45) en intervención."</span></span></code></pre></div>
 <p>Ojo: por defecto, <code><a href="https://www.danieldsjoberg.com/gtsummary/reference/add_p.html" class="external-link">add_p()</a></code> compara las variables
 numéricas con U de Mann-Whitney o Kruskal-Wallis. Si quieres t de
 Student o ANOVA, indícalo en <code>add_p(test = ...)</code>; el texto
 siempre nombra la prueba que se usó.</p>
+</div>
 <div class="section level2">
 <h2 id="exportar-a-word">Exportar a Word<a class="anchor" aria-label="anchor" href="#exportar-a-word"></a>
 </h2>
@@ -116,7 +122,7 @@ siempre nombra la prueba que se usó.</p>
 títulos y tablas (de gtsummary, flextable o data frames) en el orden que
 indiques. Después de <code>archivo</code>, los elementos van sin
 nombre:</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/exportar_word.html">exportar_word</a></span><span class="op">(</span></span>
 <span>  archivo <span class="op">=</span> <span class="st">"resultados.docx"</span>,</span>
 <span>  <span class="fu"><a href="../reference/redactar.html">redactar</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">tabla_2</span>, numero <span class="op">=</span> <span class="fl">2</span>, grupo <span class="op">=</span> <span class="st">"el grupo de estudio"</span><span class="op">)</span>,  <span class="co"># párrafo</span></span>
@@ -161,7 +167,7 @@ mínimo</td>
 </tbody>
 </table>
 <p>Puedes cambiar cualquiera de esos valores:</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/exportar_word.html">exportar_word</a></span><span class="op">(</span></span>
 <span>  archivo <span class="op">=</span> <span class="st">"resultados.docx"</span>,</span>
 <span>  <span class="fu"><a href="../reference/redactar.html">redactar</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">tabla_2</span>, numero <span class="op">=</span> <span class="fl">2</span><span class="op">)</span>,</span>
@@ -180,7 +186,7 @@ Word y las tablas se exportan tal como vienen.</p>
 coma decimal y el número de decimales los decide gtsummary, no redactaR.
 Para tener la tabla en español y con coma decimal, escribe esto antes de
 crear tus tablas:</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://www.danieldsjoberg.com/gtsummary/reference/theme_gtsummary.html" class="external-link">theme_gtsummary_language</a></span><span class="op">(</span>language <span class="op">=</span> <span class="st">"es"</span>, decimal.mark <span class="op">=</span> <span class="st">","</span>, big.mark <span class="op">=</span> <span class="st">" "</span><span class="op">)</span></span></code></pre></div>
 </div>
 </div>

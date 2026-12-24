@@ -33,3 +33,8 @@
   : Formatear un conteo con separador de miles
 - [`formatear_p()`](https://ganthonyr19.github.io/redactaR/reference/formatear_p.md)
   : Formatear un valor p
+
+## Datos de ejemplo
+
+- [`gestantes`](https://ganthonyr19.github.io/redactaR/reference/gestantes.md)
+  : Gestantes: datos simulados de un estudio de anemia

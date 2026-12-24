@@ -9,22 +9,34 @@ library(gtsummary)
 Si tus tablas están hechas con gtsummary,
 [`redactar()`](https://ganthonyr19.github.io/redactaR/reference/redactar.md)
 escribe el párrafo de la tabla completa, con las cifras tomadas de la
-propia tabla:
+propia tabla. Los ejemplos usan `gestantes`, datos simulados de un
+estudio de anemia que vienen con redactaR
+([`?gestantes`](https://ganthonyr19.github.io/redactaR/reference/gestantes.md)).
+
+## Tabla descriptiva
 
 ``` r
 
-tabla <- tbl_summary(
-  data = data.frame(
-    sexo = c(rep("Hombre", 13), rep("Mujer", 7)),
-    edad = c(25, 31, 45, 52, 38, 61, 47, 33, 58, 40,
-             29, 66, 51, 44, 37, 55, 48, 62, 35, 42)
-  ),
-  label = list(sexo ~ "Sexo", edad ~ "Edad"),
-  statistic = list(all_continuous() ~ "{mean} ({sd})")
-)
-redactar(x = tabla, numero = 1, unidad = "pacientes")
-#> [1] "Se analizó a un total de 20 pacientes. La tabla 1 presenta las características de la muestra de estudio. En cuanto a sexo, predominó la categoría hombre (65,0%; n = 13). La media de edad fue de 45,0 (DE = 11,7)."
+tabla_1 <- tbl_summary(data = gestantes, include = -c(id, grupo))
+redactar(x = tabla_1, numero = 1, unidad = "gestantes")
+#> [1] "Se analizó a un total de 300 gestantes. La tabla 1 presenta las características de la muestra de estudio. La mediana de edad fue de 26,0 (Q1-Q3: 22,0-30,0). En cuanto a zona de residencia, predominó la categoría urbana (51,7%; n = 155). Respecto a nivel educativo, la categoría más frecuente fue secundaria (53,4%; n = 156), seguida de primaria (26,7%; n = 78). La mediana de edad gestacional fue de 25,0 (Q1-Q3: 18,0-32,0). La mediana de hemoglobina fue de 11,1 (Q1-Q3: 10,5-11,9). La frecuencia de anemia fue de 44,0% (n = 132). La frecuencia de bajo peso al nacer fue de 14,7% (n = 44). Se registraron datos perdidos en nivel educativo (n = 8) y edad gestacional (n = 5)."
 ```
+
+Si una tabla presenta la media y la desviación estándar, el texto
+también:
+
+``` r
+
+tbl_summary(
+  data = gestantes,
+  include = c(edad, hemoglobina),
+  statistic = list(all_continuous() ~ "{mean} ({sd})")
+) |>
+  redactar(numero = 1, unidad = "gestantes")
+#> [1] "Se analizó a un total de 300 gestantes. La tabla 1 presenta las características de la muestra de estudio. La media de edad fue de 26,3 (DE = 5,6). La media de hemoglobina fue de 11,2 (DE = 1,1)."
+```
+
+## Tabla con grupos y valor p
 
 También redacta tablas con `by` y
 [`add_p()`](https://www.danieldsjoberg.com/gtsummary/reference/add_p.html):
@@ -33,20 +45,14 @@ los valores de cada grupo, la prueba que usó gtsummary y su valor p. Con
 
 ``` r
 
-datos <- data.frame(
-  grupo  = rep(c("Control", "Caso"), each = 10),
-  anemia = c(rep("Sí", 2), rep("No", 8), rep("Sí", 7), rep("No", 3)),
-  hb     = c(13.1, 12.8, 13.5, 12.9, 13.3, 12.7, 13.0, 13.6, 12.5, 13.2,
-             11.2, 10.8, 11.5, 11.9, 10.5, 11.1, 12.0, 11.4, 10.9, 11.6)
-)
 tabla_2 <- tbl_summary(
-  data = datos,
+  data = gestantes,
   by = grupo,
-  label = list(anemia ~ "Anemia", hb ~ "Hemoglobina")
+  include = c(edad, zona, nivel_educativo, hemoglobina, anemia)
 ) |>
   add_p()
 redactar(x = tabla_2, numero = 2, grupo = "el grupo de estudio")
-#> [1] "La tabla 2 presenta la distribución de las variables según el grupo de estudio. La frecuencia de anemia fue de 70,0% (n = 7) en caso y 20,0% (n = 2) en control. La mediana de hemoglobina fue de 11,3 (Q1-Q3: 10,9-11,6) en caso y 13,1 (Q1-Q3: 12,8-13,3) en control."
+#> [1] "La tabla 2 presenta la distribución de las variables según el grupo de estudio. La mediana de edad fue de 25,5 (Q1-Q3: 21,0-30,0) en control y 26,0 (Q1-Q3: 23,0-30,0) en intervención. En cuanto a zona de residencia, la categoría urbana representó 52,0% (n = 78) en control y 51,3% (n = 77) en intervención. Respecto a nivel educativo, la categoría más frecuente fue secundaria en todos los grupos (54,4% en control y 52,4% en intervención). La mediana de hemoglobina fue de 10,9 (Q1-Q3: 10,3-11,4) en control y 11,6 (Q1-Q3: 10,8-12,3) en intervención. La frecuencia de anemia fue de 58,0% (n = 87) en control y 30,0% (n = 45) en intervención."
 ```
 
 Ojo: por defecto,

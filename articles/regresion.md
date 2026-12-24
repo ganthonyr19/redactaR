@@ -10,25 +10,25 @@ robusta por defecto),
 [`redactar()`](https://ganthonyr19.github.io/redactaR/reference/redactar.md)
 escribe una oración por variable. Con `terminos` eliges cuáles redactar:
 
+Por ejemplo, con los datos simulados `gestantes`, la asociación entre
+anemia y bajo peso al nacer, ajustada por zona de residencia y edad:
+
 ``` r
 
-datos <- data.frame(
-  anemia = c(1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0,
-             0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0),
-  sexo   = factor(rep(c("mujer", "varon"), each = 20)),
-  edad   = c(25, 42, 29, 45, 47, 17, 33, 45, 34, 31, 48, 30, 38, 34, 18,
-             46, 23, 16, 26, 47, 45, 39, 37, 49, 37, 39, 33, 35, 25, 20,
-             48, 46, 38, 42, 16, 31, 41, 22, 26, 23)
+modelo <- glm(
+  formula = (bajo_peso == "Sí") ~ anemia + zona + edad,
+  family = poisson,
+  data = gestantes
 )
-modelo <- glm(formula = anemia ~ sexo + edad, family = poisson, data = datos)
-redactar(x = modelo, terminos = "edad")
-#> [1] "Se encontró una asociación estadísticamente significativa entre edad y anemia (RP = 0,94; IC95%: 0,91 a 0,98; p = 0,006)."
+redactar(x = modelo, terminos = "anemia", desenlace = "bajo peso al nacer")
+#> [1] "Se encontró una asociación estadísticamente significativa entre anemia (Sí frente a No) y bajo peso al nacer (RP = 1,77; IC95%: 1,01 a 3,09; p = 0,047)."
 ```
 
 Con `crudos = TRUE` se redactan juntas la medida cruda y la ajustada:
 
 ``` r
 
-redactar(x = modelo, terminos = "edad", crudos = TRUE)
-#> [1] "Se encontró una asociación estadísticamente significativa entre edad y anemia, tanto en el análisis crudo (RPc = 0,94; IC95%: 0,90 a 0,98; p = 0,007) como en el ajustado (RPa = 0,94; IC95%: 0,91 a 0,98; p = 0,006)."
+redactar(x = modelo, terminos = "anemia", desenlace = "bajo peso al nacer",
+         crudos = TRUE)
+#> [1] "Se encontró una asociación estadísticamente significativa entre anemia (Sí frente a No) y bajo peso al nacer, tanto en el análisis crudo (RPc = 1,84; IC95%: 1,05 a 3,21; p = 0,032) como en el ajustado (RPa = 1,77; IC95%: 1,01 a 3,09; p = 0,047)."
 ```
