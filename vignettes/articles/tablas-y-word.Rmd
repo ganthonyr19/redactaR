@@ -46,9 +46,28 @@ tabla_2 <- tbl_summary(
   by = grupo,
   include = c(edad, zona, nivel_educativo, hemoglobina, anemia)
 ) |>
-  add_p()
+  add_p(pvalue_fun = label_style_pvalue(digits = 3))
 redactar(x = tabla_2, numero = 2, grupo = "el grupo de estudio")
 ```
+
+### Valor p con tres decimales
+
+`redactar()` escribe el valor p con tres decimales (p = 0,192), como piden la
+mayoría de tesis y revistas. Por defecto, gtsummary muestra un solo decimal
+cuando p es mayor de 0,1 (0,2), y la tabla y el texto no coincidirían. Para
+que coincidan, pide tres decimales en `add_p()`:
+
+```r
+add_p(pvalue_fun = label_style_pvalue(digits = 3))
+```
+
+O fíjalo una sola vez, al inicio de tu script, para todas las tablas:
+
+```r
+set_gtsummary_theme(list("pkgwide-fn:pvalue_fun" = label_style_pvalue(digits = 3)))
+```
+
+### Prueba usada
 
 Ojo: por defecto, `add_p()` compara las variables numéricas con U de
 Mann-Whitney o Kruskal-Wallis. Si quieres t de Student o ANOVA, indícalo en

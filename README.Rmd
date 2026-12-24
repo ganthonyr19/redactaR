@@ -45,7 +45,7 @@ tabla_2 <- tbl_summary(
   by = grupo,
   include = c(edad, zona, hemoglobina, anemia)
 ) |>
-  add_p()
+  add_p(pvalue_fun = label_style_pvalue(digits = 3))  # p con 3 decimales
 
 redactar(x = tabla_2, numero = 2, grupo = "el grupo de estudio")
 ```
