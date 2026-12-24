@@ -70,7 +70,7 @@ exportar_word(
 
 Así se ve en Word:
 
-<img src="man/figures/resultado-word.png" alt="Párrafo de resultados, título y tabla exportados a Word con redactaR" width="100%"/>
+<img src="man/figures/resultado-word.png" alt="Párrafo de resultados, título y tabla exportados a Word con redactaR" width="80%"/>
 
 <!-- GIF de demostración: guardar en man/figures/demo.gif y descomentar
 ![](man/figures/demo.gif)
