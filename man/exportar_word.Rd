@@ -18,7 +18,9 @@ exportar_word(
 \code{"resultados.docx"}.}
 
 \item{...}{Elementos del documento, en orden: textos, títulos creados con
-\code{\link[=titulo]{titulo()}}, tablas de gtsummary, tablas de flextable o data frames.}
+\code{\link[=titulo]{titulo()}}, el apartado de métodos creado con \code{\link[=redactar_metodos]{redactar_metodos()}},
+tablas de gtsummary, tablas de flextable o data frames. Los espacios
+marcados como \verb{[COMPLETAR: ...]} se resaltan en amarillo.}
 
 \item{formato}{Formato del documento, creado con \code{\link[=formato_word]{formato_word()}}. Con
 \code{NULL}, los textos usan el estilo normal de Word y las tablas se

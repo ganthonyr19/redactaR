@@ -17,7 +17,9 @@
 #' @param archivo Ruta del archivo .docx que se va a crear, por ejemplo
 #'   `"resultados.docx"`.
 #' @param ... Elementos del documento, en orden: textos, títulos creados con
-#'   [titulo()], tablas de gtsummary, tablas de flextable o data frames.
+#'   [titulo()], el apartado de métodos creado con [redactar_metodos()],
+#'   tablas de gtsummary, tablas de flextable o data frames. Los espacios
+#'   marcados como `[COMPLETAR: ...]` se resaltan en amarillo.
 #' @param formato Formato del documento, creado con [formato_word()]. Con
 #'   `NULL`, los textos usan el estilo normal de Word y las tablas se
 #'   exportan sin cambios.
@@ -173,6 +175,16 @@ agregar_elemento <- function(doc, elemento, formato = NULL) {
     return(agregar_parrafo(doc, unclass(elemento), formato, titulo = TRUE))
   }
 
+  if (inherits(elemento, "metodos_redactar")) {
+    for (seccion in elemento$secciones) {
+      if (!is.null(seccion$titulo)) {
+        doc <- agregar_parrafo(doc, seccion$titulo, formato, subtitulo = TRUE)
+      }
+      doc <- agregar_parrafo(doc, seccion$texto, formato)
+    }
+    return(doc)
+  }
+
   if (is.character(elemento)) {
     for (parrafo in elemento) {
       doc <- agregar_parrafo(doc, parrafo, formato)
@@ -200,13 +212,15 @@ agregar_elemento <- function(doc, elemento, formato = NULL) {
 
   stop("exportar_word() no sabe exportar objetos de clase ",
        paste(class(elemento), collapse = "/"),
-       ". Usa textos, t\u00edtulos, tablas de gtsummary, flextable o data frames.",
+       ". Usa textos, t\u00edtulos, redactar_metodos(), tablas de gtsummary, ",
+       "flextable o data frames.",
        call. = FALSE)
 }
 
 #' Agregar un párrafo o un título con el formato elegido
 #' @noRd
-agregar_parrafo <- function(doc, texto, formato, titulo = FALSE) {
+agregar_parrafo <- function(doc, texto, formato, titulo = FALSE,
+                            subtitulo = FALSE) {
   if (is.null(formato)) {
     return(officer::body_add_par(doc, texto))
   }
@@ -214,9 +228,14 @@ agregar_parrafo <- function(doc, texto, formato, titulo = FALSE) {
                     centro = "center", derecha = "right")
   letra <- officer::fp_text_lite(font.family = formato$fuente,
                                  font.size = formato$tamano_texto,
-                                 bold = FALSE)
+                                 bold = FALSE, italic = subtitulo)
   if (titulo) {
     parrafo <- officer::fp_par(text.align = "center", line_spacing = 1,
+                               padding.top = 0, padding.bottom = 0,
+                               keep_with_next = TRUE)
+  } else if (subtitulo) {
+    parrafo <- officer::fp_par(text.align = "left",
+                               line_spacing = formato$interlineado,
                                padding.top = 0, padding.bottom = 0,
                                keep_with_next = TRUE)
   } else {
@@ -225,8 +244,35 @@ agregar_parrafo <- function(doc, texto, formato, titulo = FALSE) {
                                padding.top = 0,
                                padding.bottom = formato$tamano_texto)
   }
-  officer::body_add_fpar(doc, officer::fpar(officer::ftext(texto, letra),
-                                            fp_p = parrafo))
+  officer::body_add_fpar(doc, do.call(officer::fpar,
+                                      c(trozos_resaltados(texto, letra),
+                                        list(fp_p = parrafo))))
+}
+
+#' Partir un texto en trozos y resaltar en amarillo los `[COMPLETAR: ...]`
+#' @noRd
+trozos_resaltados <- function(texto, letra) {
+  patron <- "\\[(COMPLETAR|TO COMPLETE):[^]]*\\]"
+  marcas <- gregexpr(patron, texto)[[1]]
+  if (marcas[1] == -1) {
+    return(list(officer::ftext(texto, letra)))
+  }
+  resaltado <- stats::update(letra, color = "black", shading.color = "yellow")
+  inicios <- as.integer(marcas)
+  finales <- inicios + attr(marcas, "match.length") - 1
+  trozos <- list()
+  pos <- 1
+  for (k in seq_along(inicios)) {
+    if (inicios[k] > pos) {
+      trozos <- c(trozos, list(officer::ftext(substr(texto, pos, inicios[k] - 1), letra)))
+    }
+    trozos <- c(trozos, list(officer::ftext(substr(texto, inicios[k], finales[k]), resaltado)))
+    pos <- finales[k] + 1
+  }
+  if (pos <= nchar(texto)) {
+    trozos <- c(trozos, list(officer::ftext(substr(texto, pos, nchar(texto)), letra)))
+  }
+  trozos
 }
 
 #' Dar formato a una tabla de flextable
