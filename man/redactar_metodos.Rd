@@ -57,7 +57,7 @@ para que métodos y resultados siempre coincidan. Deduce de las tablas:
 \item la versión de R y de gtsummary;
 \item qué estadísticos se usaron para describir las variables;
 \item qué pruebas usó \code{add_p()} en el análisis bivariado;
-\item el modelo de regresión (logística o Poisson), si la varianza es robusta,
+\item el modelo de regresión (logística, Poisson o lineal), si la varianza es robusta,
 si hay análisis crudo y ajustado o estratificado, y las variables del
 modelo ajustado.
 }

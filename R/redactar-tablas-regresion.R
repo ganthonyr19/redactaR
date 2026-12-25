@@ -1,8 +1,9 @@
 #' Redactar una tabla de regresión de gtsummary
 #'
 #' Redacta el párrafo de resultados de una tabla creada con
-#' `gtsummary::tbl_regression()` a partir de una regresión logística (OR) o
-#' de Poisson (RP). Las cifras (medida, intervalo de confianza y valor p) se
+#' `gtsummary::tbl_regression()` a partir de una regresión logística (OR), de
+#' Poisson (RP) o lineal (coeficientes β; la tabla se crea sin
+#' `exponentiate`). Las cifras (medida, intervalo de confianza y valor p) se
 #' toman de la propia tabla, así que el texto siempre coincide con ella: si
 #' la tabla se hizo con varianza robusta, el texto también.
 #'
@@ -14,8 +15,9 @@
 #' `tbl_regression(modelo, exponentiate = TRUE, tidy_fun = \(x, ...)
 #' tidy_robust(x, vcov = "HC0", ...))`.
 #'
-#' @param x Tabla creada con `gtsummary::tbl_regression()` con
-#'   `exponentiate = TRUE`.
+#' @param x Tabla creada con `gtsummary::tbl_regression()`: con
+#'   `exponentiate = TRUE` para la regresión logística y de Poisson, y sin él
+#'   para la lineal.
 #' @param desenlace Nombre del desenlace para el texto, por ejemplo
 #'   `"bajo peso al nacer"`. Si se omite, se usa el nombre de la variable del
 #'   modelo.
@@ -26,8 +28,9 @@
 #'   significativas.
 #' @param incluir `"significativas"` (por defecto) para redactar solo las
 #'   variables con p menor que `alfa`, o `"todas"`.
-#' @param medida Nombre de la medida: por defecto `"OR"` para la logística y
-#'   `"RP"` para Poisson. Puede cambiarse, por ejemplo a `"RPaj"`.
+#' @param medida Nombre de la medida: por defecto `"OR"` para la logística,
+#'   `"RP"` para Poisson y `"β"` para la regresión lineal. Puede cambiarse,
+#'   por ejemplo a `"RPaj"`.
 #' @param alfa Nivel de significancia. Por defecto, 0,05.
 #' @param idioma `"es"` o `"en"`.
 #' @param ... No se usa.
@@ -54,11 +57,8 @@ redactar.tbl_regression <- function(x, desenlace = NULL, numero = NULL,
 
   modelo <- x$inputs$x
   tipo   <- tipo_modelo(modelo)
-  if (!isTRUE(x$inputs$exponentiate)) {
-    stop("Crea la tabla con `exponentiate = TRUE` para que muestre ",
-         if (tipo == "logistica") "OR" else "RP", ".", call. = FALSE)
-  }
-  if (is.null(medida))    medida    <- if (tipo == "logistica") "OR" else "RP"
+  validar_exponenciar(list(x), tipo)
+  if (is.null(medida))    medida    <- medida_por_defecto(tipo)
   if (is.null(desenlace)) desenlace <- all.vars(stats::formula(modelo))[1]
 
   filas <- filas_regresion(x$table_body)
@@ -97,7 +97,7 @@ redactar.tbl_regression <- function(x, desenlace = NULL, numero = NULL,
   paste(oraciones, collapse = " ")
 }
 
-#' Tipo de modelo: "logistica" o "poisson"
+#' Tipo de modelo: "logistica", "poisson" o "lineal"
 #' @noRd
 tipo_modelo <- function(modelo) {
   familia <- tryCatch(stats::family(modelo), error = function(e) NULL)
@@ -110,8 +110,58 @@ tipo_modelo <- function(modelo) {
   if (familia$family %in% c("poisson", "quasipoisson") && familia$link == "log") {
     return("poisson")
   }
+  if (familia$family == "gaussian" && familia$link == "identity") {
+    return("lineal")
+  }
   stop("Por ahora redactar() solo admite tablas de regresi\u00f3n log\u00edstica ",
-       "(binomial, logit) y de Poisson (enlace log).", call. = FALSE)
+       "(binomial, logit), de Poisson (enlace log) y lineal (lm o gaussian).",
+       call. = FALSE)
+}
+
+#' Medida por defecto: OR (logística), RP (Poisson) o β (lineal)
+#' @noRd
+medida_por_defecto <- function(tipo) {
+  switch(tipo, logistica = "OR", poisson = "RP", lineal = "\u03b2")
+}
+
+#' Nombre del modelo para el texto
+#' @noRd
+nombre_modelo <- function(tipo, idioma) {
+  if (idioma == "es") {
+    switch(tipo, logistica = "regresi\u00f3n log\u00edstica",
+           poisson = "regresi\u00f3n de Poisson", lineal = "regresi\u00f3n lineal")
+  } else {
+    switch(tipo, logistica = "logistic regression",
+           poisson = "Poisson regression", lineal = "linear regression")
+  }
+}
+
+#' Comprueba exponentiate: TRUE para OR y RP, FALSE para la regresión lineal
+#' @noRd
+validar_exponenciar <- function(tablas, tipo) {
+  exponenciadas <- vapply(tablas, function(t) isTRUE(t$inputs$exponentiate),
+                          logical(1))
+  if (tipo == "lineal" && any(exponenciadas)) {
+    stop("En la regresi\u00f3n lineal crea las tablas sin `exponentiate = TRUE`: ",
+         "los coeficientes (\u03b2) no se exponencian.", call. = FALSE)
+  }
+  if (tipo != "lineal" && !all(exponenciadas)) {
+    stop("Crea las tablas con `exponentiate = TRUE` para que muestren ",
+         medida_por_defecto(tipo), ".", call. = FALSE)
+  }
+  invisible(TRUE)
+}
+
+#' Valor nulo de la medida: 0 para coeficientes (β), 1 para OR, RP y RR
+#' @noRd
+nulo_medida <- function(medida) {
+  if (es_beta(medida)) 0 else 1
+}
+
+#' ¿La medida es un coeficiente de regresión lineal (β, B, beta)?
+#' @noRd
+es_beta <- function(medida) {
+  grepl("^(\u03b2|beta|coef|b$|b[ac]|bcr|baj)", tolower(medida[1]))
 }
 
 #' Filas de la tabla con una medida estimada (sin las categorías de referencia)
@@ -133,12 +183,12 @@ filas_regresion <- function(cuerpo) {
 introduccion_regresion <- function(numero, tipo, desenlace, idioma) {
   if (idioma == "es") {
     tabla  <- if (is.null(numero)) "La tabla" else paste("La tabla", numero)
-    modelo <- if (tipo == "logistica") "regresi\u00f3n log\u00edstica" else "regresi\u00f3n de Poisson"
-    paste0(tabla, " presenta el modelo de ", modelo, " para ", desenlace, ".")
+    paste0(tabla, " presenta el modelo de ", nombre_modelo(tipo, idioma),
+           " para ", desenlace, ".")
   } else {
     tabla  <- if (is.null(numero)) "The table" else paste("Table", numero)
-    modelo <- if (tipo == "logistica") "logistic regression" else "Poisson regression"
-    paste0(tabla, " presents the ", modelo, " model for ", desenlace, ".")
+    paste0(tabla, " presents the ", nombre_modelo(tipo, idioma), " model for ",
+           desenlace, ".")
   }
 }
 
@@ -154,9 +204,13 @@ frase_sin_asociaciones <- function(desenlace, idioma) {
   }
 }
 
-#' Qué aumenta o disminuye según la medida: prevalencia, probabilidad, riesgo
+#' Qué aumenta o disminuye según la medida: prevalencia, probabilidad,
+#' riesgo o valor (regresión lineal)
 #' @noRd
 sustantivo_medida <- function(medida, idioma) {
+  if (es_beta(medida)) {
+    return(if (idioma == "es") "valor" else "value")
+  }
   base <- toupper(substr(medida, 1, 2))
   if (idioma == "es") {
     switch(base, RP = "prevalencia", PR = "prevalencia", OR = "probabilidad",
@@ -230,11 +284,11 @@ clausula_regresion <- function(sujeto, est, cosa, desenlace, cifras, alfa,
   }
   if (est$p < alfa) {
     if (idioma == "es") {
-      sentido <- if (est$estimado > 1) "mayor" else "menor"
+      sentido <- if (est$estimado > nulo_medida(cifras_medida(cifras))) "mayor" else "menor"
       paste0(sujeto, " se asoci\u00f3 con ", sentido, " ", cosa, de_que,
              " (", cifras, ")")
     } else {
-      sentido <- if (est$estimado > 1) "higher" else "lower"
+      sentido <- if (est$estimado > nulo_medida(cifras_medida(cifras))) "higher" else "lower"
       paste0(sujeto, " was associated with ", sentido, " ", cosa, de_que,
              " (", cifras, ")")
     }
@@ -249,4 +303,10 @@ clausula_regresion <- function(sujeto, est, cosa, desenlace, cifras, alfa,
              " (", cifras, ")")
     }
   }
+}
+
+#' La medida al inicio de un texto de cifras: "RP = 1,77; ..." -> "RP"
+#' @noRd
+cifras_medida <- function(cifras) {
+  sub(" = .*$", "", cifras)
 }

@@ -154,10 +154,12 @@ estimar_coeficiente <- function(modelo, coeficiente, robusta, z) {
 texto_medida <- function(medida, est, nivel, idioma) {
   sep <- if (idioma == "es") "; " else ", "
 
-  # Si un límite redondeado a 2 decimales quedaría en 1,00 sin serlo, se usan
-  # 3 decimales para que no parezca que el IC incluye el valor nulo.
+  # Si un límite redondeado a 2 decimales quedaría en el valor nulo (1,00 para
+  # OR y RP, 0,00 para coeficientes) sin serlo, se usan 3 decimales para que
+  # no parezca que el IC incluye el valor nulo.
+  nulo    <- nulo_medida(medida)
   limites <- c(est$inferior, est$superior)
-  digitos <- if (any(round(limites, 2) == 1 & limites != 1)) 3 else 2
+  digitos <- if (any(round(limites, 2) == nulo & limites != nulo)) 3 else 2
 
   paste0(medida, " = ", formatear_numero(est$estimado, 2, idioma), sep,
          formatear_ic(est$inferior, est$superior, nivel = nivel,

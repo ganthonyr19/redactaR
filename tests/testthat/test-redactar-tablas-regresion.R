@@ -64,3 +64,34 @@ test_that("regresi\u00f3n log\u00edstica, sin significativas e ingl\u00e9s", {
                "Ninguna de las variables del modelo", fixed = TRUE)
   expect_error(redactar(gtsummary::tbl_regression(nula)), "exponentiate = TRUE")
 })
+
+test_that("redacta tablas de regresi\u00f3n lineal con coeficientes", {
+  skip_if_not_installed("gtsummary")
+  skip_if_not_installed("broom.helpers")
+  skip_if_not(l10n_info()$`UTF-8`)
+  modelo <- lm(hemoglobina ~ grupo + zona + edad_gestacional + edad,
+               data = gestantes)
+  texto <- redactar(gtsummary::tbl_regression(modelo),
+                    desenlace = "hemoglobina", numero = 7)
+  expect_match(texto, "^La tabla 7 presenta el modelo de regresi\u00f3n lineal para hemoglobina\\.")
+  expect_match(texto, "la categor\u00eda intervenci\u00f3n se asoci\u00f3 con mayor valor de hemoglobina (\u03b2 = 0,74; IC95%: 0,52 a 0,97; p < 0,001)", fixed = TRUE)
+  expect_match(texto, "la categor\u00eda rural se asoci\u00f3 con menor valor de hemoglobina (\u03b2 = -0,49; IC95%: -0,71 a -0,26; p < 0,001)", fixed = TRUE)
+  expect_false(grepl("En relaci\u00f3n con edad,|Respecto a edad,", texto))
+})
+
+test_that("la regresi\u00f3n lineal no admite exponentiate y usa 0 como valor nulo", {
+  skip_if_not_installed("gtsummary")
+  skip_if_not_installed("broom.helpers")
+  modelo <- glm(hemoglobina ~ grupo, family = gaussian, data = gestantes)
+  expect_error(
+    validar_exponenciar(list(list(inputs = list(exponentiate = TRUE))), "lineal"),
+    "sin `exponentiate = TRUE`"
+  )
+  expect_match(redactar(gtsummary::tbl_regression(modelo), desenlace = "hemoglobina"),
+               "regresi\u00f3n lineal", fixed = TRUE)
+  expect_equal(nulo_medida("\u03b2"), 0)
+  expect_equal(nulo_medida("RPaj"), 1)
+  expect_equal(medida_por_defecto("lineal"), "\u03b2")
+  est <- list(estimado = 0.5, inferior = 0.004, superior = 0.9, p = 0.04)
+  expect_match(texto_medida("\u03b2", est, 95, "es"), "IC95%: 0,004 a 0,900", fixed = TRUE)
+})

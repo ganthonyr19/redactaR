@@ -113,3 +113,31 @@ test_that("cifras_estratos resume valores p iguales y distintos", {
                "p = 0,010, p = 0,020 y p = 0,030, respectivamente", fixed = TRUE)
   expect_equal(cifras_estratos(v[1, ], "RP", FALSE, 95, "es"), "RP = 1,50; p = 0,010")
 })
+
+test_that("tablas lineales: crudo y ajustado, y estratificadas", {
+  skip_if_not_installed("gtsummary")
+  skip_if_not_installed("broom.helpers")
+  skip_if_not(l10n_info()$`UTF-8`)
+  ajustado <- gtsummary::tbl_regression(
+    lm(hemoglobina ~ grupo + zona + edad_gestacional, data = gestantes)
+  )
+  crudo <- gtsummary::tbl_uvregression(
+    gestantes, y = hemoglobina, include = c(grupo, zona, edad_gestacional),
+    method = lm
+  )
+  texto <- redactar(gtsummary::tbl_merge(list(crudo, ajustado)),
+                    desenlace = "hemoglobina", medida = c("\u03b2c", "\u03b2a"))
+  expect_match(texto, "modelos de regresi\u00f3n lineal crudo y ajustado para hemoglobina", fixed = TRUE)
+  expect_match(texto, "(\u03b2c = 0,75; IC95%: 0,51 a 0,98; p < 0,001)", fixed = TRUE)
+
+  por_zona <- lapply(c("Urbana", "Rural"), function(z) {
+    gtsummary::tbl_regression(
+      lm(hemoglobina ~ grupo + edad_gestacional,
+         data = filtrar(gestantes, gestantes$zona == z))
+    )
+  })
+  estratos <- redactar(gtsummary::tbl_merge(por_zona, tab_spanner = c("Urbana", "Rural")),
+                       desenlace = "hemoglobina", estrato = "zona")
+  expect_match(estratos, "se asoci\u00f3 con mayor valor de hemoglobina en urbana y rural (\u03b2 = 0,57 en urbana y 0,90 en rural", fixed = TRUE)
+  expect_match(estratos, "se asoci\u00f3 con menor valor de hemoglobina en urbana y rural", fixed = TRUE)
+})

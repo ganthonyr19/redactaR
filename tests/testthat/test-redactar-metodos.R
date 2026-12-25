@@ -100,3 +100,12 @@ test_that("exportar_word() escribe los subt\u00edtulos y resalta lo que falta", 
   cursivas <- xml2::xml_text(xml2::xml_find_all(xml, "//w:r[w:rPr/w:i]"))
   expect_true("An\u00e1lisis descriptivo" %in% cursivas)
 })
+
+test_that("describe la regresi\u00f3n lineal", {
+  skip_metodos()
+  tabla <- gtsummary::tbl_regression(lm(hemoglobina ~ grupo + zona, data = gestantes))
+  texto <- redactar_metodos(tabla)$secciones[[2]]$texto
+  expect_match(texto, "Se estimaron coeficientes de regresi\u00f3n (\u03b2) mediante regresi\u00f3n lineal.", fixed = TRUE)
+  expect_match(texto, "normalidad y homocedasticidad de los residuos", fixed = TRUE)
+  expect_match(texto, "Se reportaron los coeficientes \u03b2 con sus intervalos", fixed = TRUE)
+})

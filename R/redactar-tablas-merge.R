@@ -16,11 +16,12 @@
 #' estadísticamente significativa en al menos uno de los análisis. Con
 #' `incluir = "todas"` se redactan todas, y con `terminos` eliges cuáles.
 #'
-#' @param x Tabla creada con `gtsummary::tbl_merge()` a partir de tablas con
-#'   `exponentiate = TRUE`: `tbl_uvregression()` y `tbl_regression()` (crudo
-#'   y ajustado), o varias `tbl_regression()` (estratificado).
-#' @param medida Nombre de la medida. Por defecto `"OR"` para la logística y
-#'   `"RP"` para Poisson. En tablas con crudo y ajustado, con un nombre, por
+#' @param x Tabla creada con `gtsummary::tbl_merge()` a partir de
+#'   `tbl_uvregression()` y `tbl_regression()` (crudo y ajustado), o de varias
+#'   `tbl_regression()` (estratificado). Con `exponentiate = TRUE` para la
+#'   regresión logística y de Poisson, y sin él para la lineal.
+#' @param medida Nombre de la medida. Por defecto `"OR"` para la logística,
+#'   `"RP"` para Poisson y `"β"` para la regresión lineal. En tablas con crudo y ajustado, con un nombre, por
 #'   ejemplo `"RP"`, se escribe "RPc" y "RPa"; con dos, por ejemplo
 #'   `c("RPcr", "RPaj")`, se usan tal cual.
 #' @param estrato Solo para tablas estratificadas: según qué se estratificó,
@@ -101,11 +102,8 @@ redactar_crudo_ajustado <- function(crudo, ajustado, desenlace, numero,
                                     terminos, incluir, medida, alfa, idioma) {
   modelo <- ajustado$inputs$x
   tipo   <- tipo_modelo(modelo)
-  if (!isTRUE(crudo$inputs$exponentiate) || !isTRUE(ajustado$inputs$exponentiate)) {
-    stop("Crea las dos tablas con `exponentiate = TRUE` para que muestren ",
-         if (tipo == "logistica") "OR" else "RP", ".", call. = FALSE)
-  }
-  if (is.null(medida))    medida    <- if (tipo == "logistica") "OR" else "RP"
+  validar_exponenciar(list(crudo, ajustado), tipo)
+  if (is.null(medida))    medida    <- medida_por_defecto(tipo)
   if (is.null(desenlace)) desenlace <- all.vars(stats::formula(modelo))[1]
 
   filas_a <- filas_regresion(ajustado$table_body)
@@ -167,12 +165,12 @@ redactar_crudo_ajustado <- function(crudo, ajustado, desenlace, numero,
 introduccion_crudo_ajustado <- function(numero, tipo, desenlace, idioma) {
   if (idioma == "es") {
     tabla  <- if (is.null(numero)) "La tabla" else paste("La tabla", numero)
-    modelo <- if (tipo == "logistica") "regresi\u00f3n log\u00edstica" else "regresi\u00f3n de Poisson"
+    modelo <- nombre_modelo(tipo, idioma)
     paste0(tabla, " presenta los modelos de ", modelo,
            " crudo y ajustado para ", desenlace, ".")
   } else {
     tabla  <- if (is.null(numero)) "The table" else paste("Table", numero)
-    modelo <- if (tipo == "logistica") "logistic regression" else "Poisson regression"
+    modelo <- nombre_modelo(tipo, idioma)
     paste0(tabla, " presents the crude and adjusted ", modelo,
            " models for ", desenlace, ".")
   }
@@ -200,11 +198,8 @@ redactar_estratos <- function(x, desenlace, numero, terminos, incluir, medida,
   tablas <- x$tbls
   modelo <- tablas[[1]]$inputs$x
   tipo   <- tipo_modelo(modelo)
-  if (!all(vapply(tablas, function(t) isTRUE(t$inputs$exponentiate), logical(1)))) {
-    stop("Crea todas las tablas con `exponentiate = TRUE` para que muestren ",
-         if (tipo == "logistica") "OR" else "RP", ".", call. = FALSE)
-  }
-  if (is.null(medida))    medida    <- if (tipo == "logistica") "OR" else "RP"
+  validar_exponenciar(tablas, tipo)
+  if (is.null(medida))    medida    <- medida_por_defecto(tipo)
   if (is.null(desenlace)) desenlace <- all.vars(stats::formula(modelo))[1]
   nombres <- nombres_estratos(x)
 
@@ -277,12 +272,12 @@ nombres_estratos <- function(x) {
 introduccion_estratos <- function(numero, tipo, desenlace, estrato, idioma) {
   if (idioma == "es") {
     tabla  <- if (is.null(numero)) "La tabla" else paste("La tabla", numero)
-    modelo <- if (tipo == "logistica") "regresi\u00f3n log\u00edstica" else "regresi\u00f3n de Poisson"
+    modelo <- nombre_modelo(tipo, idioma)
     paste0(tabla, " presenta los modelos de ", modelo, " para ", desenlace,
            ", estratificados por ", estrato, ".")
   } else {
     tabla  <- if (is.null(numero)) "The table" else paste("Table", numero)
-    modelo <- if (tipo == "logistica") "logistic regression" else "Poisson regression"
+    modelo <- nombre_modelo(tipo, idioma)
     paste0(tabla, " presents the ", modelo, " models for ", desenlace,
            ", stratified by ", estrato, ".")
   }
@@ -297,11 +292,11 @@ introduccion_estratos <- function(numero, tipo, desenlace, estrato, idioma) {
 cifras_estratos <- function(valores, medida, ic, nivel, idioma) {
   en <- if (idioma == "es") " en " else " in "
   estimados <- vapply(seq_len(nrow(valores)), function(j) {
-    decimales <- if (round(valores$estimado[j], 2) == 1) 3 else 2
+    decimales <- if (round(valores$estimado[j], 2) == nulo_medida(medida)) 3 else 2
     txt <- formatear_numero(valores$estimado[j], decimales, idioma)
     if (ic) {
       limites <- c(valores$inferior[j], valores$superior[j])
-      digitos <- if (any(round(limites, 2) == 1)) 3 else 2
+      digitos <- if (any(round(limites, 2) == nulo_medida(medida))) 3 else 2
       txt <- paste0(txt, " [", formatear_ic(limites[1], limites[2],
                                             nivel = nivel, digitos = digitos,
                                             idioma = idioma), "]")
@@ -364,8 +359,9 @@ oracion_estratos <- function(fila, valores, desenlace, medida, ic, nivel,
   }
 
   sig   <- valores$p < alfa
-  mayor <- sig & valores$estimado > 1
-  menor <- sig & valores$estimado < 1
+  nulo  <- nulo_medida(medida)
+  mayor <- sig & valores$estimado > nulo
+  menor <- sig & valores$estimado < nulo
   k     <- nrow(valores)
 
   donde <- function(filas_grupo) {

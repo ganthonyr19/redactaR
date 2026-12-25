@@ -19,9 +19,10 @@
 )
 }
 \arguments{
-\item{x}{Tabla creada con \code{gtsummary::tbl_merge()} a partir de tablas con
-\code{exponentiate = TRUE}: \code{tbl_uvregression()} y \code{tbl_regression()} (crudo
-y ajustado), o varias \code{tbl_regression()} (estratificado).}
+\item{x}{Tabla creada con \code{gtsummary::tbl_merge()} a partir de
+\code{tbl_uvregression()} y \code{tbl_regression()} (crudo y ajustado), o de varias
+\code{tbl_regression()} (estratificado). Con \code{exponentiate = TRUE} para la
+regresión logística y de Poisson, y sin él para la lineal.}
 
 \item{desenlace}{Nombre del desenlace para el texto, por ejemplo
 \code{"bajo peso al nacer"}. Si se omite, se usa el nombre de la variable del
@@ -37,8 +38,8 @@ significativas.}
 \item{incluir}{\code{"significativas"} (por defecto) para redactar solo las
 variables con p menor que \code{alfa}, o \code{"todas"}.}
 
-\item{medida}{Nombre de la medida. Por defecto \code{"OR"} para la logística y
-\code{"RP"} para Poisson. En tablas con crudo y ajustado, con un nombre, por
+\item{medida}{Nombre de la medida. Por defecto \code{"OR"} para la logística,
+\code{"RP"} para Poisson y \code{"β"} para la regresión lineal. En tablas con crudo y ajustado, con un nombre, por
 ejemplo \code{"RP"}, se escribe "RPc" y "RPa"; con dos, por ejemplo
 \code{c("RPcr", "RPaj")}, se usan tal cual.}
 

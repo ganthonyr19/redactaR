@@ -7,7 +7,7 @@
 #' * la versión de R y de gtsummary;
 #' * qué estadísticos se usaron para describir las variables;
 #' * qué pruebas usó `add_p()` en el análisis bivariado;
-#' * el modelo de regresión (logística o Poisson), si la varianza es robusta,
+#' * el modelo de regresión (logística, Poisson o lineal), si la varianza es robusta,
 #'   si hay análisis crudo y ajustado o estratificado, y las variables del
 #'   modelo ajustado.
 #'
@@ -381,10 +381,15 @@ metodos_regresion <- function(regresiones, seleccion, supuestos, idioma) {
   variables <- minuscula_inicial(variables)
 
   if (idioma == "es") {
-    medida <- if (tipo == "logistica") "odds ratios (OR)" else "razones de prevalencia (RP)"
-    sigla  <- if (tipo == "logistica") "OR" else "RP"
-    metodo <- if (tipo == "logistica") "regresi\u00f3n log\u00edstica" else "regresi\u00f3n de Poisson"
-    if (robusta) metodo <- paste(metodo, "con varianza robusta")
+    medida <- switch(tipo, logistica = "odds ratios (OR)",
+                     poisson = "razones de prevalencia (RP)",
+                     lineal = "coeficientes de regresi\u00f3n (\u03b2)")
+    sigla  <- switch(tipo, logistica = "las OR", poisson = "las RP",
+                     lineal = "los coeficientes \u03b2")
+    metodo <- nombre_modelo(tipo, idioma)
+    if (robusta) {
+      metodo <- paste(metodo, if (tipo == "lineal") "con errores est\u00e1ndar robustos" else "con varianza robusta")
+    }
     texto <- paste0("Se estimaron ", medida, " mediante ", metodo)
     if (crudo_ajustado && !solo_crudo) texto <- paste0(texto, ", en an\u00e1lisis crudo y ajustado")
     if (!is.null(estratos)) {
@@ -399,17 +404,27 @@ metodos_regresion <- function(regresiones, seleccion, supuestos, idioma) {
                       if (!is.null(seleccion)) seleccion else completar("criterio, por ejemplo, criterio epidemiol\u00f3gico o un valor p menor de 0,20 en el an\u00e1lisis crudo", idioma),
                       ".")
     }
+    ejemplo_supuestos <- if (tipo == "lineal") {
+      "supuestos del modelo, por ejemplo, la normalidad y homocedasticidad de los residuos y la multicolinealidad"
+    } else {
+      "supuestos del modelo, por ejemplo, la multicolinealidad mediante el factor de inflaci\u00f3n de la varianza"
+    }
     texto <- paste0(texto, " Se evalu\u00f3 ",
-                    if (!is.null(supuestos)) supuestos else completar("supuestos del modelo, por ejemplo, la multicolinealidad mediante el factor de inflaci\u00f3n de la varianza", idioma),
+                    if (!is.null(supuestos)) supuestos else completar(ejemplo_supuestos, idioma),
                     ".")
-    texto <- paste0(texto, " Se reportaron las ", sigla,
+    texto <- paste0(texto, " Se reportaron ", sigla,
                     " con sus intervalos de confianza al ", nivel,
                     "% (IC", nivel, "%).")
   } else {
-    medida <- if (tipo == "logistica") "odds ratios (OR)" else "prevalence ratios (PR)"
-    sigla  <- if (tipo == "logistica") "ORs" else "PRs"
-    metodo <- if (tipo == "logistica") "logistic regression" else "Poisson regression"
-    if (robusta) metodo <- paste(metodo, "with robust variance")
+    medida <- switch(tipo, logistica = "odds ratios (OR)",
+                     poisson = "prevalence ratios (PR)",
+                     lineal = "regression coefficients (\u03b2)")
+    sigla  <- switch(tipo, logistica = "ORs", poisson = "PRs",
+                     lineal = "\u03b2 coefficients")
+    metodo <- nombre_modelo(tipo, idioma)
+    if (robusta) {
+      metodo <- paste(metodo, if (tipo == "lineal") "with robust standard errors" else "with robust variance")
+    }
     texto <- paste0(toupper(substr(medida, 1, 1)), substring(medida, 2),
                     " were estimated with ", metodo)
     if (crudo_ajustado && !solo_crudo) texto <- paste0(texto, ", in crude and adjusted analyses")
@@ -425,8 +440,13 @@ metodos_regresion <- function(regresiones, seleccion, supuestos, idioma) {
                       if (!is.null(seleccion)) seleccion else completar("criterion, for example, epidemiological criteria or p < 0.20 in the crude analysis", idioma),
                       ".")
     }
+    ejemplo_supuestos <- if (tipo == "lineal") {
+      "model assumptions, for example, normality and homoscedasticity of residuals and multicollinearity"
+    } else {
+      "model assumptions, for example, multicollinearity with the variance inflation factor"
+    }
     texto <- paste0(texto, " We assessed ",
-                    if (!is.null(supuestos)) supuestos else completar("model assumptions, for example, multicollinearity with the variance inflation factor", idioma),
+                    if (!is.null(supuestos)) supuestos else completar(ejemplo_supuestos, idioma),
                     ".")
     texto <- paste0(texto, " ", sigla, " are reported with their ", nivel,
                     "% confidence intervals (", nivel, "% CI).")

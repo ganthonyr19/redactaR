@@ -17,8 +17,9 @@
 )
 }
 \arguments{
-\item{x}{Tabla creada con \code{gtsummary::tbl_regression()} con
-\code{exponentiate = TRUE}.}
+\item{x}{Tabla creada con \code{gtsummary::tbl_regression()}: con
+\code{exponentiate = TRUE} para la regresión logística y de Poisson, y sin él
+para la lineal.}
 
 \item{desenlace}{Nombre del desenlace para el texto, por ejemplo
 \code{"bajo peso al nacer"}. Si se omite, se usa el nombre de la variable del
@@ -34,8 +35,9 @@ significativas.}
 \item{incluir}{\code{"significativas"} (por defecto) para redactar solo las
 variables con p menor que \code{alfa}, o \code{"todas"}.}
 
-\item{medida}{Nombre de la medida: por defecto \code{"OR"} para la logística y
-\code{"RP"} para Poisson. Puede cambiarse, por ejemplo a \code{"RPaj"}.}
+\item{medida}{Nombre de la medida: por defecto \code{"OR"} para la logística,
+\code{"RP"} para Poisson y \code{"β"} para la regresión lineal. Puede cambiarse,
+por ejemplo a \code{"RPaj"}.}
 
 \item{alfa}{Nivel de significancia. Por defecto, 0,05.}
 
@@ -48,8 +50,9 @@ Texto con el párrafo de resultados.
 }
 \description{
 Redacta el párrafo de resultados de una tabla creada con
-\code{gtsummary::tbl_regression()} a partir de una regresión logística (OR) o
-de Poisson (RP). Las cifras (medida, intervalo de confianza y valor p) se
+\code{gtsummary::tbl_regression()} a partir de una regresión logística (OR), de
+Poisson (RP) o lineal (coeficientes β; la tabla se crea sin
+\code{exponentiate}). Las cifras (medida, intervalo de confianza y valor p) se
 toman de la propia tabla, así que el texto siempre coincide con ella: si
 la tabla se hizo con varianza robusta, el texto también.
 }
