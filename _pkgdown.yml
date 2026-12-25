@@ -30,6 +30,8 @@ navbar:
         href: articles/regresion.html
       - text: Tablas de gtsummary y Word
         href: articles/tablas-y-word.html
+      - text: Apartado de análisis estadístico
+        href: articles/analisis-estadistico.html
       - text: Inglés y funciones de formato
         href: articles/idioma-y-formato.html
 
@@ -40,6 +42,7 @@ articles:
   - articles/pruebas-de-hipotesis
   - articles/regresion
   - articles/tablas-y-word
+  - articles/analisis-estadistico
   - articles/idioma-y-formato
 
 reference:
@@ -47,6 +50,9 @@ reference:
   contents:
   - redactar
   - starts_with("redactar.")
+- title: Redactar métodos
+  contents:
+  - redactar_metodos
 - title: Exportar
   contents:
   - exportar_word
