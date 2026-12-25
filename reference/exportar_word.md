@@ -32,7 +32,10 @@ exportar_word(
 
   Elementos del documento, en orden: textos, títulos creados con
   [`titulo()`](https://ganthonyr19.github.io/redactaR/reference/titulo.md),
-  tablas de gtsummary, tablas de flextable o data frames.
+  el apartado de métodos creado con
+  [`redactar_metodos()`](https://ganthonyr19.github.io/redactaR/reference/redactar_metodos.md),
+  tablas de gtsummary, tablas de flextable o data frames. Los espacios
+  marcados como `[COMPLETAR: ...]` se resaltan en amarillo.
 
 - formato:
 

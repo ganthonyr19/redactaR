@@ -19,6 +19,8 @@
 - [`redactar(`*`<tbl_summary>`*`)`](https://ganthonyr19.github.io/redactaR/reference/redactar.tbl_summary.md)
   [`redactar(`*`<tbl_stack>`*`)`](https://ganthonyr19.github.io/redactaR/reference/redactar.tbl_summary.md)
   : Redactar una tabla descriptiva de gtsummary
+- [`redactar_metodos()`](https://ganthonyr19.github.io/redactaR/reference/redactar_metodos.md)
+  : Redactar el apartado de análisis estadístico
 
 ## Exportar
 
