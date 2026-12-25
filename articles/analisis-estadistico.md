@@ -51,7 +51,7 @@ redactar_metodos(
 | Software | La versión de R y del paquete gtsummary. |
 | Análisis descriptivo | Si describiste las variables numéricas con media y desviación estándar, con mediana y rango intercuartílico, o con ambas. |
 | Análisis bivariado | Las pruebas que realmente usó [`add_p()`](https://www.danieldsjoberg.com/gtsummary/reference/add_p.html) (chi cuadrado, Fisher, U de Mann-Whitney, Kruskal-Wallis, t de Student, ANOVA). |
-| Modelo de regresión | Si es logística (OR) o de Poisson (RP); si usa varianza robusta ([`tidy_robust()`](https://www.danieldsjoberg.com/gtsummary/reference/custom_tidiers.html)); si hay análisis crudo y ajustado, o modelos estratificados; las variables del modelo ajustado y el nivel de confianza. |
+| Modelo de regresión | Si es logística (OR), de Poisson (RP) o lineal (β); si usa varianza robusta ([`tidy_robust()`](https://www.danieldsjoberg.com/gtsummary/reference/custom_tidiers.html)); si hay análisis crudo y ajustado, o modelos estratificados; las variables del modelo ajustado y el nivel de confianza. |
 
 Cada sección aparece solo si pasas tablas de ese tipo. Si tu estudio no
 tiene regresión, no aparece esa sección; si no usaste

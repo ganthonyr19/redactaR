@@ -213,6 +213,34 @@ en el texto, usa <code>ic = TRUE</code>:</p>
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/redactar.html">redactar</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">tabla_6</span>, desenlace <span class="op">=</span> <span class="st">"anemia"</span>, estrato <span class="op">=</span> <span class="st">"zona"</span>, ic <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] "La tabla presenta los modelos de regresión de Poisson para anemia, estratificados por zona. En cuanto a grupo de estudio, frente a control, la categoría intervención se asoció con menor prevalencia de anemia en urbana y rural (RP = 0,56 [IC95%: 0,35 a 0,91] en urbana y 0,49 [IC95%: 0,35 a 0,70] en rural; p = 0,018 y p &lt; 0,001, respectivamente). Respecto a edad gestacional, cada unidad adicional se asoció con mayor prevalencia de anemia en rural (RP = 1,02 [IC95%: 1,003 a 1,039]; p = 0,021), pero no en urbana (RP = 1,02 [IC95%: 0,99 a 1,05]; p = 0,234)."</span></span></code></pre></div>
 </div>
+<div class="section level2">
+<h2 id="regresión-lineal">Regresión lineal<a class="anchor" aria-label="anchor" href="#regresi%C3%B3n-lineal"></a>
+</h2>
+<p>Las tablas de regresión lineal (<code><a href="https://rdrr.io/r/stats/lm.html" class="external-link">lm()</a></code> o
+<code><a href="https://rdrr.io/r/stats/glm.html" class="external-link">glm()</a></code> con <code>family = gaussian</code>) funcionan igual
+en los tres casos: un modelo, crudo y ajustado, y estratificado. Hay dos
+diferencias con la logística y Poisson:</p>
+<ul>
+<li>
+<strong>La tabla se crea sin <code>exponentiate</code></strong>,
+porque los coeficientes (β) no se exponencian. Si lo pones,
+<code><a href="../reference/redactar.html">redactar()</a></code> te avisa.</li>
+<li>
+<strong>El valor nulo es 0.</strong> El texto dice “mayor” o “menor”
+valor del desenlace según el signo de β, y la medida por defecto es “β”
+(puedes cambiarla con <code>medida</code>, por ejemplo
+<code>medida = c("βc", "βa")</code> en crudo y ajustado).</li>
+</ul>
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">modelo_hb</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html" class="external-link">lm</a></span><span class="op">(</span></span>
+<span>  formula <span class="op">=</span> <span class="va">hemoglobina</span> <span class="op">~</span> <span class="va">grupo</span> <span class="op">+</span> <span class="va">zona</span> <span class="op">+</span> <span class="va">edad_gestacional</span> <span class="op">+</span> <span class="va">edad</span>,</span>
+<span>  data <span class="op">=</span> <span class="va">gestantes</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">tabla_7</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://www.danieldsjoberg.com/gtsummary/reference/tbl_regression.html" class="external-link">tbl_regression</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">modelo_hb</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="../reference/redactar.html">redactar</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">tabla_7</span>, desenlace <span class="op">=</span> <span class="st">"hemoglobina"</span>, numero <span class="op">=</span> <span class="fl">7</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] "La tabla 7 presenta el modelo de regresión lineal para hemoglobina. En cuanto a grupo de estudio, frente a control, la categoría intervención se asoció con mayor valor de hemoglobina (β = 0,74; IC95%: 0,52 a 0,97; p &lt; 0,001). Respecto a zona de residencia, frente a urbana, la categoría rural se asoció con menor valor de hemoglobina (β = -0,49; IC95%: -0,71 a -0,26; p &lt; 0,001). En relación con edad gestacional, cada unidad adicional se asoció con menor valor de hemoglobina (β = -0,03; IC95%: -0,04 a -0,02; p &lt; 0,001)."</span></span></code></pre></div>
+</div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>
 </div>

@@ -180,3 +180,32 @@ texto, usa `ic = TRUE`:
 redactar(x = tabla_6, desenlace = "anemia", estrato = "zona", ic = TRUE)
 #> [1] "La tabla presenta los modelos de regresión de Poisson para anemia, estratificados por zona. En cuanto a grupo de estudio, frente a control, la categoría intervención se asoció con menor prevalencia de anemia en urbana y rural (RP = 0,56 [IC95%: 0,35 a 0,91] en urbana y 0,49 [IC95%: 0,35 a 0,70] en rural; p = 0,018 y p < 0,001, respectivamente). Respecto a edad gestacional, cada unidad adicional se asoció con mayor prevalencia de anemia en rural (RP = 1,02 [IC95%: 1,003 a 1,039]; p = 0,021), pero no en urbana (RP = 1,02 [IC95%: 0,99 a 1,05]; p = 0,234)."
 ```
+
+## Regresión lineal
+
+Las tablas de regresión lineal
+([`lm()`](https://rdrr.io/r/stats/lm.html) o
+[`glm()`](https://rdrr.io/r/stats/glm.html) con `family = gaussian`)
+funcionan igual en los tres casos: un modelo, crudo y ajustado, y
+estratificado. Hay dos diferencias con la logística y Poisson:
+
+- **La tabla se crea sin `exponentiate`**, porque los coeficientes (β)
+  no se exponencian. Si lo pones,
+  [`redactar()`](https://ganthonyr19.github.io/redactaR/reference/redactar.md)
+  te avisa.
+- **El valor nulo es 0.** El texto dice “mayor” o “menor” valor del
+  desenlace según el signo de β, y la medida por defecto es “β” (puedes
+  cambiarla con `medida`, por ejemplo `medida = c("βc", "βa")` en crudo
+  y ajustado).
+
+``` r
+
+modelo_hb <- lm(
+  formula = hemoglobina ~ grupo + zona + edad_gestacional + edad,
+  data = gestantes
+)
+tabla_7 <- tbl_regression(x = modelo_hb)
+
+redactar(x = tabla_7, desenlace = "hemoglobina", numero = 7)
+#> [1] "La tabla 7 presenta el modelo de regresión lineal para hemoglobina. En cuanto a grupo de estudio, frente a control, la categoría intervención se asoció con mayor valor de hemoglobina (β = 0,74; IC95%: 0,52 a 0,97; p < 0,001). Respecto a zona de residencia, frente a urbana, la categoría rural se asoció con menor valor de hemoglobina (β = -0,49; IC95%: -0,71 a -0,26; p < 0,001). En relación con edad gestacional, cada unidad adicional se asoció con menor valor de hemoglobina (β = -0,03; IC95%: -0,04 a -0,02; p < 0,001)."
+```
