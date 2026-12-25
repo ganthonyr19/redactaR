@@ -95,3 +95,28 @@ test_that("la regresi\u00f3n lineal no admite exponentiate y usa 0 como valor nu
   est <- list(estimado = 0.5, inferior = 0.004, superior = 0.9, p = 0.04)
   expect_match(texto_medida("\u03b2", est, 95, "es"), "IC95%: 0,004 a 0,900", fixed = TRUE)
 })
+
+datos_cox <- function() {
+  d <- survival::lung
+  d$sexo <- factor(d$sex, 1:2, c("Hombre", "Mujer"))
+  d$muerte <- d$status - 1
+  attr(d$sexo, "label") <- "Sexo"
+  attr(d$age, "label") <- "Edad"
+  attr(d$ph.ecog, "label") <- "Estado funcional ECOG"
+  d
+}
+
+test_that("redacta tablas de regresi\u00f3n de Cox con HR", {
+  skip_if_not_installed("gtsummary")
+  skip_if_not_installed("broom.helpers")
+  skip_if_not_installed("survival")
+  d <- datos_cox()
+  modelo <- survival::coxph(survival::Surv(time, muerte) ~ sexo + age + ph.ecog, data = d)
+  texto <- redactar(gtsummary::tbl_regression(modelo, exponentiate = TRUE), numero = 8)
+  expect_match(texto, "^La tabla 8 presenta el modelo de regresi\u00f3n de Cox para muerte\\.")
+  expect_match(texto, "la categor\u00eda mujer se asoci\u00f3 con menor riesgo de muerte (HR = 0,58; IC95%: 0,41 a 0,80; p < 0,001)", fixed = TRUE)
+  expect_match(texto, "cada unidad adicional se asoci\u00f3 con mayor riesgo de muerte (HR = 1,59; IC95%: 1,27 a 1,99; p < 0,001)", fixed = TRUE)
+  expect_error(redactar(gtsummary::tbl_regression(modelo)), "exponentiate = TRUE")
+  expect_equal(medida_por_defecto("cox"), "HR")
+  expect_equal(sustantivo_medida("HRaj", "es"), "riesgo")
+})

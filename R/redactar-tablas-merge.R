@@ -19,9 +19,9 @@
 #' @param x Tabla creada con `gtsummary::tbl_merge()` a partir de
 #'   `tbl_uvregression()` y `tbl_regression()` (crudo y ajustado), o de varias
 #'   `tbl_regression()` (estratificado). Con `exponentiate = TRUE` para la
-#'   regresión logística y de Poisson, y sin él para la lineal.
+#'   regresión logística, de Poisson y de Cox, y sin él para la lineal.
 #' @param medida Nombre de la medida. Por defecto `"OR"` para la logística,
-#'   `"RP"` para Poisson y `"β"` para la regresión lineal. En tablas con crudo y ajustado, con un nombre, por
+#'   `"RP"` para Poisson, `"HR"` para Cox y `"β"` para la regresión lineal. En tablas con crudo y ajustado, con un nombre, por
 #'   ejemplo `"RP"`, se escribe "RPc" y "RPa"; con dos, por ejemplo
 #'   `c("RPcr", "RPaj")`, se usan tal cual.
 #' @param estrato Solo para tablas estratificadas: según qué se estratificó,
@@ -104,7 +104,7 @@ redactar_crudo_ajustado <- function(crudo, ajustado, desenlace, numero,
   tipo   <- tipo_modelo(modelo)
   validar_exponenciar(list(crudo, ajustado), tipo)
   if (is.null(medida))    medida    <- medida_por_defecto(tipo)
-  if (is.null(desenlace)) desenlace <- all.vars(stats::formula(modelo))[1]
+  if (is.null(desenlace)) desenlace <- desenlace_por_defecto(modelo, tipo)
 
   filas_a <- filas_regresion(ajustado$table_body)
   filas_c <- filas_regresion(crudo$table_body)
@@ -200,7 +200,7 @@ redactar_estratos <- function(x, desenlace, numero, terminos, incluir, medida,
   tipo   <- tipo_modelo(modelo)
   validar_exponenciar(tablas, tipo)
   if (is.null(medida))    medida    <- medida_por_defecto(tipo)
-  if (is.null(desenlace)) desenlace <- all.vars(stats::formula(modelo))[1]
+  if (is.null(desenlace)) desenlace <- desenlace_por_defecto(modelo, tipo)
   nombres <- nombres_estratos(x)
 
   filas <- lapply(tablas, function(t) filas_regresion(t$table_body))

@@ -2,8 +2,8 @@
 #'
 #' Redacta el párrafo de resultados de una tabla creada con
 #' `gtsummary::tbl_regression()` a partir de una regresión logística (OR), de
-#' Poisson (RP) o lineal (coeficientes β; la tabla se crea sin
-#' `exponentiate`). Las cifras (medida, intervalo de confianza y valor p) se
+#' Poisson (RP), de Cox (HR, con `survival::coxph()`) o lineal (coeficientes
+#' β; la tabla se crea sin `exponentiate`). Las cifras (medida, intervalo de confianza y valor p) se
 #' toman de la propia tabla, así que el texto siempre coincide con ella: si
 #' la tabla se hizo con varianza robusta, el texto también.
 #'
@@ -16,11 +16,11 @@
 #' tidy_robust(x, vcov = "HC0", ...))`.
 #'
 #' @param x Tabla creada con `gtsummary::tbl_regression()`: con
-#'   `exponentiate = TRUE` para la regresión logística y de Poisson, y sin él
-#'   para la lineal.
+#'   `exponentiate = TRUE` para la regresión logística, de Poisson y de Cox, y
+#'   sin él para la lineal.
 #' @param desenlace Nombre del desenlace para el texto, por ejemplo
 #'   `"bajo peso al nacer"`. Si se omite, se usa el nombre de la variable del
-#'   modelo.
+#'   modelo (en Cox, la variable del evento).
 #' @param numero Número de la tabla para el texto, por ejemplo `3`. Si se
 #'   omite, se escribe "La tabla presenta...".
 #' @param terminos Variables que se quieren redactar, por ejemplo
@@ -29,7 +29,7 @@
 #' @param incluir `"significativas"` (por defecto) para redactar solo las
 #'   variables con p menor que `alfa`, o `"todas"`.
 #' @param medida Nombre de la medida: por defecto `"OR"` para la logística,
-#'   `"RP"` para Poisson y `"β"` para la regresión lineal. Puede cambiarse,
+#'   `"RP"` para Poisson, `"HR"` para Cox y `"β"` para la regresión lineal. Puede cambiarse,
 #'   por ejemplo a `"RPaj"`.
 #' @param alfa Nivel de significancia. Por defecto, 0,05.
 #' @param idioma `"es"` o `"en"`.
@@ -59,7 +59,7 @@ redactar.tbl_regression <- function(x, desenlace = NULL, numero = NULL,
   tipo   <- tipo_modelo(modelo)
   validar_exponenciar(list(x), tipo)
   if (is.null(medida))    medida    <- medida_por_defecto(tipo)
-  if (is.null(desenlace)) desenlace <- all.vars(stats::formula(modelo))[1]
+  if (is.null(desenlace)) desenlace <- desenlace_por_defecto(modelo, tipo)
 
   filas <- filas_regresion(x$table_body)
   if (!is.null(terminos)) {
@@ -97,9 +97,12 @@ redactar.tbl_regression <- function(x, desenlace = NULL, numero = NULL,
   paste(oraciones, collapse = " ")
 }
 
-#' Tipo de modelo: "logistica", "poisson" o "lineal"
+#' Tipo de modelo: "logistica", "poisson", "lineal" o "cox"
 #' @noRd
 tipo_modelo <- function(modelo) {
+  if (inherits(modelo, "coxph")) {
+    return("cox")
+  }
   familia <- tryCatch(stats::family(modelo), error = function(e) NULL)
   if (is.null(familia)) {
     stop("redactar() no reconoce el modelo de esta tabla.", call. = FALSE)
@@ -114,14 +117,21 @@ tipo_modelo <- function(modelo) {
     return("lineal")
   }
   stop("Por ahora redactar() solo admite tablas de regresi\u00f3n log\u00edstica ",
-       "(binomial, logit), de Poisson (enlace log) y lineal (lm o gaussian).",
-       call. = FALSE)
+       "(binomial, logit), de Poisson (enlace log), lineal (lm o gaussian) y ",
+       "de Cox (coxph).", call. = FALSE)
 }
 
-#' Medida por defecto: OR (logística), RP (Poisson) o β (lineal)
+#' Medida por defecto: OR (logística), RP (Poisson), β (lineal) o HR (Cox)
 #' @noRd
 medida_por_defecto <- function(tipo) {
-  switch(tipo, logistica = "OR", poisson = "RP", lineal = "\u03b2")
+  switch(tipo, logistica = "OR", poisson = "RP", lineal = "\u03b2", cox = "HR")
+}
+
+#' Desenlace por defecto: la variable respuesta; en Cox, la del evento
+#' @noRd
+desenlace_por_defecto <- function(modelo, tipo) {
+  variables <- all.vars(stats::formula(modelo))
+  if (tipo == "cox") variables[2] else variables[1]
 }
 
 #' Nombre del modelo para el texto
@@ -129,10 +139,12 @@ medida_por_defecto <- function(tipo) {
 nombre_modelo <- function(tipo, idioma) {
   if (idioma == "es") {
     switch(tipo, logistica = "regresi\u00f3n log\u00edstica",
-           poisson = "regresi\u00f3n de Poisson", lineal = "regresi\u00f3n lineal")
+           poisson = "regresi\u00f3n de Poisson", lineal = "regresi\u00f3n lineal",
+           cox = "regresi\u00f3n de Cox")
   } else {
     switch(tipo, logistica = "logistic regression",
-           poisson = "Poisson regression", lineal = "linear regression")
+           poisson = "Poisson regression", lineal = "linear regression",
+           cox = "Cox regression")
   }
 }
 
@@ -214,10 +226,10 @@ sustantivo_medida <- function(medida, idioma) {
   base <- toupper(substr(medida, 1, 2))
   if (idioma == "es") {
     switch(base, RP = "prevalencia", PR = "prevalencia", OR = "probabilidad",
-           RR = "riesgo", "frecuencia")
+           RR = "riesgo", HR = "riesgo", "frecuencia")
   } else {
     switch(base, RP = "prevalence", PR = "prevalence", OR = "odds",
-           RR = "risk", "frequency")
+           RR = "risk", HR = "hazard", "frequency")
   }
 }
 

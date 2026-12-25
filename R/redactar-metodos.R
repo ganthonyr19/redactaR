@@ -7,7 +7,7 @@
 #' * la versión de R y de gtsummary;
 #' * qué estadísticos se usaron para describir las variables;
 #' * qué pruebas usó `add_p()` en el análisis bivariado;
-#' * el modelo de regresión (logística, Poisson o lineal), si la varianza es robusta,
+#' * el modelo de regresión (logística, Poisson, lineal o Cox), si la varianza es robusta,
 #'   si hay análisis crudo y ajustado o estratificado, y las variables del
 #'   modelo ajustado.
 #'
@@ -383,10 +383,15 @@ metodos_regresion <- function(regresiones, seleccion, supuestos, idioma) {
   if (idioma == "es") {
     medida <- switch(tipo, logistica = "odds ratios (OR)",
                      poisson = "razones de prevalencia (RP)",
-                     lineal = "coeficientes de regresi\u00f3n (\u03b2)")
+                     lineal = "coeficientes de regresi\u00f3n (\u03b2)",
+                     cox = "hazard ratios (HR)")
     sigla  <- switch(tipo, logistica = "las OR", poisson = "las RP",
-                     lineal = "los coeficientes \u03b2")
-    metodo <- nombre_modelo(tipo, idioma)
+                     lineal = "los coeficientes \u03b2", cox = "los HR")
+    metodo <- if (tipo == "cox") {
+      "regresi\u00f3n de riesgos proporcionales de Cox"
+    } else {
+      nombre_modelo(tipo, idioma)
+    }
     if (robusta) {
       metodo <- paste(metodo, if (tipo == "lineal") "con errores est\u00e1ndar robustos" else "con varianza robusta")
     }
@@ -406,6 +411,8 @@ metodos_regresion <- function(regresiones, seleccion, supuestos, idioma) {
     }
     ejemplo_supuestos <- if (tipo == "lineal") {
       "supuestos del modelo, por ejemplo, la normalidad y homocedasticidad de los residuos y la multicolinealidad"
+    } else if (tipo == "cox") {
+      "supuestos del modelo, por ejemplo, el supuesto de riesgos proporcionales mediante los residuos de Schoenfeld"
     } else {
       "supuestos del modelo, por ejemplo, la multicolinealidad mediante el factor de inflaci\u00f3n de la varianza"
     }
@@ -418,10 +425,15 @@ metodos_regresion <- function(regresiones, seleccion, supuestos, idioma) {
   } else {
     medida <- switch(tipo, logistica = "odds ratios (OR)",
                      poisson = "prevalence ratios (PR)",
-                     lineal = "regression coefficients (\u03b2)")
+                     lineal = "regression coefficients (\u03b2)",
+                     cox = "hazard ratios (HR)")
     sigla  <- switch(tipo, logistica = "ORs", poisson = "PRs",
-                     lineal = "\u03b2 coefficients")
-    metodo <- nombre_modelo(tipo, idioma)
+                     lineal = "\u03b2 coefficients", cox = "HRs")
+    metodo <- if (tipo == "cox") {
+      "Cox proportional hazards regression"
+    } else {
+      nombre_modelo(tipo, idioma)
+    }
     if (robusta) {
       metodo <- paste(metodo, if (tipo == "lineal") "with robust standard errors" else "with robust variance")
     }
@@ -442,6 +454,8 @@ metodos_regresion <- function(regresiones, seleccion, supuestos, idioma) {
     }
     ejemplo_supuestos <- if (tipo == "lineal") {
       "model assumptions, for example, normality and homoscedasticity of residuals and multicollinearity"
+    } else if (tipo == "cox") {
+      "model assumptions, for example, the proportional hazards assumption with Schoenfeld residuals"
     } else {
       "model assumptions, for example, multicollinearity with the variance inflation factor"
     }
@@ -458,6 +472,7 @@ metodos_regresion <- function(regresiones, seleccion, supuestos, idioma) {
 #' @noRd
 es_robusta <- function(tabla) {
   if (inherits(tabla$inputs$x, "svyglm")) return(TRUE)
+  if (inherits(tabla$inputs$x, "coxph") && !is.null(tabla$inputs$x$naive.var)) return(TRUE)
   funcion <- tabla$inputs$tidy_fun
   if (is.null(funcion)) return(FALSE)
   codigo <- paste(deparse(funcion), collapse = " ")

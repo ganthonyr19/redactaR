@@ -109,3 +109,17 @@ test_that("describe la regresi\u00f3n lineal", {
   expect_match(texto, "normalidad y homocedasticidad de los residuos", fixed = TRUE)
   expect_match(texto, "Se reportaron los coeficientes \u03b2 con sus intervalos", fixed = TRUE)
 })
+
+test_that("describe la regresi\u00f3n de Cox, con y sin varianza robusta", {
+  skip_metodos()
+  skip_if_not_installed("survival")
+  d <- survival::lung
+  d$muerte <- d$status - 1
+  modelo <- survival::coxph(survival::Surv(time, muerte) ~ age + ph.ecog, data = d)
+  texto <- redactar_metodos(gtsummary::tbl_regression(modelo, exponentiate = TRUE))$secciones[[2]]$texto
+  expect_match(texto, "Se estimaron hazard ratios (HR) mediante regresi\u00f3n de riesgos proporcionales de Cox.", fixed = TRUE)
+  expect_match(texto, "residuos de Schoenfeld", fixed = TRUE)
+  robusto <- survival::coxph(survival::Surv(time, muerte) ~ age, data = d, robust = TRUE)
+  expect_match(redactar_metodos(gtsummary::tbl_regression(robusto, exponentiate = TRUE))$secciones[[2]]$texto,
+               "de Cox con varianza robusta", fixed = TRUE)
+})
