@@ -2,7 +2,8 @@
 
 Redacta el párrafo de resultados de una tabla creada con
 [`gtsummary::tbl_regression()`](https://www.danieldsjoberg.com/gtsummary/reference/tbl_regression.html)
-a partir de una regresión logística (OR) o de Poisson (RP). Las cifras
+a partir de una regresión logística (OR), de Poisson (RP) o lineal
+(coeficientes β; la tabla se crea sin `exponentiate`). Las cifras
 (medida, intervalo de confianza y valor p) se toman de la propia tabla,
 así que el texto siempre coincide con ella: si la tabla se hizo con
 varianza robusta, el texto también.
@@ -29,8 +30,9 @@ redactar(
 - x:
 
   Tabla creada con
-  [`gtsummary::tbl_regression()`](https://www.danieldsjoberg.com/gtsummary/reference/tbl_regression.html)
-  con `exponentiate = TRUE`.
+  [`gtsummary::tbl_regression()`](https://www.danieldsjoberg.com/gtsummary/reference/tbl_regression.html):
+  con `exponentiate = TRUE` para la regresión logística y de Poisson, y
+  sin él para la lineal.
 
 - desenlace:
 
@@ -55,8 +57,9 @@ redactar(
 
 - medida:
 
-  Nombre de la medida: por defecto `"OR"` para la logística y `"RP"`
-  para Poisson. Puede cambiarse, por ejemplo a `"RPaj"`.
+  Nombre de la medida: por defecto `"OR"` para la logística, `"RP"` para
+  Poisson y `"β"` para la regresión lineal. Puede cambiarse, por ejemplo
+  a `"RPaj"`.
 
 - alfa:
 

@@ -91,8 +91,8 @@ imprime como texto y se puede pasar a
   [`add_p()`](https://www.danieldsjoberg.com/gtsummary/reference/add_p.html)
   en el análisis bivariado;
 
-- el modelo de regresión (logística o Poisson), si la varianza es
-  robusta, si hay análisis crudo y ajustado o estratificado, y las
+- el modelo de regresión (logística, Poisson o lineal), si la varianza
+  es robusta, si hay análisis crudo y ajustado o estratificado, y las
   variables del modelo ajustado.
 
 Lo que no se puede deducir de una tabla se indica con los argumentos. Si

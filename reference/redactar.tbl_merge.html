@@ -73,9 +73,10 @@ dos casos:</p>
 
 
 <dl><dt id="arg-x">x<a class="anchor" aria-label="anchor" href="#arg-x"></a></dt>
-<dd><p>Tabla creada con <code><a href="https://www.danieldsjoberg.com/gtsummary/reference/tbl_merge.html" class="external-link">gtsummary::tbl_merge()</a></code> a partir de tablas con
-<code>exponentiate = TRUE</code>: <code><a href="https://www.danieldsjoberg.com/gtsummary/reference/tbl_uvregression.html" class="external-link">tbl_uvregression()</a></code> y <code><a href="https://www.danieldsjoberg.com/gtsummary/reference/tbl_regression.html" class="external-link">tbl_regression()</a></code> (crudo
-y ajustado), o varias <code><a href="https://www.danieldsjoberg.com/gtsummary/reference/tbl_regression.html" class="external-link">tbl_regression()</a></code> (estratificado).</p></dd>
+<dd><p>Tabla creada con <code><a href="https://www.danieldsjoberg.com/gtsummary/reference/tbl_merge.html" class="external-link">gtsummary::tbl_merge()</a></code> a partir de
+<code><a href="https://www.danieldsjoberg.com/gtsummary/reference/tbl_uvregression.html" class="external-link">tbl_uvregression()</a></code> y <code><a href="https://www.danieldsjoberg.com/gtsummary/reference/tbl_regression.html" class="external-link">tbl_regression()</a></code> (crudo y ajustado), o de varias
+<code><a href="https://www.danieldsjoberg.com/gtsummary/reference/tbl_regression.html" class="external-link">tbl_regression()</a></code> (estratificado). Con <code>exponentiate = TRUE</code> para la
+regresión logística y de Poisson, y sin él para la lineal.</p></dd>
 
 
 <dt id="arg-desenlace">desenlace<a class="anchor" aria-label="anchor" href="#arg-desenlace"></a></dt>
@@ -101,8 +102,8 @@ variables con p menor que <code>alfa</code>, o <code>"todas"</code>.</p></dd>
 
 
 <dt id="arg-medida">medida<a class="anchor" aria-label="anchor" href="#arg-medida"></a></dt>
-<dd><p>Nombre de la medida. Por defecto <code>"OR"</code> para la logística y
-<code>"RP"</code> para Poisson. En tablas con crudo y ajustado, con un nombre, por
+<dd><p>Nombre de la medida. Por defecto <code>"OR"</code> para la logística,
+<code>"RP"</code> para Poisson y <code>"β"</code> para la regresión lineal. En tablas con crudo y ajustado, con un nombre, por
 ejemplo <code>"RP"</code>, se escribe "RPc" y "RPa"; con dos, por ejemplo
 <code>c("RPcr", "RPaj")</code>, se usan tal cual.</p></dd>
 

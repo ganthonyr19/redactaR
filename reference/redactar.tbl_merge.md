@@ -29,13 +29,14 @@ redactar(
 
   Tabla creada con
   [`gtsummary::tbl_merge()`](https://www.danieldsjoberg.com/gtsummary/reference/tbl_merge.html)
-  a partir de tablas con `exponentiate = TRUE`:
+  a partir de
   [`tbl_uvregression()`](https://www.danieldsjoberg.com/gtsummary/reference/tbl_uvregression.html)
   y
   [`tbl_regression()`](https://www.danieldsjoberg.com/gtsummary/reference/tbl_regression.html)
-  (crudo y ajustado), o varias
+  (crudo y ajustado), o de varias
   [`tbl_regression()`](https://www.danieldsjoberg.com/gtsummary/reference/tbl_regression.html)
-  (estratificado).
+  (estratificado). Con `exponentiate = TRUE` para la regresión logística
+  y de Poisson, y sin él para la lineal.
 
 - desenlace:
 
@@ -60,10 +61,10 @@ redactar(
 
 - medida:
 
-  Nombre de la medida. Por defecto `"OR"` para la logística y `"RP"`
-  para Poisson. En tablas con crudo y ajustado, con un nombre, por
-  ejemplo `"RP"`, se escribe "RPc" y "RPa"; con dos, por ejemplo
-  `c("RPcr", "RPaj")`, se usan tal cual.
+  Nombre de la medida. Por defecto `"OR"` para la logística, `"RP"` para
+  Poisson y `"β"` para la regresión lineal. En tablas con crudo y
+  ajustado, con un nombre, por ejemplo `"RP"`, se escribe "RPc" y "RPa";
+  con dos, por ejemplo `c("RPcr", "RPaj")`, se usan tal cual.
 
 - estrato:
 
