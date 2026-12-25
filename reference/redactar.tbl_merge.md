@@ -35,14 +35,14 @@ redactar(
   [`tbl_regression()`](https://www.danieldsjoberg.com/gtsummary/reference/tbl_regression.html)
   (crudo y ajustado), o de varias
   [`tbl_regression()`](https://www.danieldsjoberg.com/gtsummary/reference/tbl_regression.html)
-  (estratificado). Con `exponentiate = TRUE` para la regresión logística
-  y de Poisson, y sin él para la lineal.
+  (estratificado). Con `exponentiate = TRUE` para la regresión
+  logística, de Poisson y de Cox, y sin él para la lineal.
 
 - desenlace:
 
   Nombre del desenlace para el texto, por ejemplo
   `"bajo peso al nacer"`. Si se omite, se usa el nombre de la variable
-  del modelo.
+  del modelo (en Cox, la variable del evento).
 
 - numero:
 
@@ -62,9 +62,10 @@ redactar(
 - medida:
 
   Nombre de la medida. Por defecto `"OR"` para la logística, `"RP"` para
-  Poisson y `"β"` para la regresión lineal. En tablas con crudo y
-  ajustado, con un nombre, por ejemplo `"RP"`, se escribe "RPc" y "RPa";
-  con dos, por ejemplo `c("RPcr", "RPaj")`, se usan tal cual.
+  Poisson, `"HR"` para Cox y `"β"` para la regresión lineal. En tablas
+  con crudo y ajustado, con un nombre, por ejemplo `"RP"`, se escribe
+  "RPc" y "RPa"; con dos, por ejemplo `c("RPcr", "RPaj")`, se usan tal
+  cual.
 
 - estrato:
 

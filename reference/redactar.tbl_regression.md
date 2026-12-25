@@ -2,11 +2,12 @@
 
 Redacta el párrafo de resultados de una tabla creada con
 [`gtsummary::tbl_regression()`](https://www.danieldsjoberg.com/gtsummary/reference/tbl_regression.html)
-a partir de una regresión logística (OR), de Poisson (RP) o lineal
-(coeficientes β; la tabla se crea sin `exponentiate`). Las cifras
-(medida, intervalo de confianza y valor p) se toman de la propia tabla,
-así que el texto siempre coincide con ella: si la tabla se hizo con
-varianza robusta, el texto también.
+a partir de una regresión logística (OR), de Poisson (RP), de Cox (HR,
+con [`survival::coxph()`](https://rdrr.io/pkg/survival/man/coxph.html))
+o lineal (coeficientes β; la tabla se crea sin `exponentiate`). Las
+cifras (medida, intervalo de confianza y valor p) se toman de la propia
+tabla, así que el texto siempre coincide con ella: si la tabla se hizo
+con varianza robusta, el texto también.
 
 ## Usage
 
@@ -31,14 +32,14 @@ redactar(
 
   Tabla creada con
   [`gtsummary::tbl_regression()`](https://www.danieldsjoberg.com/gtsummary/reference/tbl_regression.html):
-  con `exponentiate = TRUE` para la regresión logística y de Poisson, y
-  sin él para la lineal.
+  con `exponentiate = TRUE` para la regresión logística, de Poisson y de
+  Cox, y sin él para la lineal.
 
 - desenlace:
 
   Nombre del desenlace para el texto, por ejemplo
   `"bajo peso al nacer"`. Si se omite, se usa el nombre de la variable
-  del modelo.
+  del modelo (en Cox, la variable del evento).
 
 - numero:
 
@@ -58,8 +59,8 @@ redactar(
 - medida:
 
   Nombre de la medida: por defecto `"OR"` para la logística, `"RP"` para
-  Poisson y `"β"` para la regresión lineal. Puede cambiarse, por ejemplo
-  a `"RPaj"`.
+  Poisson, `"HR"` para Cox y `"β"` para la regresión lineal. Puede
+  cambiarse, por ejemplo a `"RPaj"`.
 
 - alfa:
 

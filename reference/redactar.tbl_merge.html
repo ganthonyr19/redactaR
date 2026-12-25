@@ -76,13 +76,13 @@ dos casos:</p>
 <dd><p>Tabla creada con <code><a href="https://www.danieldsjoberg.com/gtsummary/reference/tbl_merge.html" class="external-link">gtsummary::tbl_merge()</a></code> a partir de
 <code><a href="https://www.danieldsjoberg.com/gtsummary/reference/tbl_uvregression.html" class="external-link">tbl_uvregression()</a></code> y <code><a href="https://www.danieldsjoberg.com/gtsummary/reference/tbl_regression.html" class="external-link">tbl_regression()</a></code> (crudo y ajustado), o de varias
 <code><a href="https://www.danieldsjoberg.com/gtsummary/reference/tbl_regression.html" class="external-link">tbl_regression()</a></code> (estratificado). Con <code>exponentiate = TRUE</code> para la
-regresión logística y de Poisson, y sin él para la lineal.</p></dd>
+regresión logística, de Poisson y de Cox, y sin él para la lineal.</p></dd>
 
 
 <dt id="arg-desenlace">desenlace<a class="anchor" aria-label="anchor" href="#arg-desenlace"></a></dt>
 <dd><p>Nombre del desenlace para el texto, por ejemplo
 <code>"bajo peso al nacer"</code>. Si se omite, se usa el nombre de la variable del
-modelo.</p></dd>
+modelo (en Cox, la variable del evento).</p></dd>
 
 
 <dt id="arg-numero">numero<a class="anchor" aria-label="anchor" href="#arg-numero"></a></dt>
@@ -103,7 +103,7 @@ variables con p menor que <code>alfa</code>, o <code>"todas"</code>.</p></dd>
 
 <dt id="arg-medida">medida<a class="anchor" aria-label="anchor" href="#arg-medida"></a></dt>
 <dd><p>Nombre de la medida. Por defecto <code>"OR"</code> para la logística,
-<code>"RP"</code> para Poisson y <code>"β"</code> para la regresión lineal. En tablas con crudo y ajustado, con un nombre, por
+<code>"RP"</code> para Poisson, <code>"HR"</code> para Cox y <code>"β"</code> para la regresión lineal. En tablas con crudo y ajustado, con un nombre, por
 ejemplo <code>"RP"</code>, se escribe "RPc" y "RPa"; con dos, por ejemplo
 <code>c("RPcr", "RPaj")</code>, se usan tal cual.</p></dd>
 
