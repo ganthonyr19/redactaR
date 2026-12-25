@@ -153,3 +153,25 @@ intervalos de confianza están en la tabla. Si los necesitas en el texto, usa
 redactar(x = tabla_6, desenlace = "anemia", estrato = "zona", ic = TRUE)
 ```
 
+## Regresión lineal
+
+Las tablas de regresión lineal (`lm()` o `glm()` con `family = gaussian`)
+funcionan igual en los tres casos: un modelo, crudo y ajustado, y
+estratificado. Hay dos diferencias con la logística y Poisson:
+
+* **La tabla se crea sin `exponentiate`**, porque los coeficientes (β) no se
+  exponencian. Si lo pones, `redactar()` te avisa.
+* **El valor nulo es 0.** El texto dice "mayor" o "menor" valor del desenlace
+  según el signo de β, y la medida por defecto es "β" (puedes cambiarla con
+  `medida`, por ejemplo `medida = c("βc", "βa")` en crudo y ajustado).
+
+```{r, message = FALSE}
+modelo_hb <- lm(
+  formula = hemoglobina ~ grupo + zona + edad_gestacional + edad,
+  data = gestantes
+)
+tabla_7 <- tbl_regression(x = modelo_hb)
+
+redactar(x = tabla_7, desenlace = "hemoglobina", numero = 7)
+```
+
