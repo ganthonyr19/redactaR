@@ -175,3 +175,37 @@ tabla_7 <- tbl_regression(x = modelo_hb)
 redactar(x = tabla_7, desenlace = "hemoglobina", numero = 7)
 ```
 
+## Regresión de Cox
+
+Las tablas de un modelo de riesgos proporcionales de Cox
+(`survival::coxph()`) también funcionan en los tres casos. Se crean con
+`exponentiate = TRUE` para que muestren hazard ratios (HR), y el texto habla
+de mayor o menor riesgo del evento. Si no indicas `desenlace`, se usa el
+nombre de la variable del evento de `Surv(tiempo, evento)`.
+
+Como `gestantes` no tiene datos de supervivencia, el ejemplo usa `lung`, del
+paquete survival, con etiquetas en español:
+
+```{r, message = FALSE}
+library(survival)
+
+datos_cancer <- lung
+datos_cancer$sexo <- factor(datos_cancer$sex, levels = 1:2,
+                            labels = c("Hombre", "Mujer"))
+datos_cancer$muerte <- datos_cancer$status - 1
+attr(datos_cancer$sexo, "label") <- "Sexo"
+attr(datos_cancer$age, "label") <- "Edad"
+attr(datos_cancer$ph.ecog, "label") <- "Estado funcional ECOG"
+
+modelo_cox <- coxph(
+  formula = Surv(time, muerte) ~ sexo + age + ph.ecog,
+  data = datos_cancer
+)
+tabla_8 <- tbl_regression(x = modelo_cox, exponentiate = TRUE)
+
+redactar(x = tabla_8, numero = 8)
+```
+
+Si ajustas el modelo con `robust = TRUE` (o con `cluster`),
+`redactar_metodos()` lo detecta y escribe "con varianza robusta".
+
