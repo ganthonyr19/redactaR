@@ -138,7 +138,9 @@ o
 | Post hoc de Dunn | Próximamente |
 | Párrafo de tablas descriptivas de gtsummary | Disponible |
 | Párrafo de tablas bivariadas de gtsummary (`by` + [`add_p()`](https://www.danieldsjoberg.com/gtsummary/reference/add_p.html)) | Disponible |
-| Párrafo de tablas de regresión de gtsummary | Próximamente |
+| Párrafo de tablas de regresión de gtsummary (un modelo, crudo y ajustado, estratificado) | Disponible |
+| Apartado de análisis estadístico a partir de las tablas ([`redactar_metodos()`](https://ganthonyr19.github.io/redactaR/reference/redactar_metodos.md)) | Disponible |
+| Regresión lineal y de Cox | Próximamente |
 | Exportar textos, títulos y tablas a Word con formato de tesis | Disponible |
 | Correlación de Pearson, Spearman y Kendall | Disponible |
 | Regresión logística (OR) y de Poisson (RP) | Disponible |

@@ -22,6 +22,11 @@
 - [`redactar_metodos()`](https://ganthonyr19.github.io/redactaR/reference/redactar_metodos.md)
   : Redactar el apartado de análisis estadístico
 
+## Redactar métodos
+
+- [`redactar_metodos()`](https://ganthonyr19.github.io/redactaR/reference/redactar_metodos.md)
+  : Redactar el apartado de análisis estadístico
+
 ## Exportar
 
 - [`exportar_word()`](https://ganthonyr19.github.io/redactaR/reference/exportar_word.md)

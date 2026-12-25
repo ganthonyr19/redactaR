@@ -118,6 +118,11 @@ MIT
 - [`redactar_metodos()`](https://ganthonyr19.github.io/redactaR/reference/redactar_metodos.md)
   : Redactar el apartado de análisis estadístico
 
+## Redactar métodos
+
+- [`redactar_metodos()`](https://ganthonyr19.github.io/redactaR/reference/redactar_metodos.md)
+  : Redactar el apartado de análisis estadístico
+
 ## Exportar
 
 - [`exportar_word()`](https://ganthonyr19.github.io/redactaR/reference/exportar_word.md)
@@ -152,5 +157,7 @@ MIT
 - [Regresión](https://ganthonyr19.github.io/redactaR/articles/regresion.md):
 - [Tablas de gtsummary y
   Word](https://ganthonyr19.github.io/redactaR/articles/tablas-y-word.md):
+- [Apartado de análisis
+  estadístico](https://ganthonyr19.github.io/redactaR/articles/analisis-estadistico.md):
 - [Inglés y funciones de
   formato](https://ganthonyr19.github.io/redactaR/articles/idioma-y-formato.md):
