@@ -209,3 +209,41 @@ tabla_7 <- tbl_regression(x = modelo_hb)
 redactar(x = tabla_7, desenlace = "hemoglobina", numero = 7)
 #> [1] "La tabla 7 presenta el modelo de regresión lineal para hemoglobina. En cuanto a grupo de estudio, frente a control, la categoría intervención se asoció con mayor valor de hemoglobina (β = 0,74; IC95%: 0,52 a 0,97; p < 0,001). Respecto a zona de residencia, frente a urbana, la categoría rural se asoció con menor valor de hemoglobina (β = -0,49; IC95%: -0,71 a -0,26; p < 0,001). En relación con edad gestacional, cada unidad adicional se asoció con menor valor de hemoglobina (β = -0,03; IC95%: -0,04 a -0,02; p < 0,001)."
 ```
+
+## Regresión de Cox
+
+Las tablas de un modelo de riesgos proporcionales de Cox
+([`survival::coxph()`](https://rdrr.io/pkg/survival/man/coxph.html))
+también funcionan en los tres casos. Se crean con `exponentiate = TRUE`
+para que muestren hazard ratios (HR), y el texto habla de mayor o menor
+riesgo del evento. Si no indicas `desenlace`, se usa el nombre de la
+variable del evento de `Surv(tiempo, evento)`.
+
+Como `gestantes` no tiene datos de supervivencia, el ejemplo usa `lung`,
+del paquete survival, con etiquetas en español:
+
+``` r
+
+library(survival)
+
+datos_cancer <- lung
+datos_cancer$sexo <- factor(datos_cancer$sex, levels = 1:2,
+                            labels = c("Hombre", "Mujer"))
+datos_cancer$muerte <- datos_cancer$status - 1
+attr(datos_cancer$sexo, "label") <- "Sexo"
+attr(datos_cancer$age, "label") <- "Edad"
+attr(datos_cancer$ph.ecog, "label") <- "Estado funcional ECOG"
+
+modelo_cox <- coxph(
+  formula = Surv(time, muerte) ~ sexo + age + ph.ecog,
+  data = datos_cancer
+)
+tabla_8 <- tbl_regression(x = modelo_cox, exponentiate = TRUE)
+
+redactar(x = tabla_8, numero = 8)
+#> [1] "La tabla 8 presenta el modelo de regresión de Cox para muerte. En cuanto a sexo, frente a hombre, la categoría mujer se asoció con menor riesgo de muerte (HR = 0,58; IC95%: 0,41 a 0,80; p < 0,001). Respecto a estado funcional ECOG, cada unidad adicional se asoció con mayor riesgo de muerte (HR = 1,59; IC95%: 1,27 a 1,99; p < 0,001)."
+```
+
+Si ajustas el modelo con `robust = TRUE` (o con `cluster`),
+[`redactar_metodos()`](https://ganthonyr19.github.io/redactaR/reference/redactar_metodos.md)
+lo detecta y escribe “con varianza robusta”.

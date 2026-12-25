@@ -98,7 +98,7 @@ redactar(
 | `desenlace` | Nombre del desenlace del modelo, por ejemplo `"anemia"`. |
 | `terminos` | Variables del modelo que se redactan. Por defecto, todas. |
 | `etiquetas` | Nombres de esas variables para el texto. |
-| `medida` | Nombre de la medida. Por defecto, `"OR"` (logística), `"RP"` (Poisson) o `"β"` (lineal). En tablas con crudo y ajustado acepta dos nombres, por ejemplo `c("RPcr", "RPaj")`. |
+| `medida` | Nombre de la medida. Por defecto, `"OR"` (logística), `"RP"` (Poisson), `"HR"` (Cox) o `"β"` (lineal). En tablas con crudo y ajustado acepta dos nombres, por ejemplo `c("RPcr", "RPaj")`. |
 | `robusta` | Si se usa varianza robusta. Por defecto, `TRUE` en Poisson. |
 | `crudos` | Si se redactan también las medidas crudas junto a las ajustadas. |
 | `nivel` | Nivel de confianza en porcentaje. Por defecto, 95. |
@@ -141,7 +141,7 @@ o
 | Párrafo de tablas de regresión de gtsummary (un modelo, crudo y ajustado, estratificado) | Disponible |
 | Apartado de análisis estadístico a partir de las tablas ([`redactar_metodos()`](https://ganthonyr19.github.io/redactaR/reference/redactar_metodos.md)) | Disponible |
 | Tablas de regresión lineal (coeficientes β) | Disponible |
-| Regresión de Cox (HR) | Próximamente |
+| Tablas de regresión de Cox (HR) | Disponible |
 | Exportar textos, títulos y tablas a Word con formato de tesis | Disponible |
 | Correlación de Pearson, Spearman y Kendall | Disponible |
 | Regresión logística (OR) y de Poisson (RP) | Disponible |
