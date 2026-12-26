@@ -83,6 +83,10 @@ exportar_word <- function(archivo, ..., formato = formato_word(),
     doc <- officer::read_docx(plantilla)
   }
 
+  if (!is.null(formato) && !is.null(formato$idioma)) {
+    fijar_idioma(doc, formato$idioma)
+  }
+
   for (elemento in elementos) {
     doc <- agregar_elemento(doc, elemento, formato)
   }
@@ -164,6 +168,11 @@ print.titulo_word <- function(x, ...) {
 #'   Por defecto, 0,5.
 #' @param notas_una_linea Si `TRUE` (por defecto), las notas al pie de las
 #'   tablas se escriben en una sola línea, separadas por punto y coma.
+#' @param idioma Idioma de corrección del documento, el que Word usa para
+#'   revisar la ortografía: `"es"` (por defecto, español de España, `"es-ES"`),
+#'   `"en"` (inglés de Estados Unidos, `"en-US"`) o un código exacto como
+#'   `"es-PE"` o `"es-MX"`. Sin él, Word revisaría el texto en inglés y
+#'   subrayaría en rojo las palabras en español.
 #'
 #' @return Un objeto de clase `formato_word` para el argumento `formato` de
 #'   [exportar_word()].
@@ -175,13 +184,14 @@ formato_word <- function(fuente = "Arial", tamano_texto = 11, interlineado = 1.5
                          alineacion = c("justificado", "izquierda", "centro",
                                         "derecha"),
                          tamano_tabla = 9, tamano_notas = 8, alto_fila = 0.5,
-                         notas_una_linea = TRUE) {
+                         notas_una_linea = TRUE, idioma = "es") {
   alineacion <- match.arg(alineacion)
   structure(
     list(fuente = fuente, tamano_texto = tamano_texto,
          interlineado = interlineado, alineacion = alineacion,
          tamano_tabla = tamano_tabla, tamano_notas = tamano_notas,
-         alto_fila = alto_fila, notas_una_linea = notas_una_linea),
+         alto_fila = alto_fila, notas_una_linea = notas_una_linea,
+         idioma = codigo_idioma(idioma)),
     class = "formato_word"
   )
 }
@@ -194,7 +204,45 @@ print.formato_word <- function(x, ...) {
   cat("  Tablas:", x$fuente, x$tamano_tabla, "| notas", x$tamano_notas,
       "| alto de fila", x$alto_fila, "cm\n")
   cat("  Notas en una l\u00ednea:", if (x$notas_una_linea) "s\u00ed" else "no", "\n")
+  cat("  Idioma de correcci\u00f3n:", x$idioma, "\n")
   invisible(x)
+}
+
+#' Código de idioma para Word ("es" -> "es-ES", "en" -> "en-US")
+#' @noRd
+codigo_idioma <- function(idioma) {
+  if (!is.character(idioma) || length(idioma) != 1 ||
+      !grepl("^[a-z]{2}(-[A-Za-z0-9]{2,4})?$", idioma)) {
+    stop("`idioma` debe ser \"es\", \"en\" o un c\u00f3digo como \"es-PE\".",
+         call. = FALSE)
+  }
+  switch(idioma, es = "es-ES", en = "en-US", idioma)
+}
+
+#' Marcar el idioma de corrección del documento
+#'
+#' La plantilla por defecto de officer declara el documento en inglés, y Word
+#' subraya en rojo el texto en español. Se cambia el idioma en los estilos
+#' (word/styles.xml) antes de guardar.
+#' @noRd
+fijar_idioma <- function(doc, idioma) {
+  ruta <- file.path(doc$package_dir, "word", "styles.xml")
+  if (!file.exists(ruta)) {
+    return(invisible(doc))
+  }
+  xml <- paste(readLines(ruta, warn = FALSE, encoding = "UTF-8"),
+               collapse = "\n")
+  if (grepl("<w:lang ", xml, fixed = TRUE)) {
+    xml <- gsub("(<w:lang [^>]*?w:val=\")[^\"]*(\")",
+                paste0("\\1", idioma, "\\2"), xml, perl = TRUE)
+  } else {
+    xml <- sub("(<w:rPrDefault>\\s*<w:rPr>)",
+               paste0("\\1<w:lang w:val=\"", idioma, "\"/>"), xml, perl = TRUE)
+  }
+  con <- file(ruta, open = "wb")
+  on.exit(close(con))
+  writeBin(charToRaw(enc2utf8(xml)), con)
+  invisible(doc)
 }
 
 #' Agregar un elemento (texto, título o tabla) al documento

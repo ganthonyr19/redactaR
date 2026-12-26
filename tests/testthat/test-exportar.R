@@ -89,6 +89,42 @@ test_that("formato_word() valida y cambia los valores", {
   expect_error(exportar_word(tempfile(fileext = ".docx"), "x", formato = list()))
 })
 
+idioma_docx <- function(archivo) {
+  carpeta <- tempfile()
+  utils::unzip(archivo, files = "word/styles.xml", exdir = carpeta)
+  xml <- paste(readLines(file.path(carpeta, "word", "styles.xml"),
+                         warn = FALSE), collapse = "")
+  unique(regmatches(xml, gregexpr("(?<=<w:lang w:val=\")[^\"]+", xml,
+                                  perl = TRUE))[[1]])
+}
+
+test_that("el documento queda en el idioma de formato_word()", {
+  archivo <- tempfile(fileext = ".docx")
+  exportar_word(archivo, "Texto", tabla_exp)
+  expect_equal(idioma_docx(archivo), "es-ES")
+
+  exportar_word(archivo, "Text", formato = formato_word(idioma = "en"),
+                sobrescribir = TRUE)
+  expect_equal(idioma_docx(archivo), "en-US")
+
+  exportar_word(archivo, "Texto", formato = formato_word(idioma = "es-PE"),
+                sobrescribir = TRUE)
+  expect_equal(idioma_docx(archivo), "es-PE")
+})
+
+test_that("formato = NULL no cambia el idioma de la plantilla", {
+  archivo <- tempfile(fileext = ".docx")
+  exportar_word(archivo, "Texto", formato = NULL)
+  expect_equal(idioma_docx(archivo), "en-US")
+})
+
+test_that("formato_word() valida el idioma", {
+  expect_equal(formato_word()$idioma, "es-ES")
+  expect_equal(formato_word(idioma = "es-MX")$idioma, "es-MX")
+  expect_error(formato_word(idioma = "espa\u00f1ol"), "idioma")
+  expect_error(formato_word(idioma = c("es", "en")), "idioma")
+})
+
 test_that("valida sus entradas", {
   expect_error(exportar_word(tempfile(fileext = ".docx")))
   expect_error(exportar_word(tempfile(fileext = ".pdf"), "texto"))

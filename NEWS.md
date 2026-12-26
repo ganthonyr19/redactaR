@@ -44,6 +44,9 @@ Primera versión en CRAN.
 
 ## Otros
 
+* El documento de Word queda marcado en español, para que Word no subraye el
+  texto como error ortográfico; `formato_word(idioma = "en")` lo marca en
+  inglés.
 * El texto de `redactar()` se muestra en la consola como párrafo, sin
   comillas.
 * Funciones de formato: `formatear_p()`, `formatear_ic()` y `formatear_n()`.
