@@ -4,10 +4,10 @@ Redacta el párrafo de resultados de una tabla creada con
 [`gtsummary::tbl_regression()`](https://www.danieldsjoberg.com/gtsummary/reference/tbl_regression.html)
 a partir de una regresión logística (OR), de Poisson (RP), de Cox (HR,
 con [`survival::coxph()`](https://rdrr.io/pkg/survival/man/coxph.html))
-o lineal (coeficientes β; la tabla se crea sin `exponentiate`). Las
-cifras (medida, intervalo de confianza y valor p) se toman de la propia
-tabla, así que el texto siempre coincide con ella: si la tabla se hizo
-con varianza robusta, el texto también.
+o lineal (coeficientes \\\beta\\; la tabla se crea sin `exponentiate`).
+Las cifras (medida, intervalo de confianza y valor p) se toman de la
+propia tabla, así que el texto siempre coincide con ella: si la tabla se
+hizo con varianza robusta, el texto también.
 
 ## Usage
 
@@ -59,8 +59,8 @@ redactar(
 - medida:
 
   Nombre de la medida: por defecto `"OR"` para la logística, `"RP"` para
-  Poisson, `"HR"` para Cox y `"β"` para la regresión lineal. Puede
-  cambiarse, por ejemplo a `"RPaj"`.
+  Poisson, `"HR"` para Cox y beta (\\\beta\\) para la regresión lineal.
+  Puede cambiarse, por ejemplo a `"RPaj"`.
 
 - alfa:
 
