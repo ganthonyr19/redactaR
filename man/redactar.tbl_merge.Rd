@@ -82,6 +82,7 @@ estadísticamente significativa en al menos uno de los análisis. Con
 }
 \examples{
 \dontshow{if (requireNamespace("gtsummary", quietly = TRUE) && requireNamespace("broom.helpers", quietly = TRUE)) withAutoprint(\{ # examplesIf}
+\donttest{
 gestantes$an <- as.integer(gestantes$anemia != "No")
 crudo <- gtsummary::tbl_uvregression(
   data = gestantes,
@@ -102,7 +103,6 @@ tabla_5 <- gtsummary::tbl_merge(
 redactar(x = tabla_5, desenlace = "anemia", numero = 5,
          medida = c("RPcr", "RPaj"))
 
-\donttest{
 # Estratificado: el mismo modelo en cada zona de residencia
 por_zona <- lapply(c("Urbana", "Rural"), function(z) {
   gtsummary::tbl_regression(

@@ -66,6 +66,7 @@ Para una regresión de Poisson con varianza robusta, crea la tabla así:
 }
 \examples{
 \dontshow{if (requireNamespace("gtsummary", quietly = TRUE) && requireNamespace("broom.helpers", quietly = TRUE) && requireNamespace("parameters", quietly = TRUE)) withAutoprint(\{ # examplesIf}
+\donttest{
 gestantes$bpn <- as.integer(gestantes$bajo_peso != "No")
 modelo <- glm(formula = bpn ~ anemia + zona + edad, family = poisson,
               data = gestantes)
@@ -75,5 +76,6 @@ tabla_3 <- gtsummary::tbl_regression(
   tidy_fun = function(x, ...) gtsummary::tidy_robust(x, vcov = "HC0", ...)
 )
 redactar(x = tabla_3, desenlace = "bajo peso al nacer", numero = 3)
+}
 \dontshow{\}) # examplesIf}
 }

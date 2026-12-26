@@ -44,6 +44,7 @@
 #'   tabla                                                    # tabla
 #' )
 #'
+#' \donttest{
 #' # Con otro formato
 #' exportar_word(
 #'   archivo = archivo,
@@ -52,6 +53,7 @@
 #'   formato = formato_word(fuente = "Times New Roman", tamano_texto = 12),
 #'   sobrescribir = TRUE
 #' )
+#' }
 exportar_word <- function(archivo, ..., formato = formato_word(),
                           agregar = FALSE, plantilla = NULL,
                           sobrescribir = FALSE) {

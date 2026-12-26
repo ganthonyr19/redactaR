@@ -66,6 +66,7 @@ exportar_word(
   tabla                                                    # tabla
 )
 
+\donttest{
 # Con otro formato
 exportar_word(
   archivo = archivo,
@@ -74,4 +75,5 @@ exportar_word(
   formato = formato_word(fuente = "Times New Roman", tamano_texto = 12),
   sobrescribir = TRUE
 )
+}
 }

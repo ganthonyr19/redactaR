@@ -38,6 +38,7 @@
 #' @return Texto con el párrafo de resultados.
 #' @export
 #' @examplesIf requireNamespace("gtsummary", quietly = TRUE) && requireNamespace("broom.helpers", quietly = TRUE) && requireNamespace("parameters", quietly = TRUE)
+#' \donttest{
 #' gestantes$bpn <- as.integer(gestantes$bajo_peso != "No")
 #' modelo <- glm(formula = bpn ~ anemia + zona + edad, family = poisson,
 #'               data = gestantes)
@@ -47,6 +48,7 @@
 #'   tidy_fun = function(x, ...) gtsummary::tidy_robust(x, vcov = "HC0", ...)
 #' )
 #' redactar(x = tabla_3, desenlace = "bajo peso al nacer", numero = 3)
+#' }
 redactar.tbl_regression <- function(x, desenlace = NULL, numero = NULL,
                                     terminos = NULL,
                                     incluir = c("significativas", "todas"),
