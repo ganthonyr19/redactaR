@@ -31,17 +31,21 @@ test_that("rechaza pruebas y objetos no soportados", {
 fisher_2x2 <- fisher.test(matrix(c(12, 3, 5, 10), nrow = 2))
 fisher_rxc <- fisher.test(matrix(c(5, 3, 2, 4, 6, 1), nrow = 2))
 
+# El IC de fisher.test() puede variar levemente entre versiones de R, por
+# eso el IC esperado se calcula con formatear_ic() en lugar de escribirlo.
 test_that("redacta Fisher 2x2 con OR e IC en espa\u00f1ol", {
+  ic <- formatear_ic(fisher_2x2$conf.int[1], fisher_2x2$conf.int[2])
   expect_equal(
     redactar(fisher_2x2, variables = c("anemia", "sexo")),
-    "Se encontr\u00f3 una asociaci\u00f3n estad\u00edsticamente significativa entre anemia y sexo (prueba exacta de Fisher; OR = 7,38; IC95%: 1,22 a 60,99; p = 0,025)."
+    paste0("Se encontr\u00f3 una asociaci\u00f3n estad\u00edsticamente significativa entre anemia y sexo (prueba exacta de Fisher; OR = 7,38; ", ic, "; p = 0,025).")
   )
 })
 
 test_that("redacta Fisher 2x2 en ingl\u00e9s", {
+  ic <- formatear_ic(fisher_2x2$conf.int[1], fisher_2x2$conf.int[2], idioma = "en")
   expect_equal(
     redactar(fisher_2x2, variables = c("anemia", "sex"), idioma = "en"),
-    "A statistically significant association was found between anemia and sex (Fisher's exact test, OR = 7.38, 95% CI: 1.22 to 60.99, p = 0.025)."
+    paste0("A statistically significant association was found between anemia and sex (Fisher's exact test, OR = 7.38, ", ic, ", p = 0.025).")
   )
 })
 
