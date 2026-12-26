@@ -15,7 +15,8 @@ test_that("redacta la regresi\u00f3n log\u00edstica con OR", {
     paste(
       "No se encontr\u00f3 una asociaci\u00f3n estad\u00edsticamente significativa entre sexo (varon frente a mujer) y anemia (OR = 0,60; IC95%: 0,13 a 2,84; p = 0,523).",
       "Se encontr\u00f3 una asociaci\u00f3n estad\u00edsticamente significativa entre edad y anemia (OR = 0,92; IC95%: 0,849 a 0,997; p = 0,043)."
-    )
+    ),
+    ignore_attr = TRUE
   )
 })
 
@@ -27,7 +28,8 @@ test_that("usa 3 decimales si un l\u00edmite del IC se redondear\u00eda a 1", {
 test_that("redacta Poisson con RP y varianza robusta por defecto", {
   expect_equal(
     redactar(poisson_m, terminos = "edad"),
-    "Se encontr\u00f3 una asociaci\u00f3n estad\u00edsticamente significativa entre edad y anemia (RP = 0,94; IC95%: 0,91 a 0,98; p = 0,006)."
+    "Se encontr\u00f3 una asociaci\u00f3n estad\u00edsticamente significativa entre edad y anemia (RP = 0,94; IC95%: 0,91 a 0,98; p = 0,006).",
+    ignore_attr = TRUE
   )
 })
 
@@ -40,7 +42,8 @@ test_that("respeta etiquetas, medida e idioma", {
   expect_equal(
     redactar(poisson_m, terminos = "edad", etiquetas = c(edad = "age"),
              desenlace = "anemia", medida = "PR", idioma = "en"),
-    "A statistically significant association was found between age and anemia (PR = 0.94, 95% CI: 0.91 to 0.98, p = 0.006)."
+    "A statistically significant association was found between age and anemia (PR = 0.94, 95% CI: 0.91 to 0.98, p = 0.006).",
+    ignore_attr = TRUE
   )
 })
 
@@ -53,7 +56,8 @@ test_that("rechaza familias, interacciones y variables no soportadas", {
 test_that("redacta medidas crudas y ajustadas", {
   expect_equal(
     redactar(poisson_m, terminos = "edad", crudos = TRUE),
-    "Se encontr\u00f3 una asociaci\u00f3n estad\u00edsticamente significativa entre edad y anemia, tanto en el an\u00e1lisis crudo (RPc = 0,94; IC95%: 0,90 a 0,98; p = 0,007) como en el ajustado (RPa = 0,94; IC95%: 0,91 a 0,98; p = 0,006)."
+    "Se encontr\u00f3 una asociaci\u00f3n estad\u00edsticamente significativa entre edad y anemia, tanto en el an\u00e1lisis crudo (RPc = 0,94; IC95%: 0,90 a 0,98; p = 0,007) como en el ajustado (RPa = 0,94; IC95%: 0,91 a 0,98; p = 0,006).",
+    ignore_attr = TRUE
   )
 })
 

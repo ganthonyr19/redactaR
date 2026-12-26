@@ -36,7 +36,7 @@
 #' @param ... No se usa.
 #'
 #' @return Texto con el párrafo de resultados.
-#' @export
+#' @exportS3Method redactar tbl_regression
 #' @examplesIf requireNamespace("gtsummary", quietly = TRUE) && requireNamespace("broom.helpers", quietly = TRUE) && requireNamespace("parameters", quietly = TRUE)
 #' \donttest{
 #' gestantes$bpn <- as.integer(gestantes$bajo_peso != "No")

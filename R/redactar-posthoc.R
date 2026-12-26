@@ -11,7 +11,7 @@
 #' @param ... No se usa.
 #'
 #' @return Texto con el párrafo de las comparaciones.
-#' @export
+#' @exportS3Method redactar TukeyHSD
 #' @examples
 #' datos <- data.frame(
 #'   hb   = c(10.8, 11.2, 10.5, 11.8, 10.9, 11.1,
@@ -59,7 +59,7 @@ redactar.TukeyHSD <- function(x, alfa = 0.05, idioma = c("es", "en"), ...) {
 #' @param ... No se usa.
 #'
 #' @return Texto con el párrafo de las comparaciones.
-#' @export
+#' @exportS3Method redactar pairwise.htest
 #' @examples
 #' hb   <- c(10.8, 11.2, 10.5, 11.8, 10.9, 11.1,
 #'          12.1, 11.5, 13.2, 12.8, 11.9, 12.4,

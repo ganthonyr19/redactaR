@@ -5,24 +5,26 @@
 \alias{redactar.tbl_stack}
 \title{Redactar una tabla descriptiva de gtsummary}
 \usage{
-\method{redactar}{tbl_summary}(
+redactar.tbl_summary(
   x,
   numero = NULL,
   contenido = NULL,
   unidad = NULL,
   niveles = 2,
   grupo = NULL,
+  unidades = NULL,
   alfa = 0.05,
   idioma = c("es", "en"),
   ...
 )
 
-\method{redactar}{tbl_stack}(
+redactar.tbl_stack(
   x,
   numero = NULL,
   contenido = NULL,
   unidad = NULL,
   niveles = 2,
+  unidades = NULL,
   idioma = c("es", "en"),
   ...
 )
@@ -46,6 +48,14 @@ Solo se usa en tablas sin \code{by}.}
 \item{grupo}{Solo para tablas con \code{by}: cómo nombrar la variable de grupo
 en el texto, por ejemplo \code{"el periodo de estudio"}. Si se omite, se usa
 su etiqueta o su nombre.}
+
+\item{unidades}{Unidades de medida de las variables numéricas, para
+escribirlas junto a la media o la mediana. Es un vector con nombres: el
+nombre de la variable y su unidad, por ejemplo
+\code{c(edad = "años", hemoglobina = "g/dL")} ("26,0 años"). Si la unidad
+termina en un espacio, se escribe antes del número, como en
+\code{c(gasto = "S/ ")} ("S/ 3,2"). No confundir con \code{unidad}, que es la
+unidad de análisis.}
 
 \item{alfa}{Nivel de significancia para las tablas con \code{by} y \code{add_p()}.
 Por defecto, 0,05.}
@@ -73,7 +83,7 @@ y, si la tabla tiene \code{add_p()}, la prueba usada y su valor p.
 También acepta tablas unidas con \code{gtsummary::tbl_stack()}.
 }
 \examples{
-\dontshow{if (requireNamespace("gtsummary", quietly = TRUE)) withAutoprint(\{ # examplesIf}
+\dontshow{if (requireNamespace("gtsummary", quietly = TRUE)) (if (getRversion() >= "3.4") withAutoprint else force)(\{ # examplesIf}
 datos <- data.frame(
   sexo = c(rep("Hombre", 13), rep("Mujer", 7)),
   edad = c(25, 31, 45, 52, 38, 61, 47, 33, 58, 40,

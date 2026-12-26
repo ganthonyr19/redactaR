@@ -26,13 +26,20 @@
 #' @param grupo Solo para tablas con `by`: cómo nombrar la variable de grupo
 #'   en el texto, por ejemplo `"el periodo de estudio"`. Si se omite, se usa
 #'   su etiqueta o su nombre.
+#' @param unidades Unidades de medida de las variables numéricas, para
+#'   escribirlas junto a la media o la mediana. Es un vector con nombres: el
+#'   nombre de la variable y su unidad, por ejemplo
+#'   `c(edad = "años", hemoglobina = "g/dL")` ("26,0 años"). Si la unidad
+#'   termina en un espacio, se escribe antes del número, como en
+#'   `c(gasto = "S/ ")` ("S/ 3,2"). No confundir con `unidad`, que es la
+#'   unidad de análisis.
 #' @param alfa Nivel de significancia para las tablas con `by` y `add_p()`.
 #'   Por defecto, 0,05.
 #' @param idioma `"es"` o `"en"`.
 #' @param ... No se usa.
 #'
 #' @return Texto con el párrafo de resultados.
-#' @export
+#' @exportS3Method redactar tbl_summary
 #' @examplesIf requireNamespace("gtsummary", quietly = TRUE)
 #' datos <- data.frame(
 #'   sexo = c(rep("Hombre", 13), rep("Mujer", 7)),
@@ -50,18 +57,20 @@
 #' redactar(tabla_sexo, numero = 2, grupo = "el sexo")
 redactar.tbl_summary <- function(x, numero = NULL, contenido = NULL,
                                  unidad = NULL, niveles = 2, grupo = NULL,
-                                 alfa = 0.05, idioma = c("es", "en"), ...) {
+                                 unidades = NULL, alfa = 0.05,
+                                 idioma = c("es", "en"), ...) {
   idioma <- match.arg(idioma)
   if (!requireNamespace("gtsummary", quietly = TRUE)) {
     stop("Para redactar tablas de gtsummary instala ese paquete: ",
          "install.packages(\"gtsummary\").", call. = FALSE)
   }
   if (length(x$inputs$by) > 0) {
-    return(redactar_bivariado(x, numero, contenido, grupo, alfa, idioma))
+    return(redactar_bivariado(x, numero, contenido, grupo, alfa, idioma,
+                              unidades))
   }
 
   total <- nrow(x$inputs$data)
-  descripcion <- describir_resumen(x, niveles, idioma)
+  descripcion <- describir_resumen(x, niveles, idioma, unidades)
   paste(c(introduccion_tabla(total, numero, contenido, unidad, idioma),
           descripcion$oraciones,
           frase_perdidos(descripcion$perdidos, idioma)),
@@ -69,9 +78,9 @@ redactar.tbl_summary <- function(x, numero = NULL, contenido = NULL,
 }
 
 #' @rdname redactar.tbl_summary
-#' @export
+#' @exportS3Method redactar tbl_stack
 redactar.tbl_stack <- function(x, numero = NULL, contenido = NULL,
-                               unidad = NULL, niveles = 2,
+                               unidad = NULL, niveles = 2, unidades = NULL,
                                idioma = c("es", "en"), ...) {
   idioma <- match.arg(idioma)
   tablas <- x$tbls
@@ -84,7 +93,7 @@ redactar.tbl_stack <- function(x, numero = NULL, contenido = NULL,
   oraciones <- character(0)
   perdidos  <- integer(0)
   for (tabla in tablas) {
-    descripcion <- describir_resumen(tabla, niveles, idioma)
+    descripcion <- describir_resumen(tabla, niveles, idioma, unidades)
     oraciones   <- c(oraciones, descripcion$oraciones)
     perdidos    <- c(perdidos, descripcion$perdidos)
   }
@@ -117,7 +126,7 @@ introduccion_tabla <- function(total, numero, contenido, unidad, idioma) {
 #' Devuelve una lista con las oraciones y un vector con los datos perdidos
 #' por variable (con nombre).
 #' @noRd
-describir_resumen <- function(x, niveles, idioma) {
+describir_resumen <- function(x, niveles, idioma, unidades = NULL) {
   ard    <- as.data.frame(gtsummary::gather_ard(x)$tbl_summary)
   cuerpo <- x$table_body
   variables <- unique(cuerpo$variable)
@@ -147,7 +156,7 @@ describir_resumen <- function(x, niveles, idioma) {
       oracion_dicotomica(etiqueta, valor_ard(datos, "tabulate_value", "n"),
                          valor_ard(datos, "tabulate_value", "p"), idioma)
     } else if (tipo %in% c("continuous", "continuous2")) {
-      oracion_continua(etiqueta, datos, idioma)
+      oracion_continua(etiqueta, datos, idioma, unidad_de(unidades, var))
     } else {
       character(0)
     }
@@ -219,26 +228,27 @@ oracion_dicotomica <- function(etiqueta, n, p, idioma) {
 
 #' Oración de una variable numérica (media o mediana)
 #' @noRd
-oracion_continua <- function(etiqueta, datos, idioma) {
+oracion_continua <- function(etiqueta, datos, idioma, unidad = NULL) {
   media   <- valor_ard(datos, "summary", "mean")
   de      <- valor_ard(datos, "summary", "sd")
   mediana <- valor_ard(datos, "summary", "median")
   p25     <- valor_ard(datos, "summary", "p25")
   p75     <- valor_ard(datos, "summary", "p75")
   f <- function(v) formatear_numero(v, 1, idioma)
+  u <- function(v) con_unidad(f(v), unidad)
 
   if (length(media) == 1 && length(de) == 1) {
     if (idioma == "es") {
-      paste0("La media de ", etiqueta, " fue de ", f(media), " (DE = ", f(de), ").")
+      paste0("La media de ", etiqueta, " fue de ", u(media), " (DE = ", f(de), ").")
     } else {
-      paste0("The mean ", etiqueta, " was ", f(media), " (SD = ", f(de), ").")
+      paste0("The mean ", etiqueta, " was ", u(media), " (SD = ", f(de), ").")
     }
   } else if (length(mediana) == 1 && length(p25) == 1 && length(p75) == 1) {
     if (idioma == "es") {
-      paste0("La mediana de ", etiqueta, " fue de ", f(mediana), " (Q1-Q3: ",
+      paste0("La mediana de ", etiqueta, " fue de ", u(mediana), " (Q1-Q3: ",
              f(p25), "-", f(p75), ").")
     } else {
-      paste0("The median ", etiqueta, " was ", f(mediana), " (Q1-Q3: ",
+      paste0("The median ", etiqueta, " was ", u(mediana), " (Q1-Q3: ",
              f(p25), "-", f(p75), ").")
     }
   } else {
@@ -280,4 +290,27 @@ es_si <- function(x) {
 #' @noRd
 es_no <- function(x) {
   tolower(trimws(x)) %in% c("no", "0", "false")
+}
+
+#' Unidad de medida de una variable, tomada del argumento `unidades`
+#' @noRd
+unidad_de <- function(unidades, variable) {
+  if (is.null(unidades) || !variable %in% names(unidades)) {
+    return(NULL)
+  }
+  unidades[[variable]]
+}
+
+#' Agrega la unidad a un número: "26,3 años" o, si termina en espacio,
+#' antes del número: "S/ 3,2"
+#' @noRd
+con_unidad <- function(numero, unidad) {
+  if (is.null(unidad) || is.na(unidad) || unidad == "") {
+    return(numero)
+  }
+  if (grepl(" $", unidad)) {
+    paste0(unidad, numero)
+  } else {
+    paste(numero, unidad)
+  }
 }

@@ -1,6 +1,7 @@
 #' Redactar una tabla de gtsummary con `by`
 #' @noRd
-redactar_bivariado <- function(x, numero, contenido, grupo, alfa, idioma) {
+redactar_bivariado <- function(x, numero, contenido, grupo, alfa, idioma,
+                               unidades = NULL) {
   by       <- x$inputs$by
   by_var   <- x$inputs$data[[by]]
   grupos   <- if (is.factor(by_var)) levels(droplevels(by_var)) else sort(unique(stats::na.omit(by_var)))
@@ -52,7 +53,8 @@ redactar_bivariado <- function(x, numero, contenido, grupo, alfa, idioma) {
       p <- matriz_ard(datos, "tabulate_value", "p", grupos, 1)
       texto <- frase_frecuencia_grupos(etiqueta, n[1, ], p[1, ], grupos_txt, idioma)
     } else if (tipo %in% c("continuous", "continuous2")) {
-      texto <- frase_continua_grupos(etiqueta, datos, grupos, grupos_txt, idioma)
+      texto <- frase_continua_grupos(etiqueta, datos, grupos, grupos_txt, idioma,
+                                     unidad_de(unidades, var))
     }
     if (is.null(texto)) next
 
@@ -141,8 +143,10 @@ frase_categorica_grupos <- function(etiqueta, niveles_txt, n, p, grupos_txt,
 
 #' Variable numérica por grupos (media o mediana)
 #' @noRd
-frase_continua_grupos <- function(etiqueta, datos, grupos, grupos_txt, idioma) {
+frase_continua_grupos <- function(etiqueta, datos, grupos, grupos_txt, idioma,
+                                  unidad = NULL) {
   f   <- function(v) formatear_numero(v, 1, idioma)
+  u   <- function(v) con_unidad(f(v), unidad)
   en  <- if (idioma == "es") " en " else " in "
   obtener <- function(est) {
     vapply(grupos, function(g) {
@@ -158,14 +162,14 @@ frase_continua_grupos <- function(etiqueta, datos, grupos, grupos_txt, idioma) {
 
   if (!anyNA(media) && !anyNA(de)) {
     sd_txt <- if (idioma == "es") "DE = " else "SD = "
-    items  <- paste0(f(media), " (", sd_txt, f(de), ")", en, grupos_txt)
+    items  <- paste0(u(media), " (", sd_txt, f(de), ")", en, grupos_txt)
     if (idioma == "es") {
       paste0("La media de ", etiqueta, " fue de ", lista_texto(items, idioma))
     } else {
       paste0("The mean ", etiqueta, " was ", lista_texto(items, idioma))
     }
   } else if (!anyNA(med) && !anyNA(p25) && !anyNA(p75)) {
-    items <- paste0(f(med), " (Q1-Q3: ", f(p25), "-", f(p75), ")", en, grupos_txt)
+    items <- paste0(u(med), " (Q1-Q3: ", f(p25), "-", f(p75), ")", en, grupos_txt)
     if (idioma == "es") {
       paste0("La mediana de ", etiqueta, " fue de ", lista_texto(items, idioma))
     } else {

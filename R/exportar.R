@@ -17,7 +17,8 @@
 #' @param archivo Ruta del archivo .docx que se va a crear, por ejemplo
 #'   `"resultados.docx"`.
 #' @param ... Elementos del documento, en orden: textos, títulos creados con
-#'   [titulo()], el apartado de métodos creado con [redactar_metodos()],
+#'   [titulo()], subtítulos creados con [subtitulo()], el apartado de
+#'   métodos creado con [redactar_metodos()],
 #'   tablas de gtsummary, tablas de flextable o data frames. Los espacios
 #'   marcados como `[COMPLETAR: ...]` se resaltan en amarillo.
 #' @param formato Formato del documento, creado con [formato_word()]. Con
@@ -110,6 +111,32 @@ titulo <- function(texto) {
   structure(texto, class = c("titulo_word", "character"))
 }
 
+#' Subtítulo de resultados para exportar_word()
+#'
+#' Marca un texto como subtítulo de una sección de resultados, por ejemplo
+#' "Análisis descriptivo de las características de la muestra". En
+#' [exportar_word()] se escribe en cursiva, alineado a la izquierda y unido
+#' al párrafo que le sigue.
+#'
+#' @param texto Texto del subtítulo.
+#'
+#' @return El texto, marcado como subtítulo.
+#' @export
+#' @examples
+#' subtitulo(texto = "Anemia y bajo peso al nacer por grupo de estudio")
+subtitulo <- function(texto) {
+  if (!is.character(texto) || length(texto) != 1) {
+    stop("`texto` debe ser un solo texto.", call. = FALSE)
+  }
+  structure(texto, class = c("subtitulo_word", "character"))
+}
+
+#' @export
+print.subtitulo_word <- function(x, ...) {
+  cat("Subt\u00edtulo:", unclass(x), "\n")
+  invisible(x)
+}
+
 #' @export
 print.titulo_word <- function(x, ...) {
   cat("T\u00edtulo:", unclass(x), "\n")
@@ -175,6 +202,10 @@ print.formato_word <- function(x, ...) {
 agregar_elemento <- function(doc, elemento, formato = NULL) {
   if (inherits(elemento, "titulo_word")) {
     return(agregar_parrafo(doc, unclass(elemento), formato, titulo = TRUE))
+  }
+
+  if (inherits(elemento, "subtitulo_word")) {
+    return(agregar_parrafo(doc, unclass(elemento), formato, subtitulo = TRUE))
   }
 
   if (inherits(elemento, "metodos_redactar")) {

@@ -33,7 +33,7 @@
 #' @inheritParams redactar.tbl_regression
 #'
 #' @return Texto con el párrafo de resultados.
-#' @export
+#' @exportS3Method redactar tbl_merge
 #' @examplesIf requireNamespace("gtsummary", quietly = TRUE) && requireNamespace("broom.helpers", quietly = TRUE)
 #' \donttest{
 #' gestantes$an <- as.integer(gestantes$anemia != "No")
