@@ -4,21 +4,24 @@ prueba_nosig <- chisq.test(matrix(c(20, 20, 20, 20), nrow = 2))
 test_that("redacta chi cuadrado significativo en espa\u00f1ol", {
   expect_equal(
     redactar(prueba_sig, variables = c("anemia", "sexo")),
-    "Se encontr\u00f3 una asociaci\u00f3n estad\u00edsticamente significativa entre anemia y sexo (\u03c7\u00b2(1) = 9,96; p = 0,002)."
+    "Se encontr\u00f3 una asociaci\u00f3n estad\u00edsticamente significativa entre anemia y sexo (\u03c7\u00b2(1) = 9,96; p = 0,002).",
+    ignore_attr = TRUE
   )
 })
 
 test_that("redacta chi cuadrado no significativo sin nombres de variables", {
   expect_equal(
     redactar(prueba_nosig),
-    "No se encontr\u00f3 una asociaci\u00f3n estad\u00edsticamente significativa entre las variables (\u03c7\u00b2(1) = 0,00; p = 1,000)."
+    "No se encontr\u00f3 una asociaci\u00f3n estad\u00edsticamente significativa entre las variables (\u03c7\u00b2(1) = 0,00; p = 1,000).",
+    ignore_attr = TRUE
   )
 })
 
 test_that("redacta chi cuadrado en ingl\u00e9s", {
   expect_equal(
     redactar(prueba_sig, variables = c("anemia", "sex"), idioma = "en"),
-    "A statistically significant association was found between anemia and sex (\u03c7\u00b2(1) = 9.96, p = 0.002)."
+    "A statistically significant association was found between anemia and sex (\u03c7\u00b2(1) = 9.96, p = 0.002).",
+    ignore_attr = TRUE
   )
 })
 
@@ -37,7 +40,8 @@ test_that("redacta Fisher 2x2 con OR e IC en espa\u00f1ol", {
   ic <- formatear_ic(fisher_2x2$conf.int[1], fisher_2x2$conf.int[2])
   expect_equal(
     redactar(fisher_2x2, variables = c("anemia", "sexo")),
-    paste0("Se encontr\u00f3 una asociaci\u00f3n estad\u00edsticamente significativa entre anemia y sexo (prueba exacta de Fisher; OR = 7,38; ", ic, "; p = 0,025).")
+    paste0("Se encontr\u00f3 una asociaci\u00f3n estad\u00edsticamente significativa entre anemia y sexo (prueba exacta de Fisher; OR = 7,38; ", ic, "; p = 0,025)."),
+    ignore_attr = TRUE
   )
 })
 
@@ -45,14 +49,16 @@ test_that("redacta Fisher 2x2 en ingl\u00e9s", {
   ic <- formatear_ic(fisher_2x2$conf.int[1], fisher_2x2$conf.int[2], idioma = "en")
   expect_equal(
     redactar(fisher_2x2, variables = c("anemia", "sex"), idioma = "en"),
-    paste0("A statistically significant association was found between anemia and sex (Fisher's exact test, OR = 7.38, ", ic, ", p = 0.025).")
+    paste0("A statistically significant association was found between anemia and sex (Fisher's exact test, OR = 7.38, ", ic, ", p = 0.025)."),
+    ignore_attr = TRUE
   )
 })
 
 test_that("redacta Fisher en tablas mayores sin OR", {
   expect_equal(
     redactar(fisher_rxc),
-    "No se encontr\u00f3 una asociaci\u00f3n estad\u00edsticamente significativa entre las variables (prueba exacta de Fisher; p = 0,207)."
+    "No se encontr\u00f3 una asociaci\u00f3n estad\u00edsticamente significativa entre las variables (prueba exacta de Fisher; p = 0,207).",
+    ignore_attr = TRUE
   )
 })
 
@@ -65,14 +71,16 @@ t_student <- t.test(hb_varones, hb_mujeres, var.equal = TRUE)
 test_that("redacta la t de Welch en espa\u00f1ol", {
   expect_equal(
     redactar(t_welch, variables = "hemoglobina", grupos = c("varones", "mujeres")),
-    "Se encontr\u00f3 una diferencia estad\u00edsticamente significativa en hemoglobina entre varones y mujeres (medias: 12,32 frente a 11,07; diferencia = 1,25; IC95%: 0,53 a 1,97; t(9,4) = 3,93; p = 0,003)."
+    "Se encontr\u00f3 una diferencia estad\u00edsticamente significativa en hemoglobina entre varones y mujeres (medias: 12,32 frente a 11,07; diferencia = 1,25; IC95%: 0,53 a 1,97; t(9,4) = 3,93; p = 0,003).",
+    ignore_attr = TRUE
   )
 })
 
 test_that("redacta la t de Welch en ingl\u00e9s", {
   expect_equal(
     redactar(t_welch, variables = "hemoglobin", grupos = c("men", "women"), idioma = "en"),
-    "A statistically significant difference was found in hemoglobin between men and women (means: 12.32 vs. 11.07, difference = 1.25, 95% CI: 0.53 to 1.97, t(9.4) = 3.93, p = 0.003)."
+    "A statistically significant difference was found in hemoglobin between men and women (means: 12.32 vs. 11.07, difference = 1.25, 95% CI: 0.53 to 1.97, t(9.4) = 3.93, p = 0.003).",
+    ignore_attr = TRUE
   )
 })
 
@@ -106,7 +114,8 @@ test_that("redacta Mann-Whitney con medianas y RIC en espa\u00f1ol", {
   expect_equal(
     redactar(mw, variables = "hemoglobina",
              muestras = list(varones = hb_v, mujeres = hb_m)),
-    "Se encontr\u00f3 una diferencia estad\u00edsticamente significativa en hemoglobina entre varones y mujeres (medianas: 12,25 [RIC: 11,95 a 12,70] frente a 11,00 [RIC: 10,83 a 11,17]; U = 35; p = 0,004)."
+    "Se encontr\u00f3 una diferencia estad\u00edsticamente significativa en hemoglobina entre varones y mujeres (medianas: 12,25 [RIC: 11,95 a 12,70] frente a 11,00 [RIC: 10,83 a 11,17]; U = 35; p = 0,004).",
+    ignore_attr = TRUE
   )
 })
 
@@ -114,14 +123,16 @@ test_that("redacta Mann-Whitney en ingl\u00e9s", {
   expect_equal(
     redactar(mw, variables = "hemoglobin", grupos = c("men", "women"),
              muestras = list(hb_v, hb_m), idioma = "en"),
-    "A statistically significant difference was found in hemoglobin between men and women (medians: 12.25 [IQR: 11.95 to 12.70] vs. 11.00 [IQR: 10.83 to 11.17], U = 35, p = 0.004)."
+    "A statistically significant difference was found in hemoglobin between men and women (medians: 12.25 [IQR: 11.95 to 12.70] vs. 11.00 [IQR: 10.83 to 11.17], U = 35, p = 0.004).",
+    ignore_attr = TRUE
   )
 })
 
 test_that("sin muestras redacta solo U y p", {
   expect_equal(
     redactar(mw),
-    "Se encontr\u00f3 una diferencia estad\u00edsticamente significativa entre el grupo 1 y el grupo 2 (U = 35; p = 0,004)."
+    "Se encontr\u00f3 una diferencia estad\u00edsticamente significativa entre el grupo 1 y el grupo 2 (U = 35; p = 0,004).",
+    ignore_attr = TRUE
   )
 })
 
@@ -141,7 +152,8 @@ test_that("redacta la t pareada con medias", {
     redactar(t_par, variables = "hemoglobina",
              grupos = c("antes", "despu\u00e9s"),
              muestras = list(antes, despues)),
-    "Se encontr\u00f3 una diferencia estad\u00edsticamente significativa en hemoglobina entre antes y despu\u00e9s (medias: 11,05 frente a 11,97; diferencia media = -0,92; IC95%: -1,25 a -0,58; t(5) = -7,04; p < 0,001)."
+    "Se encontr\u00f3 una diferencia estad\u00edsticamente significativa en hemoglobina entre antes y despu\u00e9s (medias: 11,05 frente a 11,97; diferencia media = -0,92; IC95%: -1,25 a -0,58; t(5) = -7,04; p < 0,001).",
+    ignore_attr = TRUE
   )
 })
 
@@ -149,7 +161,8 @@ test_that("redacta la t pareada en ingl\u00e9s y sin muestras", {
   expect_equal(
     redactar(t_par, variables = "hemoglobin", grupos = c("before", "after"),
              idioma = "en"),
-    "A statistically significant difference was found in hemoglobin between before and after (mean difference = -0.92, 95% CI: -1.25 to -0.58, t(5) = -7.04, p < 0.001)."
+    "A statistically significant difference was found in hemoglobin between before and after (mean difference = -0.92, 95% CI: -1.25 to -0.58, t(5) = -7.04, p < 0.001).",
+    ignore_attr = TRUE
   )
 })
 
@@ -158,7 +171,8 @@ test_that("redacta Wilcoxon pareada con medianas", {
     redactar(w_par, variables = "hemoglobina",
              grupos = c("antes", "despu\u00e9s"),
              muestras = list(antes, despues)),
-    "Se encontr\u00f3 una diferencia estad\u00edsticamente significativa en hemoglobina entre antes y despu\u00e9s (medianas: 11,00 [RIC: 10,83 a 11,17] frente a 12,05 [RIC: 11,50 a 12,45]; V = 0; p = 0,031)."
+    "Se encontr\u00f3 una diferencia estad\u00edsticamente significativa en hemoglobina entre antes y despu\u00e9s (medianas: 11,00 [RIC: 10,83 a 11,17] frente a 12,05 [RIC: 11,50 a 12,45]; V = 0; p = 0,031).",
+    ignore_attr = TRUE
   )
 })
 
@@ -166,4 +180,14 @@ test_that("sin nombres usa primera y segunda medici\u00f3n", {
   expect_match(redactar(w_par),
                "entre la primera medici\u00f3n y la segunda medici\u00f3n",
                fixed = TRUE)
+})
+
+test_that("redactar() devuelve un texto que se muestra como p\u00e1rrafo", {
+  texto <- redactar(fisher_2x2, variables = c("anemia", "sexo"))
+  expect_s3_class(texto, "texto_redactar")
+  expect_true(is.character(texto))
+  expect_false(inherits(as.character(texto), "texto_redactar"))
+  salida <- capture.output(print(texto))
+  expect_false(any(grepl("^\\[1\\]|^\"", salida)))
+  expect_match(paste(salida, collapse = " "), "prueba exacta de Fisher", fixed = TRUE)
 })

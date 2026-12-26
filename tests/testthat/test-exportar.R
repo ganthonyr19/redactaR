@@ -94,3 +94,13 @@ test_that("valida sus entradas", {
   expect_error(exportar_word(tempfile(fileext = ".pdf"), "texto"))
   expect_error(exportar_word(tempfile(fileext = ".docx"), list(1, 2)))
 })
+
+test_that("los subt\u00edtulos salen en cursiva y alineados a la izquierda", {
+  skip_if_not_installed("xml2")
+  archivo <- tempfile(fileext = ".docx")
+  exportar_word(archivo, subtitulo("Anemia por grupo"), "Un p\u00e1rrafo.")
+  xml <- officer::docx_body_xml(officer::read_docx(archivo))
+  cursivas <- xml2::xml_text(xml2::xml_find_all(xml, "//w:r[w:rPr/w:i]"))
+  expect_true("Anemia por grupo" %in% cursivas)
+  expect_error(subtitulo(c("a", "b")), "un solo texto")
+})

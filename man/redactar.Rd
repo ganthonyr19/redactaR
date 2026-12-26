@@ -7,7 +7,7 @@
 \usage{
 redactar(x, ...)
 
-\method{redactar}{htest}(
+redactar.htest(
   x,
   variables = NULL,
   grupos = NULL,
@@ -45,7 +45,9 @@ tiene nombres, se usan como \code{grupos}.}
 \item{idioma}{\code{"es"} o \code{"en"}.}
 }
 \value{
-Texto con el párrafo de resultados.
+Texto con el párrafo de resultados. En la consola se muestra como
+un párrafo, sin comillas; se puede usar como cualquier texto, por
+ejemplo con \code{paste()}, \code{cat()} o \code{\link[=exportar_word]{exportar_word()}}.
 }
 \description{
 Convierte el resultado de una prueba estadística en el párrafo de

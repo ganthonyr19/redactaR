@@ -7,13 +7,45 @@
 #'   devuelve `chisq.test()`.
 #' @param ... Argumentos que dependen del tipo de prueba.
 #'
-#' @return Texto con el párrafo de resultados.
+#' @return Texto con el párrafo de resultados. En la consola se muestra como
+#'   un párrafo, sin comillas; se puede usar como cualquier texto, por
+#'   ejemplo con `paste()`, `cat()` o [exportar_word()].
 #' @export
 redactar <- function(x, ...) {
+  texto <- redactar_metodo(x, ...)
+  structure(texto, class = c("texto_redactar", "character"))
+}
+
+#' Elige el método de redactar() según la clase de `x`
+#' @noRd
+redactar_metodo <- function(x, ...) {
   UseMethod("redactar")
 }
 
+#' Mostrar un texto de redactar() como párrafo
+#'
+#' Muestra el texto sin comillas ni `[1]`, ajustado al ancho de la consola.
+#'
+#' @param x Texto creado con [redactar()].
+#' @param ... No se usa.
+#' @return `x`, de forma invisible.
 #' @export
+#' @keywords internal
+print.texto_redactar <- function(x, ...) {
+  parrafos <- vapply(unclass(x), function(p) {
+    paste(strwrap(p, width = getOption("width", 80) - 2), collapse = "\n")
+  }, character(1))
+  cat(parrafos, sep = "\n\n")
+  cat("\n")
+  invisible(x)
+}
+
+#' @export
+as.character.texto_redactar <- function(x, ...) {
+  as.character(unclass(x))
+}
+
+#' @exportS3Method redactar default
 redactar.default <- function(x, ...) {
   stop("redactaR todav\u00eda no sabe redactar objetos de clase ",
        paste(class(x), collapse = "/"), ".", call. = FALSE)
@@ -36,7 +68,7 @@ redactar.default <- function(x, ...) {
 #'   tiene nombres, se usan como `grupos`.
 #' @param alfa Nivel de significancia. Por defecto, 0,05.
 #' @param idioma `"es"` o `"en"`.
-#' @export
+#' @exportS3Method redactar htest
 #' @examples
 #' prueba <- chisq.test(matrix(c(30, 10, 15, 25), nrow = 2))
 #' redactar(prueba, variables = c("anemia", "sexo"))

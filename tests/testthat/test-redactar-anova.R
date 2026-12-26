@@ -11,7 +11,8 @@ kw_edad    <- kruskal.test(list(hb_ado, hb_adu, hb_may))
 test_that("redacta ANOVA de un factor con medias y eta cuadrado", {
   expect_equal(
     redactar(anova_edad, variables = "hemoglobina"),
-    "Se encontr\u00f3 una diferencia estad\u00edsticamente significativa en hemoglobina entre adolescentes, adultos y adultos mayores (medias: 11,05, 12,32 y 13,47; F(2, 15) = 33,24; p < 0,001; \u03b7\u00b2 = 0,82)."
+    "Se encontr\u00f3 una diferencia estad\u00edsticamente significativa en hemoglobina entre adolescentes, adultos y adultos mayores (medias: 11,05, 12,32 y 13,47; F(2, 15) = 33,24; p < 0,001; \u03b7\u00b2 = 0,82).",
+    ignore_attr = TRUE
   )
 })
 
@@ -19,7 +20,8 @@ test_that("redacta ANOVA en ingl\u00e9s", {
   expect_equal(
     redactar(anova_edad, variables = "hemoglobin",
              grupos = c("adolescents", "adults", "older adults"), idioma = "en"),
-    "A statistically significant difference was found in hemoglobin between adolescents, adults, and older adults (means: 11.05, 12.32, and 13.47, F(2, 15) = 33.24, p < 0.001, \u03b7\u00b2 = 0.82)."
+    "A statistically significant difference was found in hemoglobin between adolescents, adults, and older adults (means: 11.05, 12.32, and 13.47, F(2, 15) = 33.24, p < 0.001, \u03b7\u00b2 = 0.82).",
+    ignore_attr = TRUE
   )
 })
 
@@ -34,14 +36,16 @@ test_that("redacta Kruskal-Wallis con medianas y RIC", {
     redactar(kw_edad, variables = "hemoglobina",
              grupos = c("adolescentes", "adultos", "adultos mayores"),
              muestras = list(hb_ado, hb_adu, hb_may)),
-    "Se encontr\u00f3 una diferencia estad\u00edsticamente significativa en hemoglobina entre adolescentes, adultos y adultos mayores (medianas: 11,00 [RIC: 10,83 a 11,17], 12,25 [RIC: 11,95 a 12,70] y 13,50 [RIC: 13,10 a 13,75]; H(2) = 13,93; p < 0,001)."
+    "Se encontr\u00f3 una diferencia estad\u00edsticamente significativa en hemoglobina entre adolescentes, adultos y adultos mayores (medianas: 11,00 [RIC: 10,83 a 11,17], 12,25 [RIC: 11,95 a 12,70] y 13,50 [RIC: 13,10 a 13,75]; H(2) = 13,93; p < 0,001).",
+    ignore_attr = TRUE
   )
 })
 
 test_that("Kruskal-Wallis sin nombres usa grupos numerados", {
   expect_equal(
     redactar(kw_edad),
-    "Se encontr\u00f3 una diferencia estad\u00edsticamente significativa entre el grupo 1, el grupo 2 y el grupo 3 (H(2) = 13,93; p < 0,001)."
+    "Se encontr\u00f3 una diferencia estad\u00edsticamente significativa entre el grupo 1, el grupo 2 y el grupo 3 (H(2) = 13,93; p < 0,001).",
+    ignore_attr = TRUE
   )
 })
 

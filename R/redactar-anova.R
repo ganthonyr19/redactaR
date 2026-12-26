@@ -41,7 +41,7 @@ redactar_kw <- function(x, variables, grupos, muestras, alfa, idioma) {
 #' @param ... No se usa.
 #'
 #' @return Texto con el párrafo de resultados.
-#' @export
+#' @exportS3Method redactar aov
 #' @examples
 #' datos <- data.frame(
 #'   hb   = c(10.8, 11.2, 10.5, 11.8, 10.9, 11.1,

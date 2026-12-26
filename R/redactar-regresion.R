@@ -32,7 +32,7 @@
 #' @param ... No se usa.
 #'
 #' @return Texto con una oración por cada variable redactada.
-#' @export
+#' @exportS3Method redactar glm
 #' @examples
 #' datos <- data.frame(
 #'   anemia = c(1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0,

@@ -18,7 +18,8 @@ exportar_word(
 \code{"resultados.docx"}.}
 
 \item{...}{Elementos del documento, en orden: textos, títulos creados con
-\code{\link[=titulo]{titulo()}}, el apartado de métodos creado con \code{\link[=redactar_metodos]{redactar_metodos()}},
+\code{\link[=titulo]{titulo()}}, subtítulos creados con \code{\link[=subtitulo]{subtitulo()}}, el apartado de
+métodos creado con \code{\link[=redactar_metodos]{redactar_metodos()}},
 tablas de gtsummary, tablas de flextable o data frames. Los espacios
 marcados como \verb{[COMPLETAR: ...]} se resaltan en amarillo.}
 

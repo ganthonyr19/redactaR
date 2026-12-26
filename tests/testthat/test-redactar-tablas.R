@@ -38,7 +38,8 @@ test_that("redacta una tabla descriptiva completa", {
       "La frecuencia de enfermedad cr\u00f3nica fue de 75,0% (n = 15).",
       "La media de edad fue de 45,1 (DE = 12,0).",
       "Se registraron datos perdidos en edad (n = 1)."
-    )
+    ),
+    ignore_attr = TRUE
   )
 })
 
@@ -67,3 +68,17 @@ test_that("alterna el inicio de las frases", {
 })
 
 
+
+test_that("escribe las unidades de medida antes o despu\u00e9s del n\u00famero", {
+  skip_if_not_installed("gtsummary")
+  tabla <- gtsummary::tbl_summary(gestantes, include = c(edad, hemoglobina))
+  texto <- redactar(tabla, unidades = c(edad = "a\u00f1os", hemoglobina = "g/dL"))
+  expect_match(texto, "La mediana de edad fue de 26,0 a\u00f1os (Q1-Q3: 22,0-30,0)", fixed = TRUE)
+  expect_match(texto, "fue de 11,1 g/dL (Q1-Q3: 10,5-11,9)", fixed = TRUE)
+  expect_equal(con_unidad("3,2", "S/ "), "S/ 3,2")
+  expect_equal(con_unidad("3,2", NULL), "3,2")
+
+  biv <- gtsummary::tbl_summary(gestantes, by = grupo, include = edad)
+  expect_match(redactar(biv, unidades = c(edad = "a\u00f1os")),
+               "25,5 a\u00f1os (Q1-Q3: 21,0-30,0) en control", fixed = TRUE)
+})

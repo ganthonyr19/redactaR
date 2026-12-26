@@ -7,7 +7,8 @@ tukey   <- TukeyHSD(aov(hb_ph ~ edad_ph))
 test_that("redacta Tukey con diferencias, IC y p", {
   expect_equal(
     redactar(tukey),
-    "Las comparaciones post hoc de Tukey mostraron diferencias estad\u00edsticamente significativas entre adultos y adolescentes (diferencia = 1,27; IC95%: 0,50 a 2,04; p = 0,002), entre adultos mayores y adolescentes (diferencia = 2,42; IC95%: 1,65 a 3,19; p < 0,001) y entre adultos mayores y adultos (diferencia = 1,15; IC95%: 0,38 a 1,92; p = 0,004)."
+    "Las comparaciones post hoc de Tukey mostraron diferencias estad\u00edsticamente significativas entre adultos y adolescentes (diferencia = 1,27; IC95%: 0,50 a 2,04; p = 0,002), entre adultos mayores y adolescentes (diferencia = 2,42; IC95%: 1,65 a 3,19; p < 0,001) y entre adultos mayores y adultos (diferencia = 1,15; IC95%: 0,38 a 1,92; p = 0,004).",
+    ignore_attr = TRUE
   )
 })
 
@@ -28,7 +29,8 @@ test_that("separa nombres de grupos que tienen guiones", {
 test_that("redacta comparaciones por pares con Mann-Whitney y Holm", {
   expect_equal(
     redactar(suppressWarnings(pairwise.wilcox.test(hb_ph, edad_ph))),
-    "Las comparaciones por pares con la U de Mann-Whitney (correcci\u00f3n de Holm) mostraron diferencias estad\u00edsticamente significativas entre adultos y adolescentes (p = 0,009), entre adultos mayores y adolescentes (p = 0,006) y entre adultos mayores y adultos (p = 0,009)."
+    "Las comparaciones por pares con la U de Mann-Whitney (correcci\u00f3n de Holm) mostraron diferencias estad\u00edsticamente significativas entre adultos y adolescentes (p = 0,009), entre adultos mayores y adolescentes (p = 0,006) y entre adultos mayores y adultos (p = 0,009).",
+    ignore_attr = TRUE
   )
 })
 
