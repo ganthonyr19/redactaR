@@ -67,6 +67,22 @@ O fíjalo una sola vez, al inicio de tu script, para todas las tablas:
 set_gtsummary_theme(list("pkgwide-fn:pvalue_fun" = label_style_pvalue(digits = 3)))
 ```
 
+### Unidades de medida
+
+Con `unidades` escribes la unidad junto a la media o la mediana. Es un vector
+con nombres: el nombre de la variable (como está en los datos) y su unidad. Si
+la unidad termina en un espacio, va antes del número, como los soles
+(`"S/ "`):
+
+```{r, message = FALSE}
+tbl_summary(data = gestantes, include = c(edad, hemoglobina)) |>
+  redactar(numero = 1, unidad = "gestantes",
+           unidades = c(edad = "años", hemoglobina = "g/dL"))
+```
+
+No lo confundas con `unidad`, que es la unidad de análisis ("gestantes",
+"hogares").
+
 ### Prueba usada
 
 Ojo: por defecto, `add_p()` compara las variables numéricas con U de
@@ -90,6 +106,27 @@ exportar_word(
 
 `titulo()` centra el texto encima de la tabla que le sigue y lo mantiene unido
 a ella. Un texto sin `titulo()` se escribe como párrafo.
+
+### Subtítulos de resultados
+
+Para separar las secciones de resultados, como en una tesis, usa
+`subtitulo()`. En Word se escribe en cursiva, alineado a la izquierda y unido
+al párrafo que le sigue:
+
+```r
+exportar_word(
+  archivo = "resultados.docx",
+  subtitulo(texto = "Análisis bivariado según el grupo de estudio"),     # subtítulo
+  redactar(x = tabla_2, numero = 2, grupo = "el grupo de estudio"),     # párrafo
+  titulo(texto = "Tabla 2. Características según el grupo de estudio"), # título
+  tabla_2                                                               # tabla
+)
+```
+
+| Función | Qué es | Argumento |
+|---|---|---|
+| `titulo()` | Título de una tabla: centrado, encima de la tabla | `texto`: el título, por ejemplo `"Tabla 2. Características..."` |
+| `subtitulo()` | Subtítulo de una sección de resultados: en cursiva, a la izquierda | `texto`: el subtítulo, por ejemplo `"Análisis bivariado..."` |
 
 ### Formato
 

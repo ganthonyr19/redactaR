@@ -1,6 +1,5 @@
 
 <!-- README.md se genera a partir de README.Rmd. Edita este archivo. -->
-
 <!-- badges: start -->
 
 [![R-CMD-check](https://github.com/ganthonyr19/redactaR/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/ganthonyr19/redactaR/actions/workflows/R-CMD-check.yaml)
@@ -13,7 +12,11 @@ de resultados listo para tu tesis o artículo, redactado en español, con
 coma decimal y el formato que piden las facultades y revistas de
 ciencias de la salud. También puede redactar en inglés.
 
-> Estado: en desarrollo. Las funciones y sus resultados pueden cambiar.
+> **Versión beta.** redactaR está en prueba pública antes de llegar a
+> CRAN. Pruébalo con tus propias tablas y cuéntanos qué mejorarías:
+> [reporta un error o sugiere una
+> mejora](https://github.com/ganthonyr19/redactaR/issues/new/choose).
+> Las sugerencias sobre la redacción son especialmente bienvenidas.
 
 ## Instalación
 
@@ -32,7 +35,6 @@ de anemia que vienen con el paquete:
 ``` r
 library(redactaR)
 library(gtsummary)
-#> Warning: package 'gtsummary' was built under R version 4.5.3
 
 tabla_2 <- tbl_summary(
   data = gestantes,
@@ -42,7 +44,19 @@ tabla_2 <- tbl_summary(
   add_p(pvalue_fun = label_style_pvalue(digits = 3))  # p con 3 decimales
 
 redactar(x = tabla_2, numero = 2, grupo = "el grupo de estudio")
-#> [1] "La tabla 2 presenta la distribución de las variables según el grupo de estudio. La mediana de edad fue de 25,5 (Q1-Q3: 21,0-30,0) en control y 26,0 (Q1-Q3: 23,0-30,0) en intervención, sin diferencias estadísticamente significativas según el grupo de estudio (U de Mann-Whitney, p = 0,192). En cuanto a zona de residencia, la categoría urbana representó 52,0% (n = 78) en control y 51,3% (n = 77) en intervención, sin diferencias estadísticamente significativas según el grupo de estudio (chi cuadrado, p = 0,908). La mediana de hemoglobina fue de 10,9 (Q1-Q3: 10,3-11,4) en control y 11,6 (Q1-Q3: 10,8-12,3) en intervención, con diferencias estadísticamente significativas según el grupo de estudio (U de Mann-Whitney, p < 0,001). La frecuencia de anemia fue de 58,0% (n = 87) en control y 30,0% (n = 45) en intervención, con diferencias estadísticamente significativas según el grupo de estudio (chi cuadrado, p < 0,001)."
+#> La tabla 2 presenta la distribución de las variables según el grupo de
+#> estudio. La mediana de edad fue de 25,5 (Q1-Q3: 21,0-30,0) en control y 26,0
+#> (Q1-Q3: 23,0-30,0) en intervención, sin diferencias estadísticamente
+#> significativas según el grupo de estudio (U de Mann-Whitney, p = 0,192). En
+#> cuanto a zona de residencia, la categoría urbana representó 52,0% (n = 78) en
+#> control y 51,3% (n = 77) en intervención, sin diferencias estadísticamente
+#> significativas según el grupo de estudio (chi cuadrado, p = 0,908). La
+#> mediana de hemoglobina fue de 10,9 (Q1-Q3: 10,3-11,4) en control y 11,6
+#> (Q1-Q3: 10,8-12,3) en intervención, con diferencias estadísticamente
+#> significativas según el grupo de estudio (U de Mann-Whitney, p < 0,001). La
+#> frecuencia de anemia fue de 58,0% (n = 87) en control y 30,0% (n = 45) en
+#> intervención, con diferencias estadísticamente significativas según el grupo
+#> de estudio (chi cuadrado, p < 0,001).
 ```
 
 Y con `exportar_word()` llevas el párrafo, el título y la tabla a Word,
@@ -61,10 +75,8 @@ exportar_word(
 Así se ve en Word:
 
 <p align="center">
-
 <img src="man/figures/resultado-word.png" alt="Párrafo de resultados, título y tabla exportados a Word con redactaR" width="80%"/>
 </p>
-
 <!-- GIF de demostración: guardar en man/figures/demo.gif y descomentar
 ![](man/figures/demo.gif)
 -->

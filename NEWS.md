@@ -27,6 +27,8 @@ Primera versión en CRAN.
   significativas.
 * Las cifras se toman de la propia tabla, para que el texto siempre coincida
   con ella.
+* Con `unidades` se escriben las unidades de medida junto a la media o la
+  mediana ("26,0 años", "S/ 3,2").
 
 ## Métodos
 
@@ -37,10 +39,12 @@ Primera versión en CRAN.
 ## Exportar a Word
 
 * `exportar_word()` crea un documento de Word con párrafos, títulos
-  (`titulo()`), tablas y el apartado de métodos, con formato de tesis por
+  (`titulo()`), subtítulos de resultados (`subtitulo()`), tablas y el apartado de métodos, con formato de tesis por
   defecto (`formato_word()`).
 
 ## Otros
 
+* El texto de `redactar()` se muestra en la consola como párrafo, sin
+  comillas.
 * Funciones de formato: `formatear_p()`, `formatear_ic()` y `formatear_n()`.
 * Datos de ejemplo simulados: `gestantes`.

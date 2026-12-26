@@ -1,0 +1,36 @@
+name: Reportar un error
+description: Algo no funciona, da un error o el texto sale con cifras equivocadas.
+title: "[Error] "
+labels: ["error"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ¡Gracias por probar redactaR! Cuanto más concreto sea tu reporte, más rápido podremos corregirlo.
+        Si puedes, usa los datos de ejemplo `gestantes` o un pequeño conjunto de datos inventado. **No compartas datos reales de pacientes.**
+  - type: textarea
+    id: que_paso
+    attributes:
+      label: ¿Qué pasó?
+      description: Describe el problema. Si R mostró un mensaje de error, cópialo aquí.
+    validations:
+      required: true
+  - type: textarea
+    id: codigo
+    attributes:
+      label: Código para reproducirlo
+      description: El código mínimo que produce el problema, desde `library(redactaR)`.
+      render: r
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: ¿Qué esperabas?
+      description: Por ejemplo, cómo debería decir el párrafo.
+  - type: textarea
+    id: sesion
+    attributes:
+      label: Versiones
+      description: Pega aquí el resultado de `sessionInfo()` o, al menos, `packageVersion("redactaR")` y tu versión de R.
+      render: text

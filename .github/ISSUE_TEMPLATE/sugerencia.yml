@@ -1,0 +1,33 @@
+name: Sugerir una mejora
+description: Una prueba o modelo que falta, una frase que podría redactarse mejor o una idea nueva.
+title: "[Sugerencia] "
+labels: ["sugerencia"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ¡Gracias por ayudar a mejorar redactaR! Las sugerencias sobre la redacción son muy valiosas: el paquete busca escribir como se escribe en una tesis o en una revista de ciencias de la salud.
+  - type: dropdown
+    id: tipo
+    attributes:
+      label: Tipo de sugerencia
+      options:
+        - Redacción (una frase que sonaría mejor de otra forma)
+        - Nueva prueba, modelo o tabla
+        - Formato de Word
+        - Documentación o ejemplos
+        - Otra
+    validations:
+      required: true
+  - type: textarea
+    id: sugerencia
+    attributes:
+      label: Tu sugerencia
+      description: Si es sobre la redacción, copia el texto que produce redactaR y cómo lo escribirías tú.
+    validations:
+      required: true
+  - type: textarea
+    id: contexto
+    attributes:
+      label: Contexto
+      description: Por ejemplo, la universidad, revista o guía cuyo estilo sigues.

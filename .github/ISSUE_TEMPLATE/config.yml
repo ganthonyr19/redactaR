@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Guía y ejemplos de redactaR
+    url: https://ganthonyr19.github.io/redactaR/
+    about: Antes de reportar, revisa los ejemplos del sitio del paquete.

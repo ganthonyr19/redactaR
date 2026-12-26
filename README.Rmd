@@ -24,7 +24,10 @@ resultados listo para tu tesis o artículo, redactado en español, con coma
 decimal y el formato que piden las facultades y revistas de ciencias de la
 salud. También puede redactar en inglés.
 
-> Estado: en desarrollo. Las funciones y sus resultados pueden cambiar.
+> **Versión beta.** redactaR está en prueba pública antes de llegar a CRAN.
+> Pruébalo con tus propias tablas y cuéntanos qué mejorarías: [reporta un
+> error o sugiere una mejora](https://github.com/ganthonyr19/redactaR/issues/new/choose).
+> Las sugerencias sobre la redacción son especialmente bienvenidas.
 
 ## Instalación
 
