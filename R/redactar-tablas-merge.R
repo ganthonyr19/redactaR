@@ -21,7 +21,7 @@
 #'   `tbl_regression()` (estratificado). Con `exponentiate = TRUE` para la
 #'   regresión logística, de Poisson y de Cox, y sin él para la lineal.
 #' @param medida Nombre de la medida. Por defecto `"OR"` para la logística,
-#'   `"RP"` para Poisson, `"HR"` para Cox y `"β"` para la regresión lineal. En tablas con crudo y ajustado, con un nombre, por
+#'   `"RP"` para Poisson, `"HR"` para Cox y beta (\eqn{\beta}{beta}) para la regresión lineal. En tablas con crudo y ajustado, con un nombre, por
 #'   ejemplo `"RP"`, se escribe "RPc" y "RPa"; con dos, por ejemplo
 #'   `c("RPcr", "RPaj")`, se usan tal cual.
 #' @param estrato Solo para tablas estratificadas: según qué se estratificó,
@@ -55,6 +55,7 @@
 #' redactar(x = tabla_5, desenlace = "anemia", numero = 5,
 #'          medida = c("RPcr", "RPaj"))
 #'
+#' \donttest{
 #' # Estratificado: el mismo modelo en cada zona de residencia
 #' por_zona <- lapply(c("Urbana", "Rural"), function(z) {
 #'   gtsummary::tbl_regression(
@@ -66,6 +67,7 @@
 #' tabla_6 <- gtsummary::tbl_merge(tbls = por_zona,
 #'                                 tab_spanner = c("Urbana", "Rural"))
 #' redactar(x = tabla_6, desenlace = "anemia", numero = 6, estrato = "zona")
+#' }
 redactar.tbl_merge <- function(x, desenlace = NULL, numero = NULL,
                                terminos = NULL,
                                incluir = c("significativas", "todas"),

@@ -39,7 +39,7 @@ significativas.}
 variables con p menor que \code{alfa}, o \code{"todas"}.}
 
 \item{medida}{Nombre de la medida. Por defecto \code{"OR"} para la logística,
-\code{"RP"} para Poisson, \code{"HR"} para Cox y \code{"β"} para la regresión lineal. En tablas con crudo y ajustado, con un nombre, por
+\code{"RP"} para Poisson, \code{"HR"} para Cox y beta (\eqn{\beta}{beta}) para la regresión lineal. En tablas con crudo y ajustado, con un nombre, por
 ejemplo \code{"RP"}, se escribe "RPc" y "RPa"; con dos, por ejemplo
 \code{c("RPcr", "RPaj")}, se usan tal cual.}
 
@@ -102,6 +102,7 @@ tabla_5 <- gtsummary::tbl_merge(
 redactar(x = tabla_5, desenlace = "anemia", numero = 5,
          medida = c("RPcr", "RPaj"))
 
+\donttest{
 # Estratificado: el mismo modelo en cada zona de residencia
 por_zona <- lapply(c("Urbana", "Rural"), function(z) {
   gtsummary::tbl_regression(
@@ -113,5 +114,6 @@ por_zona <- lapply(c("Urbana", "Rural"), function(z) {
 tabla_6 <- gtsummary::tbl_merge(tbls = por_zona,
                                 tab_spanner = c("Urbana", "Rural"))
 redactar(x = tabla_6, desenlace = "anemia", numero = 6, estrato = "zona")
+}
 \dontshow{\}) # examplesIf}
 }

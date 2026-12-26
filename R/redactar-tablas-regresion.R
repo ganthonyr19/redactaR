@@ -3,7 +3,7 @@
 #' Redacta el párrafo de resultados de una tabla creada con
 #' `gtsummary::tbl_regression()` a partir de una regresión logística (OR), de
 #' Poisson (RP), de Cox (HR, con `survival::coxph()`) o lineal (coeficientes
-#' β; la tabla se crea sin `exponentiate`). Las cifras (medida, intervalo de confianza y valor p) se
+#' \eqn{\beta}{beta}; la tabla se crea sin `exponentiate`). Las cifras (medida, intervalo de confianza y valor p) se
 #' toman de la propia tabla, así que el texto siempre coincide con ella: si
 #' la tabla se hizo con varianza robusta, el texto también.
 #'
@@ -29,7 +29,7 @@
 #' @param incluir `"significativas"` (por defecto) para redactar solo las
 #'   variables con p menor que `alfa`, o `"todas"`.
 #' @param medida Nombre de la medida: por defecto `"OR"` para la logística,
-#'   `"RP"` para Poisson, `"HR"` para Cox y `"β"` para la regresión lineal. Puede cambiarse,
+#'   `"RP"` para Poisson, `"HR"` para Cox y beta (\eqn{\beta}{beta}) para la regresión lineal. Puede cambiarse,
 #'   por ejemplo a `"RPaj"`.
 #' @param alfa Nivel de significancia. Por defecto, 0,05.
 #' @param idioma `"es"` o `"en"`.
