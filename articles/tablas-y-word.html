@@ -276,7 +276,77 @@ mínimo</td>
 </tr>
 </tbody>
 </table>
-<p>Puedes cambiar cualquiera de esos valores:</p>
+<p>El documento queda marcado en español, para que Word revise la
+ortografía en ese idioma y no subraye en rojo el texto.</p>
+<p>Puedes cambiar cualquiera de esos valores con los argumentos de
+<code><a href="../reference/formato_word.html">formato_word()</a></code>:</p>
+<table class="table">
+<colgroup>
+<col width="33%">
+<col width="33%">
+<col width="33%">
+</colgroup>
+<thead><tr class="header">
+<th>Argumento</th>
+<th>Qué es</th>
+<th>Por defecto</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td><code>fuente</code></td>
+<td>Fuente de todo el documento</td>
+<td><code>"Arial"</code></td>
+</tr>
+<tr class="even">
+<td><code>tamano_texto</code></td>
+<td>Tamaño de párrafos y títulos, en puntos</td>
+<td><code>11</code></td>
+</tr>
+<tr class="odd">
+<td><code>interlineado</code></td>
+<td>Interlineado de los párrafos</td>
+<td><code>1.5</code></td>
+</tr>
+<tr class="even">
+<td><code>alineacion</code></td>
+<td>Alineación de los párrafos: <code>"justificado"</code>,
+<code>"izquierda"</code>, <code>"centro"</code> o
+<code>"derecha"</code>
+</td>
+<td><code>"justificado"</code></td>
+</tr>
+<tr class="odd">
+<td><code>tamano_tabla</code></td>
+<td>Tamaño del contenido de las tablas, en puntos</td>
+<td><code>9</code></td>
+</tr>
+<tr class="even">
+<td><code>tamano_notas</code></td>
+<td>Tamaño de las notas al pie de las tablas, en puntos</td>
+<td><code>8</code></td>
+</tr>
+<tr class="odd">
+<td><code>alto_fila</code></td>
+<td>Alto mínimo de las filas de las tablas, en centímetros</td>
+<td><code>0.5</code></td>
+</tr>
+<tr class="even">
+<td><code>notas_una_linea</code></td>
+<td>Si <code>TRUE</code>, las notas al pie van en una sola línea,
+separadas por punto y coma</td>
+<td><code>TRUE</code></td>
+</tr>
+<tr class="odd">
+<td><code>idioma</code></td>
+<td>Idioma de corrección de Word: <code>"es"</code> (español),
+<code>"en"</code> (inglés) o un código como <code>"es-PE"</code> o
+<code>"es-MX"</code>
+</td>
+<td><code>"es"</code></td>
+</tr>
+</tbody>
+</table>
+<p>Por ejemplo, con Times New Roman 12 a doble espacio:</p>
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/exportar_word.html">exportar_word</a></span><span class="op">(</span></span>
 <span>  archivo <span class="op">=</span> <span class="st">"resultados.docx"</span>,</span>
@@ -287,7 +357,8 @@ mínimo</td>
 <span>                         interlineado <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <p>Con <code>formato = NULL</code>, los textos usan el estilo normal de
-Word y las tablas se exportan tal como vienen.</p>
+Word, las tablas se exportan tal como vienen y el idioma queda como en
+la plantilla.</p>
 </div>
 <div class="section level3">
 <h3 id="idioma-y-decimales-de-la-tabla">Idioma y decimales de la tabla<a class="anchor" aria-label="anchor" href="#idioma-y-decimales-de-la-tabla"></a>

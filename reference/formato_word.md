@@ -17,7 +17,8 @@ formato_word(
   tamano_tabla = 9,
   tamano_notas = 8,
   alto_fila = 0.5,
-  notas_una_linea = TRUE
+  notas_una_linea = TRUE,
+  idioma = "es"
 )
 ```
 
@@ -59,6 +60,14 @@ formato_word(
   Si `TRUE` (por defecto), las notas al pie de las tablas se escriben en
   una sola línea, separadas por punto y coma.
 
+- idioma:
+
+  Idioma de corrección del documento, el que Word usa para revisar la
+  ortografía: `"es"` (por defecto, español de España, `"es-ES"`), `"en"`
+  (inglés de Estados Unidos, `"en-US"`) o un código exacto como
+  `"es-PE"` o `"es-MX"`. Sin él, Word revisaría el texto en inglés y
+  subrayaría en rojo las palabras en español.
+
 ## Value
 
 Un objeto de clase `formato_word` para el argumento `formato` de
@@ -72,9 +81,11 @@ formato_word()
 #>   Párrafos: Arial 11 | interlineado 1.5 | justificado 
 #>   Tablas: Arial 9 | notas 8 | alto de fila 0.5 cm
 #>   Notas en una línea: sí 
+#>   Idioma de corrección: es-ES 
 formato_word(fuente = "Times New Roman", tamano_texto = 12, interlineado = 2)
 #> Formato de Word
 #>   Párrafos: Times New Roman 12 | interlineado 2 | justificado 
 #>   Tablas: Times New Roman 9 | notas 8 | alto de fila 0.5 cm
 #>   Notas en una línea: sí 
+#>   Idioma de corrección: es-ES 
 ```
