@@ -3,6 +3,7 @@
 ## Redactar resultados
 
 - [`redactar()`](https://ganthonyr19.github.io/redactaR/reference/redactar.md)
+  [`redactar.htest()`](https://ganthonyr19.github.io/redactaR/reference/redactar.md)
   : Redactar un resultado estadístico
 - [`redactar(`*`<TukeyHSD>`*`)`](https://ganthonyr19.github.io/redactaR/reference/redactar.TukeyHSD.md)
   : Redactar comparaciones post hoc de Tukey
@@ -16,8 +17,8 @@
   : Redactar tablas unidas con tbl_merge()
 - [`redactar(`*`<tbl_regression>`*`)`](https://ganthonyr19.github.io/redactaR/reference/redactar.tbl_regression.md)
   : Redactar una tabla de regresión de gtsummary
-- [`redactar(`*`<tbl_summary>`*`)`](https://ganthonyr19.github.io/redactaR/reference/redactar.tbl_summary.md)
-  [`redactar(`*`<tbl_stack>`*`)`](https://ganthonyr19.github.io/redactaR/reference/redactar.tbl_summary.md)
+- [`redactar.tbl_summary()`](https://ganthonyr19.github.io/redactaR/reference/redactar.tbl_summary.md)
+  [`redactar.tbl_stack()`](https://ganthonyr19.github.io/redactaR/reference/redactar.tbl_summary.md)
   : Redactar una tabla descriptiva de gtsummary
 - [`redactar_metodos()`](https://ganthonyr19.github.io/redactaR/reference/redactar_metodos.md)
   : Redactar el apartado de análisis estadístico
@@ -33,6 +34,8 @@
   : Exportar textos y tablas a Word
 - [`titulo()`](https://ganthonyr19.github.io/redactaR/reference/titulo.md)
   : Título de una tabla para exportar_word()
+- [`subtitulo()`](https://ganthonyr19.github.io/redactaR/reference/subtitulo.md)
+  : Subtítulo de resultados para exportar_word()
 - [`formato_word()`](https://ganthonyr19.github.io/redactaR/reference/formato_word.md)
   : Formato del documento de Word
 

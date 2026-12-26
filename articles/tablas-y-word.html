@@ -83,7 +83,16 @@ de un estudio de anemia que vienen con redactaR
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">tabla_1</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://www.danieldsjoberg.com/gtsummary/reference/tbl_summary.html" class="external-link">tbl_summary</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">gestantes</span>, include <span class="op">=</span> <span class="op">-</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">id</span>, <span class="va">grupo</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/redactar.html">redactar</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">tabla_1</span>, numero <span class="op">=</span> <span class="fl">1</span>, unidad <span class="op">=</span> <span class="st">"gestantes"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "Se analizó a un total de 300 gestantes. La tabla 1 presenta las características de la muestra de estudio. La mediana de edad fue de 26,0 (Q1-Q3: 22,0-30,0). En cuanto a zona de residencia, predominó la categoría urbana (51,7%; n = 155). Respecto a nivel educativo, la categoría más frecuente fue secundaria (53,4%; n = 156), seguida de primaria (26,7%; n = 78). La mediana de edad gestacional fue de 25,0 (Q1-Q3: 18,0-32,0). La mediana de hemoglobina fue de 11,1 (Q1-Q3: 10,5-11,9). La frecuencia de anemia fue de 44,0% (n = 132). La frecuencia de bajo peso al nacer fue de 14,7% (n = 44). Se registraron datos perdidos en nivel educativo (n = 8) y edad gestacional (n = 5)."</span></span></code></pre></div>
+<span><span class="co">#&gt; Se analizó a un total de 300 gestantes. La tabla 1 presenta las</span></span>
+<span><span class="co">#&gt; características de la muestra de estudio. La mediana de edad fue de 26,0</span></span>
+<span><span class="co">#&gt; (Q1-Q3: 22,0-30,0). En cuanto a zona de residencia, predominó la categoría</span></span>
+<span><span class="co">#&gt; urbana (51,7%; n = 155). Respecto a nivel educativo, la categoría más</span></span>
+<span><span class="co">#&gt; frecuente fue secundaria (53,4%; n = 156), seguida de primaria (26,7%; n =</span></span>
+<span><span class="co">#&gt; 78). La mediana de edad gestacional fue de 25,0 (Q1-Q3: 18,0-32,0). La</span></span>
+<span><span class="co">#&gt; mediana de hemoglobina fue de 11,1 (Q1-Q3: 10,5-11,9). La frecuencia de</span></span>
+<span><span class="co">#&gt; anemia fue de 44,0% (n = 132). La frecuencia de bajo peso al nacer fue de</span></span>
+<span><span class="co">#&gt; 14,7% (n = 44). Se registraron datos perdidos en nivel educativo (n = 8) y</span></span>
+<span><span class="co">#&gt; edad gestacional (n = 5).</span></span></code></pre></div>
 <p>Si una tabla presenta la media y la desviación estándar, el texto
 también:</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
@@ -93,7 +102,9 @@ también:</p>
 <span>  statistic <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="fu"><a href="https://www.danieldsjoberg.com/gtsummary/reference/select_helpers.html" class="external-link">all_continuous</a></span><span class="op">(</span><span class="op">)</span> <span class="op">~</span> <span class="st">"{mean} ({sd})"</span><span class="op">)</span></span>
 <span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="../reference/redactar.html">redactar</a></span><span class="op">(</span>numero <span class="op">=</span> <span class="fl">1</span>, unidad <span class="op">=</span> <span class="st">"gestantes"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "Se analizó a un total de 300 gestantes. La tabla 1 presenta las características de la muestra de estudio. La media de edad fue de 26,3 (DE = 5,6). La media de hemoglobina fue de 11,2 (DE = 1,1)."</span></span></code></pre></div>
+<span><span class="co">#&gt; Se analizó a un total de 300 gestantes. La tabla 1 presenta las</span></span>
+<span><span class="co">#&gt; características de la muestra de estudio. La media de edad fue de 26,3 (DE =</span></span>
+<span><span class="co">#&gt; 5,6). La media de hemoglobina fue de 11,2 (DE = 1,1).</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="tabla-con-grupos-y-valor-p">Tabla con grupos y valor p<a class="anchor" aria-label="anchor" href="#tabla-con-grupos-y-valor-p"></a>
@@ -110,7 +121,22 @@ texto:</p>
 <span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://www.danieldsjoberg.com/gtsummary/reference/add_p.html" class="external-link">add_p</a></span><span class="op">(</span>pvalue_fun <span class="op">=</span> <span class="fu"><a href="https://www.danieldsjoberg.com/gtsummary/reference/label_style.html" class="external-link">label_style_pvalue</a></span><span class="op">(</span>digits <span class="op">=</span> <span class="fl">3</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/redactar.html">redactar</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">tabla_2</span>, numero <span class="op">=</span> <span class="fl">2</span>, grupo <span class="op">=</span> <span class="st">"el grupo de estudio"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "La tabla 2 presenta la distribución de las variables según el grupo de estudio. La mediana de edad fue de 25,5 (Q1-Q3: 21,0-30,0) en control y 26,0 (Q1-Q3: 23,0-30,0) en intervención, sin diferencias estadísticamente significativas según el grupo de estudio (U de Mann-Whitney, p = 0,192). En cuanto a zona de residencia, la categoría urbana representó 52,0% (n = 78) en control y 51,3% (n = 77) en intervención, sin diferencias estadísticamente significativas según el grupo de estudio (chi cuadrado, p = 0,908). Respecto a nivel educativo, la categoría más frecuente fue secundaria en todos los grupos (54,4% en control y 52,4% en intervención), sin diferencias estadísticamente significativas según el grupo de estudio (chi cuadrado, p = 0,290). La mediana de hemoglobina fue de 10,9 (Q1-Q3: 10,3-11,4) en control y 11,6 (Q1-Q3: 10,8-12,3) en intervención, con diferencias estadísticamente significativas según el grupo de estudio (U de Mann-Whitney, p &lt; 0,001). La frecuencia de anemia fue de 58,0% (n = 87) en control y 30,0% (n = 45) en intervención, con diferencias estadísticamente significativas según el grupo de estudio (chi cuadrado, p &lt; 0,001)."</span></span></code></pre></div>
+<span><span class="co">#&gt; La tabla 2 presenta la distribución de las variables según el grupo de</span></span>
+<span><span class="co">#&gt; estudio. La mediana de edad fue de 25,5 (Q1-Q3: 21,0-30,0) en control y 26,0</span></span>
+<span><span class="co">#&gt; (Q1-Q3: 23,0-30,0) en intervención, sin diferencias estadísticamente</span></span>
+<span><span class="co">#&gt; significativas según el grupo de estudio (U de Mann-Whitney, p = 0,192). En</span></span>
+<span><span class="co">#&gt; cuanto a zona de residencia, la categoría urbana representó 52,0% (n = 78) en</span></span>
+<span><span class="co">#&gt; control y 51,3% (n = 77) en intervención, sin diferencias estadísticamente</span></span>
+<span><span class="co">#&gt; significativas según el grupo de estudio (chi cuadrado, p = 0,908). Respecto</span></span>
+<span><span class="co">#&gt; a nivel educativo, la categoría más frecuente fue secundaria en todos los</span></span>
+<span><span class="co">#&gt; grupos (54,4% en control y 52,4% en intervención), sin diferencias</span></span>
+<span><span class="co">#&gt; estadísticamente significativas según el grupo de estudio (chi cuadrado, p =</span></span>
+<span><span class="co">#&gt; 0,290). La mediana de hemoglobina fue de 10,9 (Q1-Q3: 10,3-11,4) en control y</span></span>
+<span><span class="co">#&gt; 11,6 (Q1-Q3: 10,8-12,3) en intervención, con diferencias estadísticamente</span></span>
+<span><span class="co">#&gt; significativas según el grupo de estudio (U de Mann-Whitney, p &lt; 0,001). La</span></span>
+<span><span class="co">#&gt; frecuencia de anemia fue de 58,0% (n = 87) en control y 30,0% (n = 45) en</span></span>
+<span><span class="co">#&gt; intervención, con diferencias estadísticamente significativas según el grupo</span></span>
+<span><span class="co">#&gt; de estudio (chi cuadrado, p &lt; 0,001).</span></span></code></pre></div>
 <div class="section level3">
 <h3 id="valor-p-con-tres-decimales">Valor p con tres decimales<a class="anchor" aria-label="anchor" href="#valor-p-con-tres-decimales"></a>
 </h3>
@@ -125,6 +151,24 @@ decimales en <code><a href="https://www.danieldsjoberg.com/gtsummary/reference/a
 tablas:</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://www.danieldsjoberg.com/gtsummary/reference/set_gtsummary_theme.html" class="external-link">set_gtsummary_theme</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="st">"pkgwide-fn:pvalue_fun"</span> <span class="op">=</span> <span class="fu"><a href="https://www.danieldsjoberg.com/gtsummary/reference/label_style.html" class="external-link">label_style_pvalue</a></span><span class="op">(</span>digits <span class="op">=</span> <span class="fl">3</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="section level3">
+<h3 id="unidades-de-medida">Unidades de medida<a class="anchor" aria-label="anchor" href="#unidades-de-medida"></a>
+</h3>
+<p>Con <code>unidades</code> escribes la unidad junto a la media o la
+mediana. Es un vector con nombres: el nombre de la variable (como está
+en los datos) y su unidad. Si la unidad termina en un espacio, va antes
+del número, como los soles (<code>"S/ "</code>):</p>
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://www.danieldsjoberg.com/gtsummary/reference/tbl_summary.html" class="external-link">tbl_summary</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">gestantes</span>, include <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">edad</span>, <span class="va">hemoglobina</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="../reference/redactar.html">redactar</a></span><span class="op">(</span>numero <span class="op">=</span> <span class="fl">1</span>, unidad <span class="op">=</span> <span class="st">"gestantes"</span>,</span>
+<span>           unidades <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>edad <span class="op">=</span> <span class="st">"años"</span>, hemoglobina <span class="op">=</span> <span class="st">"g/dL"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Se analizó a un total de 300 gestantes. La tabla 1 presenta las</span></span>
+<span><span class="co">#&gt; características de la muestra de estudio. La mediana de edad fue de 26,0 años</span></span>
+<span><span class="co">#&gt; (Q1-Q3: 22,0-30,0). La mediana de hemoglobina fue de 11,1 g/dL (Q1-Q3:</span></span>
+<span><span class="co">#&gt; 10,5-11,9).</span></span></code></pre></div>
+<p>No lo confundas con <code>unidad</code>, que es la unidad de análisis
+(“gestantes”, “hogares”).</p>
 </div>
 <div class="section level3">
 <h3 id="prueba-usada">Prueba usada<a class="anchor" aria-label="anchor" href="#prueba-usada"></a>
@@ -142,7 +186,7 @@ siempre nombra la prueba que se usó.</p>
 títulos y tablas (de gtsummary, flextable o data frames) en el orden que
 indiques. Después de <code>archivo</code>, los elementos van sin
 nombre:</p>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/exportar_word.html">exportar_word</a></span><span class="op">(</span></span>
 <span>  archivo <span class="op">=</span> <span class="st">"resultados.docx"</span>,</span>
 <span>  <span class="fu"><a href="../reference/redactar.html">redactar</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">tabla_2</span>, numero <span class="op">=</span> <span class="fl">2</span>, grupo <span class="op">=</span> <span class="st">"el grupo de estudio"</span><span class="op">)</span>,  <span class="co"># párrafo</span></span>
@@ -152,6 +196,52 @@ nombre:</p>
 <p><code><a href="../reference/titulo.html">titulo()</a></code> centra el texto encima de la tabla que le sigue
 y lo mantiene unido a ella. Un texto sin <code><a href="../reference/titulo.html">titulo()</a></code> se
 escribe como párrafo.</p>
+<div class="section level3">
+<h3 id="subtítulos-de-resultados">Subtítulos de resultados<a class="anchor" aria-label="anchor" href="#subt%C3%ADtulos-de-resultados"></a>
+</h3>
+<p>Para separar las secciones de resultados, como en una tesis, usa
+<code><a href="../reference/subtitulo.html">subtitulo()</a></code>. En Word se escribe en cursiva, alineado a la
+izquierda y unido al párrafo que le sigue:</p>
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/exportar_word.html">exportar_word</a></span><span class="op">(</span></span>
+<span>  archivo <span class="op">=</span> <span class="st">"resultados.docx"</span>,</span>
+<span>  <span class="fu"><a href="../reference/subtitulo.html">subtitulo</a></span><span class="op">(</span>texto <span class="op">=</span> <span class="st">"Análisis bivariado según el grupo de estudio"</span><span class="op">)</span>,     <span class="co"># subtítulo</span></span>
+<span>  <span class="fu"><a href="../reference/redactar.html">redactar</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">tabla_2</span>, numero <span class="op">=</span> <span class="fl">2</span>, grupo <span class="op">=</span> <span class="st">"el grupo de estudio"</span><span class="op">)</span>,     <span class="co"># párrafo</span></span>
+<span>  <span class="fu"><a href="../reference/titulo.html">titulo</a></span><span class="op">(</span>texto <span class="op">=</span> <span class="st">"Tabla 2. Características según el grupo de estudio"</span><span class="op">)</span>, <span class="co"># título</span></span>
+<span>  <span class="va">tabla_2</span>                                                               <span class="co"># tabla</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+<table class="table">
+<colgroup>
+<col width="33%">
+<col width="33%">
+<col width="33%">
+</colgroup>
+<thead><tr class="header">
+<th>Función</th>
+<th>Qué es</th>
+<th>Argumento</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td><code><a href="../reference/titulo.html">titulo()</a></code></td>
+<td>Título de una tabla: centrado, encima de la tabla</td>
+<td>
+<code>texto</code>: el título, por ejemplo
+<code>"Tabla 2. Características..."</code>
+</td>
+</tr>
+<tr class="even">
+<td><code><a href="../reference/subtitulo.html">subtitulo()</a></code></td>
+<td>Subtítulo de una sección de resultados: en cursiva, a la
+izquierda</td>
+<td>
+<code>texto</code>: el subtítulo, por ejemplo
+<code>"Análisis bivariado..."</code>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
 <div class="section level3">
 <h3 id="formato">Formato<a class="anchor" aria-label="anchor" href="#formato"></a>
 </h3>
@@ -187,7 +277,7 @@ mínimo</td>
 </tbody>
 </table>
 <p>Puedes cambiar cualquiera de esos valores:</p>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/exportar_word.html">exportar_word</a></span><span class="op">(</span></span>
 <span>  archivo <span class="op">=</span> <span class="st">"resultados.docx"</span>,</span>
 <span>  <span class="fu"><a href="../reference/redactar.html">redactar</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">tabla_2</span>, numero <span class="op">=</span> <span class="fl">2</span><span class="op">)</span>,</span>
@@ -206,7 +296,7 @@ Word y las tablas se exportan tal como vienen.</p>
 coma decimal y el número de decimales los decide gtsummary, no redactaR.
 Para tener la tabla en español y con coma decimal, escribe esto antes de
 crear tus tablas:</p>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://www.danieldsjoberg.com/gtsummary/reference/theme_gtsummary.html" class="external-link">theme_gtsummary_language</a></span><span class="op">(</span>language <span class="op">=</span> <span class="st">"es"</span>, decimal.mark <span class="op">=</span> <span class="st">","</span>, big.mark <span class="op">=</span> <span class="st">" "</span><span class="op">)</span></span></code></pre></div>
 </div>
 </div>

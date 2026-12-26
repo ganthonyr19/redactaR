@@ -105,7 +105,12 @@ datos <- data.frame(
 )
 modelo <- glm(anemia ~ sexo + edad, family = poisson, data = datos)
 redactar(modelo, terminos = "sexo")
-#> [1] "No se encontró una asociación estadísticamente significativa entre sexo (varon frente a mujer) y anemia (RP = 0,72; IC95%: 0,24 a 2,12; p = 0,550)."
+#> No se encontró una asociación estadísticamente significativa entre sexo
+#> (varon frente a mujer) y anemia (RP = 0,72; IC95%: 0,24 a 2,12; p = 0,550).
+#> 
 redactar(modelo, terminos = "edad", crudos = TRUE)
-#> [1] "Se encontró una asociación estadísticamente significativa entre edad y anemia, tanto en el análisis crudo (RPc = 0,94; IC95%: 0,90 a 0,98; p = 0,007) como en el ajustado (RPa = 0,94; IC95%: 0,91 a 0,98; p = 0,006)."
+#> Se encontró una asociación estadísticamente significativa entre edad y
+#> anemia, tanto en el análisis crudo (RPc = 0,94; IC95%: 0,90 a 0,98; p =
+#> 0,007) como en el ajustado (RPa = 0,94; IC95%: 0,91 a 0,98; p = 0,006).
+#> 
 ```

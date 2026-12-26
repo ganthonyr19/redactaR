@@ -9,7 +9,8 @@ inglés.
 library(redactaR)
 prueba <- chisq.test(x = matrix(data = c(30, 10, 15, 25), nrow = 2))
 redactar(x = prueba, variables = c("anemia", "sex"), idioma = "en")
-#> [1] "A statistically significant association was found between anemia and sex (χ²(1) = 9.96, p = 0.002)."
+#> A statistically significant association was found between anemia and sex
+#> (χ²(1) = 9.96, p = 0.002).
 ```
 
 ## Funciones de formato

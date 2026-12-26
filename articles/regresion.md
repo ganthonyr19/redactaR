@@ -21,7 +21,8 @@ modelo <- glm(
   data = gestantes
 )
 redactar(x = modelo, terminos = "anemia", desenlace = "bajo peso al nacer")
-#> [1] "Se encontró una asociación estadísticamente significativa entre anemia (Sí frente a No) y bajo peso al nacer (RP = 1,77; IC95%: 1,01 a 3,09; p = 0,047)."
+#> Se encontró una asociación estadísticamente significativa entre anemia (Sí
+#> frente a No) y bajo peso al nacer (RP = 1,77; IC95%: 1,01 a 3,09; p = 0,047).
 ```
 
 Con `crudos = TRUE` se redactan juntas la medida cruda y la ajustada:
@@ -30,7 +31,10 @@ Con `crudos = TRUE` se redactan juntas la medida cruda y la ajustada:
 
 redactar(x = modelo, terminos = "anemia", desenlace = "bajo peso al nacer",
          crudos = TRUE)
-#> [1] "Se encontró una asociación estadísticamente significativa entre anemia (Sí frente a No) y bajo peso al nacer, tanto en el análisis crudo (RPc = 1,84; IC95%: 1,05 a 3,21; p = 0,032) como en el ajustado (RPa = 1,77; IC95%: 1,01 a 3,09; p = 0,047)."
+#> Se encontró una asociación estadísticamente significativa entre anemia (Sí
+#> frente a No) y bajo peso al nacer, tanto en el análisis crudo (RPc = 1,84;
+#> IC95%: 1,05 a 3,21; p = 0,032) como en el ajustado (RPa = 1,77; IC95%: 1,01 a
+#> 3,09; p = 0,047).
 ```
 
 ## Tablas de regresión de gtsummary
@@ -64,7 +68,13 @@ tabla_4 <- tbl_regression(
 )
 
 redactar(x = tabla_4, desenlace = "anemia", numero = 4, medida = "RPaj")
-#> [1] "La tabla 4 presenta el modelo de regresión de Poisson para anemia. En cuanto a grupo de estudio, frente a control, la categoría intervención se asoció con menor prevalencia de anemia (RPaj = 0,52; IC95%: 0,39 a 0,69; p < 0,001). Respecto a zona de residencia, frente a urbana, la categoría rural se asoció con mayor prevalencia de anemia (RPaj = 1,62; IC95%: 1,24 a 2,11; p < 0,001). En relación con edad gestacional, cada unidad adicional se asoció con mayor prevalencia de anemia (RPaj = 1,02; IC95%: 1,004 a 1,036; p = 0,014)."
+#> La tabla 4 presenta el modelo de regresión de Poisson para anemia. En cuanto
+#> a grupo de estudio, frente a control, la categoría intervención se asoció con
+#> menor prevalencia de anemia (RPaj = 0,52; IC95%: 0,39 a 0,69; p < 0,001).
+#> Respecto a zona de residencia, frente a urbana, la categoría rural se asoció
+#> con mayor prevalencia de anemia (RPaj = 1,62; IC95%: 1,24 a 2,11; p < 0,001).
+#> En relación con edad gestacional, cada unidad adicional se asoció con mayor
+#> prevalencia de anemia (RPaj = 1,02; IC95%: 1,004 a 1,036; p = 0,014).
 ```
 
 Sin `tidy_fun`, gtsummary usa la varianza clásica del modelo y los
@@ -126,7 +136,18 @@ tabla_5 <- tbl_merge(
 
 redactar(x = tabla_5, desenlace = "anemia", numero = 5,
          medida = c("RPcr", "RPaj"))
-#> [1] "La tabla 5 presenta los modelos de regresión de Poisson crudo y ajustado para anemia. Se encontró una asociación estadísticamente significativa entre grupo de estudio (intervención frente a control) y anemia, tanto en el análisis crudo (RPcr = 0,50; IC95%: 0,38 a 0,67; p < 0,001) como en el ajustado (RPaj = 0,50; IC95%: 0,38 a 0,67; p < 0,001). Se encontró una asociación estadísticamente significativa entre zona de residencia (rural frente a urbana) y anemia, tanto en el análisis crudo (RPcr = 1,50; IC95%: 1,15 a 1,95; p = 0,003) como en el ajustado (RPaj = 1,55; IC95%: 1,20 a 1,99; p < 0,001). No se encontró una asociación estadísticamente significativa entre edad gestacional y anemia en el análisis crudo (RPcr = 1,02; IC95%: 0,998 a 1,033; p = 0,078), pero sí en el ajustado (RPaj = 1,02; IC95%: 1,001 a 1,033; p = 0,037)."
+#> La tabla 5 presenta los modelos de regresión de Poisson crudo y ajustado para
+#> anemia. Se encontró una asociación estadísticamente significativa entre grupo
+#> de estudio (intervención frente a control) y anemia, tanto en el análisis
+#> crudo (RPcr = 0,50; IC95%: 0,38 a 0,67; p < 0,001) como en el ajustado (RPaj
+#> = 0,50; IC95%: 0,38 a 0,67; p < 0,001). Se encontró una asociación
+#> estadísticamente significativa entre zona de residencia (rural frente a
+#> urbana) y anemia, tanto en el análisis crudo (RPcr = 1,50; IC95%: 1,15 a
+#> 1,95; p = 0,003) como en el ajustado (RPaj = 1,55; IC95%: 1,20 a 1,99; p <
+#> 0,001). No se encontró una asociación estadísticamente significativa entre
+#> edad gestacional y anemia en el análisis crudo (RPcr = 1,02; IC95%: 0,998 a
+#> 1,033; p = 0,078), pero sí en el ajustado (RPaj = 1,02; IC95%: 1,001 a 1,033;
+#> p = 0,037).
 ```
 
 Con un solo nombre en `medida`, por ejemplo `"RP"`, el texto usa “RPc” y
@@ -168,7 +189,13 @@ tabla_6 <- tbl_merge(
 
 redactar(x = tabla_6, desenlace = "anemia", numero = 6, estrato = "zona",
          medida = "RPaj")
-#> [1] "La tabla 6 presenta los modelos de regresión de Poisson para anemia, estratificados por zona. En cuanto a grupo de estudio, frente a control, la categoría intervención se asoció con menor prevalencia de anemia en urbana y rural (RPaj = 0,56 en urbana y 0,49 en rural; p = 0,018 y p < 0,001, respectivamente). Respecto a edad gestacional, cada unidad adicional se asoció con mayor prevalencia de anemia en rural (RPaj = 1,02; p = 0,021), pero no en urbana (RPaj = 1,02; p = 0,234)."
+#> La tabla 6 presenta los modelos de regresión de Poisson para anemia,
+#> estratificados por zona. En cuanto a grupo de estudio, frente a control, la
+#> categoría intervención se asoció con menor prevalencia de anemia en urbana y
+#> rural (RPaj = 0,56 en urbana y 0,49 en rural; p = 0,018 y p < 0,001,
+#> respectivamente). Respecto a edad gestacional, cada unidad adicional se
+#> asoció con mayor prevalencia de anemia en rural (RPaj = 1,02; p = 0,021),
+#> pero no en urbana (RPaj = 1,02; p = 0,234).
 ```
 
 Por defecto el texto lleva solo la medida y el valor p de cada estrato;
@@ -178,7 +205,14 @@ texto, usa `ic = TRUE`:
 ``` r
 
 redactar(x = tabla_6, desenlace = "anemia", estrato = "zona", ic = TRUE)
-#> [1] "La tabla presenta los modelos de regresión de Poisson para anemia, estratificados por zona. En cuanto a grupo de estudio, frente a control, la categoría intervención se asoció con menor prevalencia de anemia en urbana y rural (RP = 0,56 [IC95%: 0,35 a 0,91] en urbana y 0,49 [IC95%: 0,35 a 0,70] en rural; p = 0,018 y p < 0,001, respectivamente). Respecto a edad gestacional, cada unidad adicional se asoció con mayor prevalencia de anemia en rural (RP = 1,02 [IC95%: 1,003 a 1,039]; p = 0,021), pero no en urbana (RP = 1,02 [IC95%: 0,99 a 1,05]; p = 0,234)."
+#> La tabla presenta los modelos de regresión de Poisson para anemia,
+#> estratificados por zona. En cuanto a grupo de estudio, frente a control, la
+#> categoría intervención se asoció con menor prevalencia de anemia en urbana y
+#> rural (RP = 0,56 [IC95%: 0,35 a 0,91] en urbana y 0,49 [IC95%: 0,35 a 0,70]
+#> en rural; p = 0,018 y p < 0,001, respectivamente). Respecto a edad
+#> gestacional, cada unidad adicional se asoció con mayor prevalencia de anemia
+#> en rural (RP = 1,02 [IC95%: 1,003 a 1,039]; p = 0,021), pero no en urbana (RP
+#> = 1,02 [IC95%: 0,99 a 1,05]; p = 0,234).
 ```
 
 ## Regresión lineal
@@ -207,7 +241,13 @@ modelo_hb <- lm(
 tabla_7 <- tbl_regression(x = modelo_hb)
 
 redactar(x = tabla_7, desenlace = "hemoglobina", numero = 7)
-#> [1] "La tabla 7 presenta el modelo de regresión lineal para hemoglobina. En cuanto a grupo de estudio, frente a control, la categoría intervención se asoció con mayor valor de hemoglobina (β = 0,74; IC95%: 0,52 a 0,97; p < 0,001). Respecto a zona de residencia, frente a urbana, la categoría rural se asoció con menor valor de hemoglobina (β = -0,49; IC95%: -0,71 a -0,26; p < 0,001). En relación con edad gestacional, cada unidad adicional se asoció con menor valor de hemoglobina (β = -0,03; IC95%: -0,04 a -0,02; p < 0,001)."
+#> La tabla 7 presenta el modelo de regresión lineal para hemoglobina. En cuanto
+#> a grupo de estudio, frente a control, la categoría intervención se asoció con
+#> mayor valor de hemoglobina (β = 0,74; IC95%: 0,52 a 0,97; p < 0,001).
+#> Respecto a zona de residencia, frente a urbana, la categoría rural se asoció
+#> con menor valor de hemoglobina (β = -0,49; IC95%: -0,71 a -0,26; p < 0,001).
+#> En relación con edad gestacional, cada unidad adicional se asoció con menor
+#> valor de hemoglobina (β = -0,03; IC95%: -0,04 a -0,02; p < 0,001).
 ```
 
 ## Regresión de Cox
@@ -241,7 +281,11 @@ modelo_cox <- coxph(
 tabla_8 <- tbl_regression(x = modelo_cox, exponentiate = TRUE)
 
 redactar(x = tabla_8, numero = 8)
-#> [1] "La tabla 8 presenta el modelo de regresión de Cox para muerte. En cuanto a sexo, frente a hombre, la categoría mujer se asoció con menor riesgo de muerte (HR = 0,58; IC95%: 0,41 a 0,80; p < 0,001). Respecto a estado funcional ECOG, cada unidad adicional se asoció con mayor riesgo de muerte (HR = 1,59; IC95%: 1,27 a 1,99; p < 0,001)."
+#> La tabla 8 presenta el modelo de regresión de Cox para muerte. En cuanto a
+#> sexo, frente a hombre, la categoría mujer se asoció con menor riesgo de
+#> muerte (HR = 0,58; IC95%: 0,41 a 0,80; p < 0,001). Respecto a estado
+#> funcional ECOG, cada unidad adicional se asoció con mayor riesgo de muerte
+#> (HR = 1,59; IC95%: 1,27 a 1,99; p < 0,001).
 ```
 
 Si ajustas el modelo con `robust = TRUE` (o con `cluster`),

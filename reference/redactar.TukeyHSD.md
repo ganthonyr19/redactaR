@@ -46,5 +46,10 @@ datos <- data.frame(
   edad = factor(rep(c("adolescentes", "adultos", "adultos mayores"), each = 6))
 )
 redactar(TukeyHSD(aov(hb ~ edad, data = datos)))
-#> [1] "Las comparaciones post hoc de Tukey mostraron diferencias estadísticamente significativas entre adultos y adolescentes (diferencia = 1,27; IC95%: 0,50 a 2,04; p = 0,002), entre adultos mayores y adolescentes (diferencia = 2,42; IC95%: 1,65 a 3,19; p < 0,001) y entre adultos mayores y adultos (diferencia = 1,15; IC95%: 0,38 a 1,92; p = 0,004)."
+#> Las comparaciones post hoc de Tukey mostraron diferencias estadísticamente
+#> significativas entre adultos y adolescentes (diferencia = 1,27; IC95%: 0,50 a
+#> 2,04; p = 0,002), entre adultos mayores y adolescentes (diferencia = 2,42;
+#> IC95%: 1,65 a 3,19; p < 0,001) y entre adultos mayores y adultos (diferencia
+#> = 1,15; IC95%: 0,38 a 1,92; p = 0,004).
+#> 
 ```

@@ -51,8 +51,7 @@ resultados, en español o en inglés.</p>
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">redactar</span><span class="op">(</span><span class="va">x</span>, <span class="va">...</span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># S3 method for class 'htest'</span></span>
-<span><span class="fu">redactar</span><span class="op">(</span></span>
+<span><span class="fu">redactar.htest</span><span class="op">(</span></span>
 <span>  <span class="va">x</span>,</span>
 <span>  variables <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  grupos <span class="op">=</span> <span class="cn">NULL</span>,</span>
@@ -109,37 +108,54 @@ tiene nombres, se usan como <code>grupos</code>.</p></dd>
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>Texto con el párrafo de resultados.</p>
+    <p>Texto con el párrafo de resultados. En la consola se muestra como
+un párrafo, sin comillas; se puede usar como cualquier texto, por
+ejemplo con <code><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste()</a></code>, <code><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat()</a></code> o <code><a href="exportar_word.html">exportar_word()</a></code>.</p>
     </div>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">prueba</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/chisq.test.html" class="external-link">chisq.test</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">30</span>, <span class="fl">10</span>, <span class="fl">15</span>, <span class="fl">25</span><span class="op">)</span>, nrow <span class="op">=</span> <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">redactar</span><span class="op">(</span><span class="va">prueba</span>, variables <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"anemia"</span>, <span class="st">"sexo"</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "Se encontró una asociación estadísticamente significativa entre anemia y sexo (χ²(1) = 9,96; p = 0,002)."</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Se encontró una asociación estadísticamente significativa entre anemia y sexo</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> (χ²(1) = 9,96; p = 0,002).</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-in"><span><span class="fu">redactar</span><span class="op">(</span><span class="va">prueba</span>, variables <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"anemia"</span>, <span class="st">"sex"</span><span class="op">)</span>, idioma <span class="op">=</span> <span class="st">"en"</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "A statistically significant association was found between anemia and sex (χ²(1) = 9.96, p = 0.002)."</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> A statistically significant association was found between anemia and sex</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> (χ²(1) = 9.96, p = 0.002).</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="va">fisher</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/fisher.test.html" class="external-link">fisher.test</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">12</span>, <span class="fl">3</span>, <span class="fl">5</span>, <span class="fl">10</span><span class="op">)</span>, nrow <span class="op">=</span> <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">redactar</span><span class="op">(</span><span class="va">fisher</span>, variables <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"anemia"</span>, <span class="st">"sexo"</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "Se encontró una asociación estadísticamente significativa entre anemia y sexo (prueba exacta de Fisher; OR = 7,38; IC95%: 1,22 a 60,99; p = 0,025)."</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Se encontró una asociación estadísticamente significativa entre anemia y sexo</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> (prueba exacta de Fisher; OR = 7,38; IC95%: 1,22 a 60,99; p = 0,025).</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="va">t_hb</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/t.test.html" class="external-link">t.test</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">12.1</span>, <span class="fl">11.5</span>, <span class="fl">13.2</span>, <span class="fl">12.8</span>, <span class="fl">11.9</span>, <span class="fl">12.4</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>               <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">10.8</span>, <span class="fl">11.2</span>, <span class="fl">10.5</span>, <span class="fl">11.9</span>, <span class="fl">10.9</span>, <span class="fl">11.1</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">redactar</span><span class="op">(</span><span class="va">t_hb</span>, variables <span class="op">=</span> <span class="st">"hemoglobina"</span>, grupos <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"varones"</span>, <span class="st">"mujeres"</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "Se encontró una diferencia estadísticamente significativa en hemoglobina entre varones y mujeres (medias: 12,32 frente a 11,07; diferencia = 1,25; IC95%: 0,53 a 1,97; t(9,4) = 3,93; p = 0,003)."</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Se encontró una diferencia estadísticamente significativa en hemoglobina</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> entre varones y mujeres (medias: 12,32 frente a 11,07; diferencia = 1,25;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> IC95%: 0,53 a 1,97; t(9,4) = 3,93; p = 0,003).</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="va">hb_v</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">12.1</span>, <span class="fl">11.5</span>, <span class="fl">13.2</span>, <span class="fl">12.8</span>, <span class="fl">11.9</span>, <span class="fl">12.4</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">hb_m</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">10.8</span>, <span class="fl">11.2</span>, <span class="fl">10.5</span>, <span class="fl">11.8</span>, <span class="fl">10.9</span>, <span class="fl">11.1</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">redactar</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/wilcox.test.html" class="external-link">wilcox.test</a></span><span class="op">(</span><span class="va">hb_v</span>, <span class="va">hb_m</span><span class="op">)</span>, variables <span class="op">=</span> <span class="st">"hemoglobina"</span>,</span></span>
 <span class="r-in"><span>         muestras <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>varones <span class="op">=</span> <span class="va">hb_v</span>, mujeres <span class="op">=</span> <span class="va">hb_m</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "Se encontró una diferencia estadísticamente significativa en hemoglobina entre varones y mujeres (medianas: 12,25 [RIC: 11,95 a 12,70] frente a 11,00 [RIC: 10,83 a 11,17]; U = 35; p = 0,004)."</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Se encontró una diferencia estadísticamente significativa en hemoglobina</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> entre varones y mujeres (medianas: 12,25 [RIC: 11,95 a 12,70] frente a 11,00</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [RIC: 10,83 a 11,17]; U = 35; p = 0,004).</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="va">antes</span>   <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">10.8</span>, <span class="fl">11.2</span>, <span class="fl">10.5</span>, <span class="fl">11.8</span>, <span class="fl">10.9</span>, <span class="fl">11.1</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">despues</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">11.8</span>, <span class="fl">12.5</span>, <span class="fl">11.1</span>, <span class="fl">12.7</span>, <span class="fl">11.4</span>, <span class="fl">12.3</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">redactar</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/t.test.html" class="external-link">t.test</a></span><span class="op">(</span><span class="va">antes</span>, <span class="va">despues</span>, paired <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>, variables <span class="op">=</span> <span class="st">"hemoglobina"</span>,</span></span>
 <span class="r-in"><span>         muestras <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>antes <span class="op">=</span> <span class="va">antes</span>, despues <span class="op">=</span> <span class="va">despues</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "Se encontró una diferencia estadísticamente significativa en hemoglobina entre antes y despues (medias: 11,05 frente a 11,97; diferencia media = -0,92; IC95%: -1,25 a -0,58; t(5) = -7,04; p &lt; 0,001)."</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Se encontró una diferencia estadísticamente significativa en hemoglobina</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> entre antes y despues (medias: 11,05 frente a 11,97; diferencia media =</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> -0,92; IC95%: -1,25 a -0,58; t(5) = -7,04; p &lt; 0,001).</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

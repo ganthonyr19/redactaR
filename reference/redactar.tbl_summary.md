@@ -7,26 +7,26 @@ Solo redacta cifras; la interpretación queda a cargo del autor.
 ## Usage
 
 ``` r
-# S3 method for class 'tbl_summary'
-redactar(
+redactar.tbl_summary(
   x,
   numero = NULL,
   contenido = NULL,
   unidad = NULL,
   niveles = 2,
   grupo = NULL,
+  unidades = NULL,
   alfa = 0.05,
   idioma = c("es", "en"),
   ...
 )
 
-# S3 method for class 'tbl_stack'
-redactar(
+redactar.tbl_stack(
   x,
   numero = NULL,
   contenido = NULL,
   unidad = NULL,
   niveles = 2,
+  unidades = NULL,
   idioma = c("es", "en"),
   ...
 )
@@ -66,6 +66,16 @@ redactar(
   Solo para tablas con `by`: cómo nombrar la variable de grupo en el
   texto, por ejemplo `"el periodo de estudio"`. Si se omite, se usa su
   etiqueta o su nombre.
+
+- unidades:
+
+  Unidades de medida de las variables numéricas, para escribirlas junto
+  a la media o la mediana. Es un vector con nombres: el nombre de la
+  variable y su unidad, por ejemplo
+  `c(edad = "años", hemoglobina = "g/dL")` ("26,0 años"). Si la unidad
+  termina en un espacio, se escribe antes del número, como en
+  `c(gasto = "S/ ")` ("S/ 3,2"). No confundir con `unidad`, que es la
+  unidad de análisis.
 
 - alfa:
 
@@ -113,9 +123,16 @@ tabla <- gtsummary::tbl_summary(
   statistic = list(gtsummary::all_continuous() ~ "{mean} ({sd})")
 )
 redactar(tabla, numero = 1, unidad = "pacientes")
-#> [1] "Se analizó a un total de 20 pacientes. La tabla 1 presenta las características de la muestra de estudio. En cuanto a sexo, predominó la categoría hombre (65,0%; n = 13). La media de edad fue de 45,0 (DE = 11,7)."
+#> Se analizó a un total de 20 pacientes. La tabla 1 presenta las
+#> características de la muestra de estudio. En cuanto a sexo, predominó la
+#> categoría hombre (65,0%; n = 13). La media de edad fue de 45,0 (DE = 11,7).
+#> 
 
 tabla_sexo <- gtsummary::add_p(gtsummary::tbl_summary(datos, by = sexo))
 redactar(tabla_sexo, numero = 2, grupo = "el sexo")
-#> [1] "La tabla 2 presenta la distribución de las variables según el sexo. La mediana de edad fue de 45,0 (Q1-Q3: 33,0-52,0) en hombre y 44,0 (Q1-Q3: 37,0-55,0) en mujer, sin diferencias estadísticamente significativas según el sexo (U de Mann-Whitney, p = 0,757)."
+#> La tabla 2 presenta la distribución de las variables según el sexo. La
+#> mediana de edad fue de 45,0 (Q1-Q3: 33,0-52,0) en hombre y 44,0 (Q1-Q3:
+#> 37,0-55,0) en mujer, sin diferencias estadísticamente significativas según el
+#> sexo (U de Mann-Whitney, p = 0,757).
+#> 
 ```

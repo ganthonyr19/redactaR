@@ -85,13 +85,17 @@ residencia y edad:</p>
 <span>  data <span class="op">=</span> <span class="va">gestantes</span></span>
 <span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/redactar.html">redactar</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">modelo</span>, terminos <span class="op">=</span> <span class="st">"anemia"</span>, desenlace <span class="op">=</span> <span class="st">"bajo peso al nacer"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "Se encontró una asociación estadísticamente significativa entre anemia (Sí frente a No) y bajo peso al nacer (RP = 1,77; IC95%: 1,01 a 3,09; p = 0,047)."</span></span></code></pre></div>
+<span><span class="co">#&gt; Se encontró una asociación estadísticamente significativa entre anemia (Sí</span></span>
+<span><span class="co">#&gt; frente a No) y bajo peso al nacer (RP = 1,77; IC95%: 1,01 a 3,09; p = 0,047).</span></span></code></pre></div>
 <p>Con <code>crudos = TRUE</code> se redactan juntas la medida cruda y
 la ajustada:</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/redactar.html">redactar</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">modelo</span>, terminos <span class="op">=</span> <span class="st">"anemia"</span>, desenlace <span class="op">=</span> <span class="st">"bajo peso al nacer"</span>,</span>
 <span>         crudos <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "Se encontró una asociación estadísticamente significativa entre anemia (Sí frente a No) y bajo peso al nacer, tanto en el análisis crudo (RPc = 1,84; IC95%: 1,05 a 3,21; p = 0,032) como en el ajustado (RPa = 1,77; IC95%: 1,01 a 3,09; p = 0,047)."</span></span></code></pre></div>
+<span><span class="co">#&gt; Se encontró una asociación estadísticamente significativa entre anemia (Sí</span></span>
+<span><span class="co">#&gt; frente a No) y bajo peso al nacer, tanto en el análisis crudo (RPc = 1,84;</span></span>
+<span><span class="co">#&gt; IC95%: 1,05 a 3,21; p = 0,032) como en el ajustado (RPa = 1,77; IC95%: 1,01 a</span></span>
+<span><span class="co">#&gt; 3,09; p = 0,047).</span></span></code></pre></div>
 <div class="section level2">
 <h2 id="tablas-de-regresión-de-gtsummary">Tablas de regresión de gtsummary<a class="anchor" aria-label="anchor" href="#tablas-de-regresi%C3%B3n-de-gtsummary"></a>
 </h2>
@@ -120,7 +124,13 @@ parameters):</p>
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="../reference/redactar.html">redactar</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">tabla_4</span>, desenlace <span class="op">=</span> <span class="st">"anemia"</span>, numero <span class="op">=</span> <span class="fl">4</span>, medida <span class="op">=</span> <span class="st">"RPaj"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "La tabla 4 presenta el modelo de regresión de Poisson para anemia. En cuanto a grupo de estudio, frente a control, la categoría intervención se asoció con menor prevalencia de anemia (RPaj = 0,52; IC95%: 0,39 a 0,69; p &lt; 0,001). Respecto a zona de residencia, frente a urbana, la categoría rural se asoció con mayor prevalencia de anemia (RPaj = 1,62; IC95%: 1,24 a 2,11; p &lt; 0,001). En relación con edad gestacional, cada unidad adicional se asoció con mayor prevalencia de anemia (RPaj = 1,02; IC95%: 1,004 a 1,036; p = 0,014)."</span></span></code></pre></div>
+<span><span class="co">#&gt; La tabla 4 presenta el modelo de regresión de Poisson para anemia. En cuanto</span></span>
+<span><span class="co">#&gt; a grupo de estudio, frente a control, la categoría intervención se asoció con</span></span>
+<span><span class="co">#&gt; menor prevalencia de anemia (RPaj = 0,52; IC95%: 0,39 a 0,69; p &lt; 0,001).</span></span>
+<span><span class="co">#&gt; Respecto a zona de residencia, frente a urbana, la categoría rural se asoció</span></span>
+<span><span class="co">#&gt; con mayor prevalencia de anemia (RPaj = 1,62; IC95%: 1,24 a 2,11; p &lt; 0,001).</span></span>
+<span><span class="co">#&gt; En relación con edad gestacional, cada unidad adicional se asoció con mayor</span></span>
+<span><span class="co">#&gt; prevalencia de anemia (RPaj = 1,02; IC95%: 1,004 a 1,036; p = 0,014).</span></span></code></pre></div>
 <p>Sin <code>tidy_fun</code>, gtsummary usa la varianza clásica del
 modelo y los intervalos de confianza y valores p cambian. Como
 <code><a href="../reference/redactar.html">redactar()</a></code> toma las cifras de la tabla, el texto siempre
@@ -170,7 +180,18 @@ texto usaría el nombre de la columna:</p>
 <span></span>
 <span><span class="fu"><a href="../reference/redactar.html">redactar</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">tabla_5</span>, desenlace <span class="op">=</span> <span class="st">"anemia"</span>, numero <span class="op">=</span> <span class="fl">5</span>,</span>
 <span>         medida <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"RPcr"</span>, <span class="st">"RPaj"</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "La tabla 5 presenta los modelos de regresión de Poisson crudo y ajustado para anemia. Se encontró una asociación estadísticamente significativa entre grupo de estudio (intervención frente a control) y anemia, tanto en el análisis crudo (RPcr = 0,50; IC95%: 0,38 a 0,67; p &lt; 0,001) como en el ajustado (RPaj = 0,50; IC95%: 0,38 a 0,67; p &lt; 0,001). Se encontró una asociación estadísticamente significativa entre zona de residencia (rural frente a urbana) y anemia, tanto en el análisis crudo (RPcr = 1,50; IC95%: 1,15 a 1,95; p = 0,003) como en el ajustado (RPaj = 1,55; IC95%: 1,20 a 1,99; p &lt; 0,001). No se encontró una asociación estadísticamente significativa entre edad gestacional y anemia en el análisis crudo (RPcr = 1,02; IC95%: 0,998 a 1,033; p = 0,078), pero sí en el ajustado (RPaj = 1,02; IC95%: 1,001 a 1,033; p = 0,037)."</span></span></code></pre></div>
+<span><span class="co">#&gt; La tabla 5 presenta los modelos de regresión de Poisson crudo y ajustado para</span></span>
+<span><span class="co">#&gt; anemia. Se encontró una asociación estadísticamente significativa entre grupo</span></span>
+<span><span class="co">#&gt; de estudio (intervención frente a control) y anemia, tanto en el análisis</span></span>
+<span><span class="co">#&gt; crudo (RPcr = 0,50; IC95%: 0,38 a 0,67; p &lt; 0,001) como en el ajustado (RPaj</span></span>
+<span><span class="co">#&gt; = 0,50; IC95%: 0,38 a 0,67; p &lt; 0,001). Se encontró una asociación</span></span>
+<span><span class="co">#&gt; estadísticamente significativa entre zona de residencia (rural frente a</span></span>
+<span><span class="co">#&gt; urbana) y anemia, tanto en el análisis crudo (RPcr = 1,50; IC95%: 1,15 a</span></span>
+<span><span class="co">#&gt; 1,95; p = 0,003) como en el ajustado (RPaj = 1,55; IC95%: 1,20 a 1,99; p &lt;</span></span>
+<span><span class="co">#&gt; 0,001). No se encontró una asociación estadísticamente significativa entre</span></span>
+<span><span class="co">#&gt; edad gestacional y anemia en el análisis crudo (RPcr = 1,02; IC95%: 0,998 a</span></span>
+<span><span class="co">#&gt; 1,033; p = 0,078), pero sí en el ajustado (RPaj = 1,02; IC95%: 1,001 a 1,033;</span></span>
+<span><span class="co">#&gt; p = 0,037).</span></span></code></pre></div>
 <p>Con un solo nombre en <code>medida</code>, por ejemplo
 <code>"RP"</code>, el texto usa “RPc” y “RPa”.</p>
 </div>
@@ -205,13 +226,26 @@ pierden y el texto usaría los nombres de las columnas.</p>
 <span></span>
 <span><span class="fu"><a href="../reference/redactar.html">redactar</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">tabla_6</span>, desenlace <span class="op">=</span> <span class="st">"anemia"</span>, numero <span class="op">=</span> <span class="fl">6</span>, estrato <span class="op">=</span> <span class="st">"zona"</span>,</span>
 <span>         medida <span class="op">=</span> <span class="st">"RPaj"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "La tabla 6 presenta los modelos de regresión de Poisson para anemia, estratificados por zona. En cuanto a grupo de estudio, frente a control, la categoría intervención se asoció con menor prevalencia de anemia en urbana y rural (RPaj = 0,56 en urbana y 0,49 en rural; p = 0,018 y p &lt; 0,001, respectivamente). Respecto a edad gestacional, cada unidad adicional se asoció con mayor prevalencia de anemia en rural (RPaj = 1,02; p = 0,021), pero no en urbana (RPaj = 1,02; p = 0,234)."</span></span></code></pre></div>
+<span><span class="co">#&gt; La tabla 6 presenta los modelos de regresión de Poisson para anemia,</span></span>
+<span><span class="co">#&gt; estratificados por zona. En cuanto a grupo de estudio, frente a control, la</span></span>
+<span><span class="co">#&gt; categoría intervención se asoció con menor prevalencia de anemia en urbana y</span></span>
+<span><span class="co">#&gt; rural (RPaj = 0,56 en urbana y 0,49 en rural; p = 0,018 y p &lt; 0,001,</span></span>
+<span><span class="co">#&gt; respectivamente). Respecto a edad gestacional, cada unidad adicional se</span></span>
+<span><span class="co">#&gt; asoció con mayor prevalencia de anemia en rural (RPaj = 1,02; p = 0,021),</span></span>
+<span><span class="co">#&gt; pero no en urbana (RPaj = 1,02; p = 0,234).</span></span></code></pre></div>
 <p>Por defecto el texto lleva solo la medida y el valor p de cada
 estrato; los intervalos de confianza están en la tabla. Si los necesitas
 en el texto, usa <code>ic = TRUE</code>:</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/redactar.html">redactar</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">tabla_6</span>, desenlace <span class="op">=</span> <span class="st">"anemia"</span>, estrato <span class="op">=</span> <span class="st">"zona"</span>, ic <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "La tabla presenta los modelos de regresión de Poisson para anemia, estratificados por zona. En cuanto a grupo de estudio, frente a control, la categoría intervención se asoció con menor prevalencia de anemia en urbana y rural (RP = 0,56 [IC95%: 0,35 a 0,91] en urbana y 0,49 [IC95%: 0,35 a 0,70] en rural; p = 0,018 y p &lt; 0,001, respectivamente). Respecto a edad gestacional, cada unidad adicional se asoció con mayor prevalencia de anemia en rural (RP = 1,02 [IC95%: 1,003 a 1,039]; p = 0,021), pero no en urbana (RP = 1,02 [IC95%: 0,99 a 1,05]; p = 0,234)."</span></span></code></pre></div>
+<span><span class="co">#&gt; La tabla presenta los modelos de regresión de Poisson para anemia,</span></span>
+<span><span class="co">#&gt; estratificados por zona. En cuanto a grupo de estudio, frente a control, la</span></span>
+<span><span class="co">#&gt; categoría intervención se asoció con menor prevalencia de anemia en urbana y</span></span>
+<span><span class="co">#&gt; rural (RP = 0,56 [IC95%: 0,35 a 0,91] en urbana y 0,49 [IC95%: 0,35 a 0,70]</span></span>
+<span><span class="co">#&gt; en rural; p = 0,018 y p &lt; 0,001, respectivamente). Respecto a edad</span></span>
+<span><span class="co">#&gt; gestacional, cada unidad adicional se asoció con mayor prevalencia de anemia</span></span>
+<span><span class="co">#&gt; en rural (RP = 1,02 [IC95%: 1,003 a 1,039]; p = 0,021), pero no en urbana (RP</span></span>
+<span><span class="co">#&gt; = 1,02 [IC95%: 0,99 a 1,05]; p = 0,234).</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="regresión-lineal">Regresión lineal<a class="anchor" aria-label="anchor" href="#regresi%C3%B3n-lineal"></a>
@@ -239,7 +273,13 @@ valor del desenlace según el signo de β, y la medida por defecto es “β”
 <span><span class="va">tabla_7</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://www.danieldsjoberg.com/gtsummary/reference/tbl_regression.html" class="external-link">tbl_regression</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">modelo_hb</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="../reference/redactar.html">redactar</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">tabla_7</span>, desenlace <span class="op">=</span> <span class="st">"hemoglobina"</span>, numero <span class="op">=</span> <span class="fl">7</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "La tabla 7 presenta el modelo de regresión lineal para hemoglobina. En cuanto a grupo de estudio, frente a control, la categoría intervención se asoció con mayor valor de hemoglobina (β = 0,74; IC95%: 0,52 a 0,97; p &lt; 0,001). Respecto a zona de residencia, frente a urbana, la categoría rural se asoció con menor valor de hemoglobina (β = -0,49; IC95%: -0,71 a -0,26; p &lt; 0,001). En relación con edad gestacional, cada unidad adicional se asoció con menor valor de hemoglobina (β = -0,03; IC95%: -0,04 a -0,02; p &lt; 0,001)."</span></span></code></pre></div>
+<span><span class="co">#&gt; La tabla 7 presenta el modelo de regresión lineal para hemoglobina. En cuanto</span></span>
+<span><span class="co">#&gt; a grupo de estudio, frente a control, la categoría intervención se asoció con</span></span>
+<span><span class="co">#&gt; mayor valor de hemoglobina (β = 0,74; IC95%: 0,52 a 0,97; p &lt; 0,001).</span></span>
+<span><span class="co">#&gt; Respecto a zona de residencia, frente a urbana, la categoría rural se asoció</span></span>
+<span><span class="co">#&gt; con menor valor de hemoglobina (β = -0,49; IC95%: -0,71 a -0,26; p &lt; 0,001).</span></span>
+<span><span class="co">#&gt; En relación con edad gestacional, cada unidad adicional se asoció con menor</span></span>
+<span><span class="co">#&gt; valor de hemoglobina (β = -0,03; IC95%: -0,04 a -0,02; p &lt; 0,001).</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="regresión-de-cox">Regresión de Cox<a class="anchor" aria-label="anchor" href="#regresi%C3%B3n-de-cox"></a>
@@ -271,7 +311,11 @@ español:</p>
 <span><span class="va">tabla_8</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://www.danieldsjoberg.com/gtsummary/reference/tbl_regression.html" class="external-link">tbl_regression</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">modelo_cox</span>, exponentiate <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="../reference/redactar.html">redactar</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">tabla_8</span>, numero <span class="op">=</span> <span class="fl">8</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "La tabla 8 presenta el modelo de regresión de Cox para muerte. En cuanto a sexo, frente a hombre, la categoría mujer se asoció con menor riesgo de muerte (HR = 0,58; IC95%: 0,41 a 0,80; p &lt; 0,001). Respecto a estado funcional ECOG, cada unidad adicional se asoció con mayor riesgo de muerte (HR = 1,59; IC95%: 1,27 a 1,99; p &lt; 0,001)."</span></span></code></pre></div>
+<span><span class="co">#&gt; La tabla 8 presenta el modelo de regresión de Cox para muerte. En cuanto a</span></span>
+<span><span class="co">#&gt; sexo, frente a hombre, la categoría mujer se asoció con menor riesgo de</span></span>
+<span><span class="co">#&gt; muerte (HR = 0,58; IC95%: 0,41 a 0,80; p &lt; 0,001). Respecto a estado</span></span>
+<span><span class="co">#&gt; funcional ECOG, cada unidad adicional se asoció con mayor riesgo de muerte</span></span>
+<span><span class="co">#&gt; (HR = 1,59; IC95%: 1,27 a 1,99; p &lt; 0,001).</span></span></code></pre></div>
 <p>Si ajustas el modelo con <code>robust = TRUE</code> (o con
 <code>cluster</code>), <code><a href="../reference/redactar_metodos.html">redactar_metodos()</a></code> lo detecta y
 escribe “con varianza robusta”.</p>

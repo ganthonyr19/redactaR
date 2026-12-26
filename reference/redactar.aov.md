@@ -61,5 +61,8 @@ datos <- data.frame(
   edad = factor(rep(c("adolescentes", "adultos", "adultos mayores"), each = 6))
 )
 redactar(aov(hb ~ edad, data = datos), variables = "hemoglobina")
-#> [1] "Se encontró una diferencia estadísticamente significativa en hemoglobina entre adolescentes, adultos y adultos mayores (medias: 11,05, 12,32 y 13,47; F(2, 15) = 33,24; p < 0,001; η² = 0,82)."
+#> Se encontró una diferencia estadísticamente significativa en hemoglobina
+#> entre adolescentes, adultos y adultos mayores (medias: 11,05, 12,32 y 13,47;
+#> F(2, 15) = 33,24; p < 0,001; η² = 0,82).
+#> 
 ```

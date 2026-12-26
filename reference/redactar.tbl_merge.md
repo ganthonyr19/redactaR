@@ -137,7 +137,16 @@ tabla_5 <- gtsummary::tbl_merge(
 )
 redactar(x = tabla_5, desenlace = "anemia", numero = 5,
          medida = c("RPcr", "RPaj"))
-#> [1] "La tabla 5 presenta los modelos de regresión de Poisson crudo y ajustado para anemia. Se encontró una asociación estadísticamente significativa entre grupo de estudio (intervención frente a control) y anemia, tanto en el análisis crudo (RPcr = 0,52; IC95%: 0,36 a 0,74; p < 0,001) como en el ajustado (RPaj = 0,52; IC95%: 0,36 a 0,73; p < 0,001). Se encontró una asociación estadísticamente significativa entre zona de residencia (rural frente a urbana) y anemia, tanto en el análisis crudo (RPcr = 1,50; IC95%: 1,06 a 2,12; p = 0,022) como en el ajustado (RPaj = 1,50; IC95%: 1,07 a 2,13; p = 0,021)."
+#> La tabla 5 presenta los modelos de regresión de Poisson crudo y ajustado para
+#> anemia. Se encontró una asociación estadísticamente significativa entre grupo
+#> de estudio (intervención frente a control) y anemia, tanto en el análisis
+#> crudo (RPcr = 0,52; IC95%: 0,36 a 0,74; p < 0,001) como en el ajustado (RPaj
+#> = 0,52; IC95%: 0,36 a 0,73; p < 0,001). Se encontró una asociación
+#> estadísticamente significativa entre zona de residencia (rural frente a
+#> urbana) y anemia, tanto en el análisis crudo (RPcr = 1,50; IC95%: 1,06 a
+#> 2,12; p = 0,022) como en el ajustado (RPaj = 1,50; IC95%: 1,07 a 2,13; p =
+#> 0,021).
+#> 
 
 # Estratificado: el mismo modelo en cada zona de residencia
 por_zona <- lapply(c("Urbana", "Rural"), function(z) {
@@ -150,6 +159,10 @@ por_zona <- lapply(c("Urbana", "Rural"), function(z) {
 tabla_6 <- gtsummary::tbl_merge(tbls = por_zona,
                                 tab_spanner = c("Urbana", "Rural"))
 redactar(x = tabla_6, desenlace = "anemia", numero = 6, estrato = "zona")
-#> [1] "La tabla 6 presenta los modelos de regresión de Poisson para anemia, estratificados por zona. En cuanto a grupo, frente a control, la categoría intervención se asoció con menor prevalencia de anemia en urbana y rural (RP = 0,54 en urbana y 0,51 en rural; p = 0,030 y p = 0,005, respectivamente)."
+#> La tabla 6 presenta los modelos de regresión de Poisson para anemia,
+#> estratificados por zona. En cuanto a grupo, frente a control, la categoría
+#> intervención se asoció con menor prevalencia de anemia en urbana y rural (RP
+#> = 0,54 en urbana y 0,51 en rural; p = 0,030 y p = 0,005, respectivamente).
+#> 
 # }
 ```

@@ -58,6 +58,7 @@
 <code><a href="../reference/redactar.html">redactar()</a></code> escribe el párrafo completo de tablas descriptivas (<code><a href="https://www.danieldsjoberg.com/gtsummary/reference/tbl_summary.html" class="external-link">tbl_summary()</a></code>), bivariadas (<code>tbl_summary(by =)</code> con <code><a href="https://www.danieldsjoberg.com/gtsummary/reference/add_p.html" class="external-link">add_p()</a></code>) y apiladas (<code><a href="https://www.danieldsjoberg.com/gtsummary/reference/tbl_stack.html" class="external-link">tbl_stack()</a></code>).</li>
 <li>También redacta tablas de regresión (<code><a href="https://www.danieldsjoberg.com/gtsummary/reference/tbl_regression.html" class="external-link">tbl_regression()</a></code>) logística, de Poisson, lineal y de Cox; tablas con análisis crudo y ajustado y tablas estratificadas (<code><a href="https://www.danieldsjoberg.com/gtsummary/reference/tbl_merge.html" class="external-link">tbl_merge()</a></code>). Por defecto solo redacta las variables significativas.</li>
 <li>Las cifras se toman de la propia tabla, para que el texto siempre coincida con ella.</li>
+<li>Con <code>unidades</code> se escriben las unidades de medida junto a la media o la mediana (“26,0 años”, “S/ 3,2”).</li>
 </ul></div>
 <div class="section level3">
 <h3 id="métodos-0-1-0">Métodos<a class="anchor" aria-label="anchor" href="#m%C3%A9todos-0-1-0"></a></h3>
@@ -67,11 +68,12 @@
 <div class="section level3">
 <h3 id="exportar-a-word-0-1-0">Exportar a Word<a class="anchor" aria-label="anchor" href="#exportar-a-word-0-1-0"></a></h3>
 <ul><li>
-<code><a href="../reference/exportar_word.html">exportar_word()</a></code> crea un documento de Word con párrafos, títulos (<code><a href="../reference/titulo.html">titulo()</a></code>), tablas y el apartado de métodos, con formato de tesis por defecto (<code><a href="../reference/formato_word.html">formato_word()</a></code>).</li>
+<code><a href="../reference/exportar_word.html">exportar_word()</a></code> crea un documento de Word con párrafos, títulos (<code><a href="../reference/titulo.html">titulo()</a></code>), subtítulos de resultados (<code><a href="../reference/subtitulo.html">subtitulo()</a></code>), tablas y el apartado de métodos, con formato de tesis por defecto (<code><a href="../reference/formato_word.html">formato_word()</a></code>).</li>
 </ul></div>
 <div class="section level3">
 <h3 id="otros-0-1-0">Otros<a class="anchor" aria-label="anchor" href="#otros-0-1-0"></a></h3>
-<ul><li>Funciones de formato: <code><a href="../reference/formatear_p.html">formatear_p()</a></code>, <code><a href="../reference/formatear_ic.html">formatear_ic()</a></code> y <code><a href="../reference/formatear_n.html">formatear_n()</a></code>.</li>
+<ul><li>El texto de <code><a href="../reference/redactar.html">redactar()</a></code> se muestra en la consola como párrafo, sin comillas.</li>
+<li>Funciones de formato: <code><a href="../reference/formatear_p.html">formatear_p()</a></code>, <code><a href="../reference/formatear_ic.html">formatear_ic()</a></code> y <code><a href="../reference/formatear_n.html">formatear_n()</a></code>.</li>
 <li>Datos de ejemplo simulados: <code>gestantes</code>.</li>
 </ul></div>
 </div>

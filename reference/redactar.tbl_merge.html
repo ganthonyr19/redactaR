@@ -173,7 +173,16 @@ estadísticamente significativa en al menos uno de los análisis. Con
 <span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="redactar.html">redactar</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">tabla_5</span>, desenlace <span class="op">=</span> <span class="st">"anemia"</span>, numero <span class="op">=</span> <span class="fl">5</span>,</span></span>
 <span class="r-in"><span>         medida <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"RPcr"</span>, <span class="st">"RPaj"</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "La tabla 5 presenta los modelos de regresión de Poisson crudo y ajustado para anemia. Se encontró una asociación estadísticamente significativa entre grupo de estudio (intervención frente a control) y anemia, tanto en el análisis crudo (RPcr = 0,52; IC95%: 0,36 a 0,74; p &lt; 0,001) como en el ajustado (RPaj = 0,52; IC95%: 0,36 a 0,73; p &lt; 0,001). Se encontró una asociación estadísticamente significativa entre zona de residencia (rural frente a urbana) y anemia, tanto en el análisis crudo (RPcr = 1,50; IC95%: 1,06 a 2,12; p = 0,022) como en el ajustado (RPaj = 1,50; IC95%: 1,07 a 2,13; p = 0,021)."</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> La tabla 5 presenta los modelos de regresión de Poisson crudo y ajustado para</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> anemia. Se encontró una asociación estadísticamente significativa entre grupo</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> de estudio (intervención frente a control) y anemia, tanto en el análisis</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> crudo (RPcr = 0,52; IC95%: 0,36 a 0,74; p &lt; 0,001) como en el ajustado (RPaj</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> = 0,52; IC95%: 0,36 a 0,73; p &lt; 0,001). Se encontró una asociación</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> estadísticamente significativa entre zona de residencia (rural frente a</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> urbana) y anemia, tanto en el análisis crudo (RPcr = 1,50; IC95%: 1,06 a</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2,12; p = 0,022) como en el ajustado (RPaj = 1,50; IC95%: 1,07 a 2,13; p =</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 0,021).</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Estratificado: el mismo modelo en cada zona de residencia</span></span></span>
 <span class="r-in"><span><span class="va">por_zona</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Urbana"</span>, <span class="st">"Rural"</span><span class="op">)</span>, <span class="kw">function</span><span class="op">(</span><span class="va">z</span><span class="op">)</span> <span class="op">{</span></span></span>
@@ -186,7 +195,11 @@ estadísticamente significativa en al menos uno de los análisis. Con
 <span class="r-in"><span><span class="va">tabla_6</span> <span class="op">&lt;-</span> <span class="fu">gtsummary</span><span class="fu">::</span><span class="fu"><a href="https://www.danieldsjoberg.com/gtsummary/reference/tbl_merge.html" class="external-link">tbl_merge</a></span><span class="op">(</span>tbls <span class="op">=</span> <span class="va">por_zona</span>,</span></span>
 <span class="r-in"><span>                                tab_spanner <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Urbana"</span>, <span class="st">"Rural"</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="redactar.html">redactar</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">tabla_6</span>, desenlace <span class="op">=</span> <span class="st">"anemia"</span>, numero <span class="op">=</span> <span class="fl">6</span>, estrato <span class="op">=</span> <span class="st">"zona"</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "La tabla 6 presenta los modelos de regresión de Poisson para anemia, estratificados por zona. En cuanto a grupo, frente a control, la categoría intervención se asoció con menor prevalencia de anemia en urbana y rural (RP = 0,54 en urbana y 0,51 en rural; p = 0,030 y p = 0,005, respectivamente)."</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> La tabla 6 presenta los modelos de regresión de Poisson para anemia,</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> estratificados por zona. En cuanto a grupo, frente a control, la categoría</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> intervención se asoció con menor prevalencia de anemia en urbana y rural (RP</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> = 0,54 en urbana y 0,51 en rural; p = 0,030 y p = 0,005, respectivamente).</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
 </code></pre></div>
     </div>

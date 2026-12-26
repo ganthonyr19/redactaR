@@ -67,7 +67,7 @@
 </div>
 <p><strong>redactaR</strong> convierte los resultados de tus análisis en R en el párrafo de resultados listo para tu tesis o artículo, redactado en español, con coma decimal y el formato que piden las facultades y revistas de ciencias de la salud. También puede redactar en inglés.</p>
 <blockquote>
-<p>Estado: en desarrollo. Las funciones y sus resultados pueden cambiar.</p>
+<p><strong>Versión beta.</strong> redactaR está en prueba pública antes de llegar a CRAN. Pruébalo con tus propias tablas y cuéntanos qué mejorarías: <a href="https://github.com/ganthonyr19/redactaR/issues/new/choose" class="external-link">reporta un error o sugiere una mejora</a>. Las sugerencias sobre la redacción son especialmente bienvenidas.</p>
 </blockquote>
 <div class="section level2">
 <h2 id="instalación">Instalación<a class="anchor" aria-label="anchor" href="#instalaci%C3%B3n"></a>
@@ -83,7 +83,6 @@
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/ganthonyr19/redactaR" class="external-link">redactaR</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/ddsjoberg/gtsummary" class="external-link">gtsummary</a></span><span class="op">)</span></span>
-<span><span class="co">#&gt; Warning: package 'gtsummary' was built under R version 4.5.3</span></span>
 <span></span>
 <span><span class="va">tabla_2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://www.danieldsjoberg.com/gtsummary/reference/tbl_summary.html" class="external-link">tbl_summary</a></span><span class="op">(</span></span>
 <span>  data <span class="op">=</span> <span class="va">gestantes</span>,</span>
@@ -93,7 +92,19 @@
 <span>  <span class="fu"><a href="https://www.danieldsjoberg.com/gtsummary/reference/add_p.html" class="external-link">add_p</a></span><span class="op">(</span>pvalue_fun <span class="op">=</span> <span class="fu"><a href="https://www.danieldsjoberg.com/gtsummary/reference/label_style.html" class="external-link">label_style_pvalue</a></span><span class="op">(</span>digits <span class="op">=</span> <span class="fl">3</span><span class="op">)</span><span class="op">)</span>  <span class="co"># p con 3 decimales</span></span>
 <span></span>
 <span><span class="fu"><a href="reference/redactar.html">redactar</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">tabla_2</span>, numero <span class="op">=</span> <span class="fl">2</span>, grupo <span class="op">=</span> <span class="st">"el grupo de estudio"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "La tabla 2 presenta la distribución de las variables según el grupo de estudio. La mediana de edad fue de 25,5 (Q1-Q3: 21,0-30,0) en control y 26,0 (Q1-Q3: 23,0-30,0) en intervención, sin diferencias estadísticamente significativas según el grupo de estudio (U de Mann-Whitney, p = 0,192). En cuanto a zona de residencia, la categoría urbana representó 52,0% (n = 78) en control y 51,3% (n = 77) en intervención, sin diferencias estadísticamente significativas según el grupo de estudio (chi cuadrado, p = 0,908). La mediana de hemoglobina fue de 10,9 (Q1-Q3: 10,3-11,4) en control y 11,6 (Q1-Q3: 10,8-12,3) en intervención, con diferencias estadísticamente significativas según el grupo de estudio (U de Mann-Whitney, p &lt; 0,001). La frecuencia de anemia fue de 58,0% (n = 87) en control y 30,0% (n = 45) en intervención, con diferencias estadísticamente significativas según el grupo de estudio (chi cuadrado, p &lt; 0,001)."</span></span></code></pre></div>
+<span><span class="co">#&gt; La tabla 2 presenta la distribución de las variables según el grupo de</span></span>
+<span><span class="co">#&gt; estudio. La mediana de edad fue de 25,5 (Q1-Q3: 21,0-30,0) en control y 26,0</span></span>
+<span><span class="co">#&gt; (Q1-Q3: 23,0-30,0) en intervención, sin diferencias estadísticamente</span></span>
+<span><span class="co">#&gt; significativas según el grupo de estudio (U de Mann-Whitney, p = 0,192). En</span></span>
+<span><span class="co">#&gt; cuanto a zona de residencia, la categoría urbana representó 52,0% (n = 78) en</span></span>
+<span><span class="co">#&gt; control y 51,3% (n = 77) en intervención, sin diferencias estadísticamente</span></span>
+<span><span class="co">#&gt; significativas según el grupo de estudio (chi cuadrado, p = 0,908). La</span></span>
+<span><span class="co">#&gt; mediana de hemoglobina fue de 10,9 (Q1-Q3: 10,3-11,4) en control y 11,6</span></span>
+<span><span class="co">#&gt; (Q1-Q3: 10,8-12,3) en intervención, con diferencias estadísticamente</span></span>
+<span><span class="co">#&gt; significativas según el grupo de estudio (U de Mann-Whitney, p &lt; 0,001). La</span></span>
+<span><span class="co">#&gt; frecuencia de anemia fue de 58,0% (n = 87) en control y 30,0% (n = 45) en</span></span>
+<span><span class="co">#&gt; intervención, con diferencias estadísticamente significativas según el grupo</span></span>
+<span><span class="co">#&gt; de estudio (chi cuadrado, p &lt; 0,001).</span></span></code></pre></div>
 <p>Y con <code><a href="reference/exportar_word.html">exportar_word()</a></code> llevas el párrafo, el título y la tabla a Word, con formato de tesis (Arial 11, interlineado 1,5, texto justificado y tabla en Arial 9):</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/exportar_word.html">exportar_word</a></span><span class="op">(</span></span>

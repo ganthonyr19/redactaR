@@ -39,6 +39,8 @@ Primera versión en CRAN.
   Por defecto solo redacta las variables significativas.
 - Las cifras se toman de la propia tabla, para que el texto siempre
   coincida con ella.
+- Con `unidades` se escriben las unidades de medida junto a la media o
+  la mediana (“26,0 años”, “S/ 3,2”).
 
 ### Métodos
 
@@ -52,11 +54,16 @@ Primera versión en CRAN.
 - [`exportar_word()`](https://ganthonyr19.github.io/redactaR/reference/exportar_word.md)
   crea un documento de Word con párrafos, títulos
   ([`titulo()`](https://ganthonyr19.github.io/redactaR/reference/titulo.md)),
+  subtítulos de resultados
+  ([`subtitulo()`](https://ganthonyr19.github.io/redactaR/reference/subtitulo.md)),
   tablas y el apartado de métodos, con formato de tesis por defecto
   ([`formato_word()`](https://ganthonyr19.github.io/redactaR/reference/formato_word.md)).
 
 ### Otros
 
+- El texto de
+  [`redactar()`](https://ganthonyr19.github.io/redactaR/reference/redactar.md)
+  se muestra en la consola como párrafo, sin comillas.
 - Funciones de formato:
   [`formatear_p()`](https://ganthonyr19.github.io/redactaR/reference/formatear_p.md),
   [`formatear_ic()`](https://ganthonyr19.github.io/redactaR/reference/formatear_ic.md)

@@ -1,8 +1,10 @@
 # Primeros pasos
 
 [`redactar()`](https://ganthonyr19.github.io/redactaR/reference/redactar.md)
-es una sola función. Recibe en `x` el resultado de tu análisis y, según
-qué objeto sea, acepta unos argumentos u otros:
+es una sola función. Devuelve el párrafo como texto, que en la consola
+se muestra sin comillas, listo para leer o copiar. Recibe en `x` el
+resultado de tu análisis y, según qué objeto sea, acepta unos argumentos
+u otros:
 
 ``` r
 
@@ -55,6 +57,7 @@ redactar(
   unidad = NULL,
   niveles = 2,
   grupo = NULL,
+  unidades = NULL,
   alfa = 0.05,
   idioma = c("es", "en")
 )
@@ -107,6 +110,7 @@ redactar(
 | `unidad` | Unidad de análisis en plural, por ejemplo `"pacientes"`. |
 | `niveles` | Cuántas categorías se mencionan en las variables con tres o más. Por defecto, 2. |
 | `grupo` | En tablas con `by`, cómo nombrar la variable de grupo, por ejemplo `"el sexo"`. |
+| `unidades` | Unidades de medida de las variables numéricas, por ejemplo `c(edad = "años", gasto = "S/ ")`. Si terminan en espacio, van antes del número. |
 | `incluir` | En tablas de regresión: `"significativas"` (por defecto) redacta solo las variables con p menor que `alfa`; `"todas"`, todas. |
 | `estrato` | En tablas estratificadas, según qué se estratificó, por ejemplo `"periodo"`. |
 | `ic` | En tablas estratificadas, si `TRUE` escribe el intervalo de confianza de cada estrato. |

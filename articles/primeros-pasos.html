@@ -69,9 +69,10 @@
 
     
     
-<p><code><a href="../reference/redactar.html">redactar()</a></code> es una sola función. Recibe en <code>x</code>
-el resultado de tu análisis y, según qué objeto sea, acepta unos
-argumentos u otros:</p>
+<p><code><a href="../reference/redactar.html">redactar()</a></code> es una sola función. Devuelve el párrafo como
+texto, que en la consola se muestra sin comillas, listo para leer o
+copiar. Recibe en <code>x</code> el resultado de tu análisis y, según
+qué objeto sea, acepta unos argumentos u otros:</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Pruebas de hipótesis: chisq.test(), fisher.test(), t.test(),</span></span>
 <span><span class="co"># wilcox.test(), kruskal.test(), cor.test()</span></span>
@@ -122,6 +123,7 @@ argumentos u otros:</p>
 <span>  unidad <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  niveles <span class="op">=</span> <span class="fl">2</span>,</span>
 <span>  grupo <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  unidades <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  alfa <span class="op">=</span> <span class="fl">0.05</span>,</span>
 <span>  idioma <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"es"</span>, <span class="st">"en"</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
@@ -245,26 +247,32 @@ defecto, 2.</td>
 por ejemplo <code>"el sexo"</code>.</td>
 </tr>
 <tr class="odd">
+<td><code>unidades</code></td>
+<td>Unidades de medida de las variables numéricas, por ejemplo
+<code>c(edad = "años", gasto = "S/ ")</code>. Si terminan en espacio,
+van antes del número.</td>
+</tr>
+<tr class="even">
 <td><code>incluir</code></td>
 <td>En tablas de regresión: <code>"significativas"</code> (por defecto)
 redacta solo las variables con p menor que <code>alfa</code>;
 <code>"todas"</code>, todas.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>estrato</code></td>
 <td>En tablas estratificadas, según qué se estratificó, por ejemplo
 <code>"periodo"</code>.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>ic</code></td>
 <td>En tablas estratificadas, si <code>TRUE</code> escribe el intervalo
 de confianza de cada estrato.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>alfa</code></td>
 <td>Nivel de significancia. Por defecto, 0,05.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>idioma</code></td>
 <td>
 <code>"es"</code> (por defecto) o <code>"en"</code>.</td>

@@ -76,13 +76,15 @@ resultado:</p>
 <span></span>
 <span><span class="va">prueba</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/chisq.test.html" class="external-link">chisq.test</a></span><span class="op">(</span>x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span>data <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">30</span>, <span class="fl">10</span>, <span class="fl">15</span>, <span class="fl">25</span><span class="op">)</span>, nrow <span class="op">=</span> <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/redactar.html">redactar</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">prueba</span>, variables <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"anemia"</span>, <span class="st">"sexo"</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "Se encontró una asociación estadísticamente significativa entre anemia y sexo (χ²(1) = 9,96; p = 0,002)."</span></span></code></pre></div>
+<span><span class="co">#&gt; Se encontró una asociación estadísticamente significativa entre anemia y sexo</span></span>
+<span><span class="co">#&gt; (χ²(1) = 9,96; p = 0,002).</span></span></code></pre></div>
 <p>Con la prueba exacta de Fisher en tablas de 2×2 también se incluye el
 OR con su intervalo de confianza:</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fisher</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/fisher.test.html" class="external-link">fisher.test</a></span><span class="op">(</span>x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span>data <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">12</span>, <span class="fl">3</span>, <span class="fl">5</span>, <span class="fl">10</span><span class="op">)</span>, nrow <span class="op">=</span> <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/redactar.html">redactar</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">fisher</span>, variables <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"anemia"</span>, <span class="st">"sexo"</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "Se encontró una asociación estadísticamente significativa entre anemia y sexo (prueba exacta de Fisher; OR = 7,38; IC95%: 1,22 a 60,99; p = 0,025)."</span></span></code></pre></div>
+<span><span class="co">#&gt; Se encontró una asociación estadísticamente significativa entre anemia y sexo</span></span>
+<span><span class="co">#&gt; (prueba exacta de Fisher; OR = 7,38; IC95%: 1,22 a 60,99; p = 0,025).</span></span></code></pre></div>
 <p>Con la t de Student para dos grupos independientes se redactan las
 medias, la diferencia y su intervalo de confianza:</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
@@ -91,7 +93,9 @@ medias, la diferencia y su intervalo de confianza:</p>
 <span><span class="fu"><a href="../reference/redactar.html">redactar</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">t_hb</span>,</span>
 <span>         variables <span class="op">=</span> <span class="st">"hemoglobina"</span>,</span>
 <span>         grupos <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"varones"</span>, <span class="st">"mujeres"</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "Se encontró una diferencia estadísticamente significativa en hemoglobina entre varones y mujeres (medias: 12,32 frente a 11,07; diferencia = 1,25; IC95%: 0,53 a 1,97; t(9,4) = 3,93; p = 0,003)."</span></span></code></pre></div>
+<span><span class="co">#&gt; Se encontró una diferencia estadísticamente significativa en hemoglobina</span></span>
+<span><span class="co">#&gt; entre varones y mujeres (medias: 12,32 frente a 11,07; diferencia = 1,25;</span></span>
+<span><span class="co">#&gt; IC95%: 0,53 a 1,97; t(9,4) = 3,93; p = 0,003).</span></span></code></pre></div>
 <p>La U de Mann-Whitney redacta la mediana y el RIC de cada grupo cuando
 le pasas los datos en <code>muestras</code>:</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
@@ -100,7 +104,9 @@ le pasas los datos en <code>muestras</code>:</p>
 <span><span class="fu"><a href="../reference/redactar.html">redactar</a></span><span class="op">(</span>x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/wilcox.test.html" class="external-link">wilcox.test</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">hb_v</span>, y <span class="op">=</span> <span class="va">hb_m</span><span class="op">)</span>,</span>
 <span>         variables <span class="op">=</span> <span class="st">"hemoglobina"</span>,</span>
 <span>         muestras <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>varones <span class="op">=</span> <span class="va">hb_v</span>, mujeres <span class="op">=</span> <span class="va">hb_m</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "Se encontró una diferencia estadísticamente significativa en hemoglobina entre varones y mujeres (medianas: 12,25 [RIC: 11,95 a 12,70] frente a 11,00 [RIC: 10,83 a 11,17]; U = 35; p = 0,004)."</span></span></code></pre></div>
+<span><span class="co">#&gt; Se encontró una diferencia estadísticamente significativa en hemoglobina</span></span>
+<span><span class="co">#&gt; entre varones y mujeres (medianas: 12,25 [RIC: 11,95 a 12,70] frente a 11,00</span></span>
+<span><span class="co">#&gt; [RIC: 10,83 a 11,17]; U = 35; p = 0,004).</span></span></code></pre></div>
 <p>Para mediciones repetidas en los mismos pacientes (antes y después),
 usa la t pareada o la prueba de Wilcoxon pareada:</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
@@ -109,7 +115,9 @@ usa la t pareada o la prueba de Wilcoxon pareada:</p>
 <span><span class="fu"><a href="../reference/redactar.html">redactar</a></span><span class="op">(</span>x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/t.test.html" class="external-link">t.test</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">antes</span>, y <span class="op">=</span> <span class="va">despues</span>, paired <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>,</span>
 <span>         variables <span class="op">=</span> <span class="st">"hemoglobina"</span>,</span>
 <span>         muestras <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>antes <span class="op">=</span> <span class="va">antes</span>, <span class="st">"después"</span> <span class="op">=</span> <span class="va">despues</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "Se encontró una diferencia estadísticamente significativa en hemoglobina entre antes y después (medias: 11,05 frente a 11,97; diferencia media = -0,92; IC95%: -1,25 a -0,58; t(5) = -7,04; p &lt; 0,001)."</span></span></code></pre></div>
+<span><span class="co">#&gt; Se encontró una diferencia estadísticamente significativa en hemoglobina</span></span>
+<span><span class="co">#&gt; entre antes y después (medias: 11,05 frente a 11,97; diferencia media =</span></span>
+<span><span class="co">#&gt; -0,92; IC95%: -1,25 a -0,58; t(5) = -7,04; p &lt; 0,001).</span></span></code></pre></div>
 <p>Para tres o más grupos, el ANOVA de un factor redacta las medias de
 cada grupo, F y el tamaño del efecto (η²); Kruskal-Wallis funciona igual
 que Mann-Whitney:</p>
@@ -122,7 +130,9 @@ que Mann-Whitney:</p>
 <span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/redactar.html">redactar</a></span><span class="op">(</span>x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/aov.html" class="external-link">aov</a></span><span class="op">(</span>formula <span class="op">=</span> <span class="va">hb</span> <span class="op">~</span> <span class="va">edad</span>, data <span class="op">=</span> <span class="va">datos_edad</span><span class="op">)</span>,</span>
 <span>         variables <span class="op">=</span> <span class="st">"hemoglobina"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "Se encontró una diferencia estadísticamente significativa en hemoglobina entre adolescentes, adultos y adultos mayores (medias: 11,05, 12,32 y 13,47; F(2, 15) = 33,24; p &lt; 0,001; η² = 0,82)."</span></span></code></pre></div>
+<span><span class="co">#&gt; Se encontró una diferencia estadísticamente significativa en hemoglobina</span></span>
+<span><span class="co">#&gt; entre adolescentes, adultos y adultos mayores (medias: 11,05, 12,32 y 13,47;</span></span>
+<span><span class="co">#&gt; F(2, 15) = 33,24; p &lt; 0,001; η² = 0,82).</span></span></code></pre></div>
 <p>Las correlaciones de Pearson, Spearman y Kendall incluyen el sentido
 y la fuerza de la relación (umbrales de Cohen, 1988):</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
@@ -130,14 +140,19 @@ y la fuerza de la relación (umbrales de Cohen, 1988):</p>
 <span><span class="va">hb</span>   <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">11.2</span>, <span class="fl">11.0</span>, <span class="fl">11.8</span>, <span class="fl">12.1</span>, <span class="fl">11.9</span>, <span class="fl">12.6</span>, <span class="fl">12.4</span>, <span class="fl">13.1</span>, <span class="fl">12.9</span>, <span class="fl">13.5</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/redactar.html">redactar</a></span><span class="op">(</span>x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/cor.test.html" class="external-link">cor.test</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">edad</span>, y <span class="op">=</span> <span class="va">hb</span><span class="op">)</span>,</span>
 <span>         variables <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"edad"</span>, <span class="st">"hemoglobina"</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "Se encontró una correlación positiva fuerte y estadísticamente significativa entre edad y hemoglobina (r = 0,96; IC95%: 0,82 a 0,99; p &lt; 0,001)."</span></span></code></pre></div>
+<span><span class="co">#&gt; Se encontró una correlación positiva fuerte y estadísticamente significativa</span></span>
+<span><span class="co">#&gt; entre edad y hemoglobina (r = 0,96; IC95%: 0,82 a 0,99; p &lt; 0,001).</span></span></code></pre></div>
 <p>Después de un ANOVA o de Kruskal-Wallis, también puedes redactar las
 comparaciones post hoc con <code><a href="https://rdrr.io/r/stats/TukeyHSD.html" class="external-link">TukeyHSD()</a></code>,
 <code><a href="https://rdrr.io/r/stats/pairwise.wilcox.test.html" class="external-link">pairwise.wilcox.test()</a></code> o
 <code><a href="https://rdrr.io/r/stats/pairwise.t.test.html" class="external-link">pairwise.t.test()</a></code>:</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/redactar.html">redactar</a></span><span class="op">(</span>x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/TukeyHSD.html" class="external-link">TukeyHSD</a></span><span class="op">(</span>x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/aov.html" class="external-link">aov</a></span><span class="op">(</span>formula <span class="op">=</span> <span class="va">hb</span> <span class="op">~</span> <span class="va">edad</span>, data <span class="op">=</span> <span class="va">datos_edad</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "Las comparaciones post hoc de Tukey mostraron diferencias estadísticamente significativas entre adultos y adolescentes (diferencia = 1,27; IC95%: 0,50 a 2,04; p = 0,002), entre adultos mayores y adolescentes (diferencia = 2,42; IC95%: 1,65 a 3,19; p &lt; 0,001) y entre adultos mayores y adultos (diferencia = 1,15; IC95%: 0,38 a 1,92; p = 0,004)."</span></span></code></pre></div>
+<span><span class="co">#&gt; Las comparaciones post hoc de Tukey mostraron diferencias estadísticamente</span></span>
+<span><span class="co">#&gt; significativas entre adultos y adolescentes (diferencia = 1,27; IC95%: 0,50 a</span></span>
+<span><span class="co">#&gt; 2,04; p = 0,002), entre adultos mayores y adolescentes (diferencia = 2,42;</span></span>
+<span><span class="co">#&gt; IC95%: 1,65 a 3,19; p &lt; 0,001) y entre adultos mayores y adultos (diferencia</span></span>
+<span><span class="co">#&gt; = 1,15; IC95%: 0,38 a 1,92; p = 0,004).</span></span></code></pre></div>
   </main>
 </div>
 

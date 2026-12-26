@@ -32,6 +32,8 @@ exportar_word(
 
   Elementos del documento, en orden: textos, títulos creados con
   [`titulo()`](https://ganthonyr19.github.io/redactaR/reference/titulo.md),
+  subtítulos creados con
+  [`subtitulo()`](https://ganthonyr19.github.io/redactaR/reference/subtitulo.md),
   el apartado de métodos creado con
   [`redactar_metodos()`](https://ganthonyr19.github.io/redactaR/reference/redactar_metodos.md),
   tablas de gtsummary, tablas de flextable o data frames. Los espacios

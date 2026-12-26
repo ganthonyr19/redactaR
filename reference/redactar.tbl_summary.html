@@ -52,26 +52,26 @@ cargo del autor.</p>
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="co"># S3 method for class 'tbl_summary'</span></span>
-<span><span class="fu"><a href="redactar.html">redactar</a></span><span class="op">(</span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">redactar.tbl_summary</span><span class="op">(</span></span>
 <span>  <span class="va">x</span>,</span>
 <span>  numero <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  contenido <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  unidad <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  niveles <span class="op">=</span> <span class="fl">2</span>,</span>
 <span>  grupo <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  unidades <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  alfa <span class="op">=</span> <span class="fl">0.05</span>,</span>
 <span>  idioma <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"es"</span>, <span class="st">"en"</span><span class="op">)</span>,</span>
 <span>  <span class="va">...</span></span>
 <span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># S3 method for class 'tbl_stack'</span></span>
-<span><span class="fu"><a href="redactar.html">redactar</a></span><span class="op">(</span></span>
+<span><span class="fu">redactar.tbl_stack</span><span class="op">(</span></span>
 <span>  <span class="va">x</span>,</span>
 <span>  numero <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  contenido <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  unidad <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  niveles <span class="op">=</span> <span class="fl">2</span>,</span>
+<span>  unidades <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  idioma <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"es"</span>, <span class="st">"en"</span><span class="op">)</span>,</span>
 <span>  <span class="va">...</span></span>
 <span><span class="op">)</span></span></code></pre></div>
@@ -110,6 +110,16 @@ Solo se usa en tablas sin <code>by</code>.</p></dd>
 <dd><p>Solo para tablas con <code>by</code>: cómo nombrar la variable de grupo
 en el texto, por ejemplo <code>"el periodo de estudio"</code>. Si se omite, se usa
 su etiqueta o su nombre.</p></dd>
+
+
+<dt id="arg-unidades">unidades<a class="anchor" aria-label="anchor" href="#arg-unidades"></a></dt>
+<dd><p>Unidades de medida de las variables numéricas, para
+escribirlas junto a la media o la mediana. Es un vector con nombres: el
+nombre de la variable y su unidad, por ejemplo
+<code>c(edad = "años", hemoglobina = "g/dL")</code> ("26,0 años"). Si la unidad
+termina en un espacio, se escribe antes del número, como en
+<code>c(gasto = "S/ ")</code> ("S/ 3,2"). No confundir con <code>unidad</code>, que es la
+unidad de análisis.</p></dd>
 
 
 <dt id="arg-alfa">alfa<a class="anchor" aria-label="anchor" href="#arg-alfa"></a></dt>
@@ -152,11 +162,18 @@ y, si la tabla tiene <code><a href="https://www.danieldsjoberg.com/gtsummary/ref
 <span class="r-in"><span>  statistic <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="fu">gtsummary</span><span class="fu">::</span><span class="fu"><a href="https://www.danieldsjoberg.com/gtsummary/reference/select_helpers.html" class="external-link">all_continuous</a></span><span class="op">(</span><span class="op">)</span> <span class="op">~</span> <span class="st">"{mean} ({sd})"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="redactar.html">redactar</a></span><span class="op">(</span><span class="va">tabla</span>, numero <span class="op">=</span> <span class="fl">1</span>, unidad <span class="op">=</span> <span class="st">"pacientes"</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "Se analizó a un total de 20 pacientes. La tabla 1 presenta las características de la muestra de estudio. En cuanto a sexo, predominó la categoría hombre (65,0%; n = 13). La media de edad fue de 45,0 (DE = 11,7)."</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Se analizó a un total de 20 pacientes. La tabla 1 presenta las</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> características de la muestra de estudio. En cuanto a sexo, predominó la</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> categoría hombre (65,0%; n = 13). La media de edad fue de 45,0 (DE = 11,7).</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="va">tabla_sexo</span> <span class="op">&lt;-</span> <span class="fu">gtsummary</span><span class="fu">::</span><span class="fu"><a href="https://www.danieldsjoberg.com/gtsummary/reference/add_p.html" class="external-link">add_p</a></span><span class="op">(</span><span class="fu">gtsummary</span><span class="fu">::</span><span class="fu"><a href="https://www.danieldsjoberg.com/gtsummary/reference/tbl_summary.html" class="external-link">tbl_summary</a></span><span class="op">(</span><span class="va">datos</span>, by <span class="op">=</span> <span class="va">sexo</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="redactar.html">redactar</a></span><span class="op">(</span><span class="va">tabla_sexo</span>, numero <span class="op">=</span> <span class="fl">2</span>, grupo <span class="op">=</span> <span class="st">"el sexo"</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "La tabla 2 presenta la distribución de las variables según el sexo. La mediana de edad fue de 45,0 (Q1-Q3: 33,0-52,0) en hombre y 44,0 (Q1-Q3: 37,0-55,0) en mujer, sin diferencias estadísticamente significativas según el sexo (U de Mann-Whitney, p = 0,757)."</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> La tabla 2 presenta la distribución de las variables según el sexo. La</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> mediana de edad fue de 45,0 (Q1-Q3: 33,0-52,0) en hombre y 44,0 (Q1-Q3:</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 37,0-55,0) en mujer, sin diferencias estadísticamente significativas según el</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> sexo (U de Mann-Whitney, p = 0,757).</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

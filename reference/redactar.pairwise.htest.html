@@ -88,7 +88,11 @@ múltiples. Sirve como análisis post hoc de Kruskal-Wallis o de un ANOVA.</p>
 <span class="r-in"><span>         <span class="fl">13.0</span>, <span class="fl">13.6</span>, <span class="fl">12.9</span>, <span class="fl">14.1</span>, <span class="fl">13.4</span>, <span class="fl">13.8</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">edad</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"adolescentes"</span>, <span class="st">"adultos"</span>, <span class="st">"adultos mayores"</span><span class="op">)</span>, each <span class="op">=</span> <span class="fl">6</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="redactar.html">redactar</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/pairwise.wilcox.test.html" class="external-link">pairwise.wilcox.test</a></span><span class="op">(</span><span class="va">hb</span>, <span class="va">edad</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "Las comparaciones por pares con la U de Mann-Whitney (corrección de Holm) mostraron diferencias estadísticamente significativas entre adultos y adolescentes (p = 0,009), entre adultos mayores y adolescentes (p = 0,006) y entre adultos mayores y adultos (p = 0,009)."</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Las comparaciones por pares con la U de Mann-Whitney (corrección de Holm)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> mostraron diferencias estadísticamente significativas entre adultos y</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> adolescentes (p = 0,009), entre adultos mayores y adolescentes (p = 0,006) y</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> entre adultos mayores y adultos (p = 0,009).</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

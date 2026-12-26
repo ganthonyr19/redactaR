@@ -19,7 +19,16 @@ estudio de anemia que vienen con redactaR
 
 tabla_1 <- tbl_summary(data = gestantes, include = -c(id, grupo))
 redactar(x = tabla_1, numero = 1, unidad = "gestantes")
-#> [1] "Se analizó a un total de 300 gestantes. La tabla 1 presenta las características de la muestra de estudio. La mediana de edad fue de 26,0 (Q1-Q3: 22,0-30,0). En cuanto a zona de residencia, predominó la categoría urbana (51,7%; n = 155). Respecto a nivel educativo, la categoría más frecuente fue secundaria (53,4%; n = 156), seguida de primaria (26,7%; n = 78). La mediana de edad gestacional fue de 25,0 (Q1-Q3: 18,0-32,0). La mediana de hemoglobina fue de 11,1 (Q1-Q3: 10,5-11,9). La frecuencia de anemia fue de 44,0% (n = 132). La frecuencia de bajo peso al nacer fue de 14,7% (n = 44). Se registraron datos perdidos en nivel educativo (n = 8) y edad gestacional (n = 5)."
+#> Se analizó a un total de 300 gestantes. La tabla 1 presenta las
+#> características de la muestra de estudio. La mediana de edad fue de 26,0
+#> (Q1-Q3: 22,0-30,0). En cuanto a zona de residencia, predominó la categoría
+#> urbana (51,7%; n = 155). Respecto a nivel educativo, la categoría más
+#> frecuente fue secundaria (53,4%; n = 156), seguida de primaria (26,7%; n =
+#> 78). La mediana de edad gestacional fue de 25,0 (Q1-Q3: 18,0-32,0). La
+#> mediana de hemoglobina fue de 11,1 (Q1-Q3: 10,5-11,9). La frecuencia de
+#> anemia fue de 44,0% (n = 132). La frecuencia de bajo peso al nacer fue de
+#> 14,7% (n = 44). Se registraron datos perdidos en nivel educativo (n = 8) y
+#> edad gestacional (n = 5).
 ```
 
 Si una tabla presenta la media y la desviación estándar, el texto
@@ -33,7 +42,9 @@ tbl_summary(
   statistic = list(all_continuous() ~ "{mean} ({sd})")
 ) |>
   redactar(numero = 1, unidad = "gestantes")
-#> [1] "Se analizó a un total de 300 gestantes. La tabla 1 presenta las características de la muestra de estudio. La media de edad fue de 26,3 (DE = 5,6). La media de hemoglobina fue de 11,2 (DE = 1,1)."
+#> Se analizó a un total de 300 gestantes. La tabla 1 presenta las
+#> características de la muestra de estudio. La media de edad fue de 26,3 (DE =
+#> 5,6). La media de hemoglobina fue de 11,2 (DE = 1,1).
 ```
 
 ## Tabla con grupos y valor p
@@ -52,7 +63,22 @@ tabla_2 <- tbl_summary(
 ) |>
   add_p(pvalue_fun = label_style_pvalue(digits = 3))
 redactar(x = tabla_2, numero = 2, grupo = "el grupo de estudio")
-#> [1] "La tabla 2 presenta la distribución de las variables según el grupo de estudio. La mediana de edad fue de 25,5 (Q1-Q3: 21,0-30,0) en control y 26,0 (Q1-Q3: 23,0-30,0) en intervención, sin diferencias estadísticamente significativas según el grupo de estudio (U de Mann-Whitney, p = 0,192). En cuanto a zona de residencia, la categoría urbana representó 52,0% (n = 78) en control y 51,3% (n = 77) en intervención, sin diferencias estadísticamente significativas según el grupo de estudio (chi cuadrado, p = 0,908). Respecto a nivel educativo, la categoría más frecuente fue secundaria en todos los grupos (54,4% en control y 52,4% en intervención), sin diferencias estadísticamente significativas según el grupo de estudio (chi cuadrado, p = 0,290). La mediana de hemoglobina fue de 10,9 (Q1-Q3: 10,3-11,4) en control y 11,6 (Q1-Q3: 10,8-12,3) en intervención, con diferencias estadísticamente significativas según el grupo de estudio (U de Mann-Whitney, p < 0,001). La frecuencia de anemia fue de 58,0% (n = 87) en control y 30,0% (n = 45) en intervención, con diferencias estadísticamente significativas según el grupo de estudio (chi cuadrado, p < 0,001)."
+#> La tabla 2 presenta la distribución de las variables según el grupo de
+#> estudio. La mediana de edad fue de 25,5 (Q1-Q3: 21,0-30,0) en control y 26,0
+#> (Q1-Q3: 23,0-30,0) en intervención, sin diferencias estadísticamente
+#> significativas según el grupo de estudio (U de Mann-Whitney, p = 0,192). En
+#> cuanto a zona de residencia, la categoría urbana representó 52,0% (n = 78) en
+#> control y 51,3% (n = 77) en intervención, sin diferencias estadísticamente
+#> significativas según el grupo de estudio (chi cuadrado, p = 0,908). Respecto
+#> a nivel educativo, la categoría más frecuente fue secundaria en todos los
+#> grupos (54,4% en control y 52,4% en intervención), sin diferencias
+#> estadísticamente significativas según el grupo de estudio (chi cuadrado, p =
+#> 0,290). La mediana de hemoglobina fue de 10,9 (Q1-Q3: 10,3-11,4) en control y
+#> 11,6 (Q1-Q3: 10,8-12,3) en intervención, con diferencias estadísticamente
+#> significativas según el grupo de estudio (U de Mann-Whitney, p < 0,001). La
+#> frecuencia de anemia fue de 58,0% (n = 87) en control y 30,0% (n = 45) en
+#> intervención, con diferencias estadísticamente significativas según el grupo
+#> de estudio (chi cuadrado, p < 0,001).
 ```
 
 ### Valor p con tres decimales
@@ -75,6 +101,27 @@ O fíjalo una sola vez, al inicio de tu script, para todas las tablas:
 
 set_gtsummary_theme(list("pkgwide-fn:pvalue_fun" = label_style_pvalue(digits = 3)))
 ```
+
+### Unidades de medida
+
+Con `unidades` escribes la unidad junto a la media o la mediana. Es un
+vector con nombres: el nombre de la variable (como está en los datos) y
+su unidad. Si la unidad termina en un espacio, va antes del número, como
+los soles (`"S/ "`):
+
+``` r
+
+tbl_summary(data = gestantes, include = c(edad, hemoglobina)) |>
+  redactar(numero = 1, unidad = "gestantes",
+           unidades = c(edad = "años", hemoglobina = "g/dL"))
+#> Se analizó a un total de 300 gestantes. La tabla 1 presenta las
+#> características de la muestra de estudio. La mediana de edad fue de 26,0 años
+#> (Q1-Q3: 22,0-30,0). La mediana de hemoglobina fue de 11,1 g/dL (Q1-Q3:
+#> 10,5-11,9).
+```
+
+No lo confundas con `unidad`, que es la unidad de análisis (“gestantes”,
+“hogares”).
 
 ### Prueba usada
 
@@ -106,6 +153,29 @@ centra el texto encima de la tabla que le sigue y lo mantiene unido a
 ella. Un texto sin
 [`titulo()`](https://ganthonyr19.github.io/redactaR/reference/titulo.md)
 se escribe como párrafo.
+
+### Subtítulos de resultados
+
+Para separar las secciones de resultados, como en una tesis, usa
+[`subtitulo()`](https://ganthonyr19.github.io/redactaR/reference/subtitulo.md).
+En Word se escribe en cursiva, alineado a la izquierda y unido al
+párrafo que le sigue:
+
+``` r
+
+exportar_word(
+  archivo = "resultados.docx",
+  subtitulo(texto = "Análisis bivariado según el grupo de estudio"),     # subtítulo
+  redactar(x = tabla_2, numero = 2, grupo = "el grupo de estudio"),     # párrafo
+  titulo(texto = "Tabla 2. Características según el grupo de estudio"), # título
+  tabla_2                                                               # tabla
+)
+```
+
+| Función | Qué es | Argumento |
+|----|----|----|
+| [`titulo()`](https://ganthonyr19.github.io/redactaR/reference/titulo.md) | Título de una tabla: centrado, encima de la tabla | `texto`: el título, por ejemplo `"Tabla 2. Características..."` |
+| [`subtitulo()`](https://ganthonyr19.github.io/redactaR/reference/subtitulo.md) | Subtítulo de una sección de resultados: en cursiva, a la izquierda | `texto`: el subtítulo, por ejemplo `"Análisis bivariado..."` |
 
 ### Formato
 

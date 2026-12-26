@@ -45,5 +45,9 @@ hb   <- c(10.8, 11.2, 10.5, 11.8, 10.9, 11.1,
          13.0, 13.6, 12.9, 14.1, 13.4, 13.8)
 edad <- factor(rep(c("adolescentes", "adultos", "adultos mayores"), each = 6))
 redactar(pairwise.wilcox.test(hb, edad))
-#> [1] "Las comparaciones por pares con la U de Mann-Whitney (corrección de Holm) mostraron diferencias estadísticamente significativas entre adultos y adolescentes (p = 0,009), entre adultos mayores y adolescentes (p = 0,006) y entre adultos mayores y adultos (p = 0,009)."
+#> Las comparaciones por pares con la U de Mann-Whitney (corrección de Holm)
+#> mostraron diferencias estadísticamente significativas entre adultos y
+#> adolescentes (p = 0,009), entre adultos mayores y adolescentes (p = 0,006) y
+#> entre adultos mayores y adultos (p = 0,009).
+#> 
 ```
