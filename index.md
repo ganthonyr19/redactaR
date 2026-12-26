@@ -27,6 +27,7 @@ de un estudio de anemia que vienen con el paquete:
 
 library(redactaR)
 library(gtsummary)
+#> Warning: package 'gtsummary' was built under R version 4.5.3
 
 tabla_2 <- tbl_summary(
   data = gestantes,
