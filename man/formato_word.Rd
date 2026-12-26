@@ -12,7 +12,8 @@ formato_word(
   tamano_tabla = 9,
   tamano_notas = 8,
   alto_fila = 0.5,
-  notas_una_linea = TRUE
+  notas_una_linea = TRUE,
+  idioma = "es"
 )
 }
 \arguments{
@@ -38,6 +39,12 @@ Por defecto, 0,5.}
 
 \item{notas_una_linea}{Si \code{TRUE} (por defecto), las notas al pie de las
 tablas se escriben en una sola línea, separadas por punto y coma.}
+
+\item{idioma}{Idioma de corrección del documento, el que Word usa para
+revisar la ortografía: \code{"es"} (por defecto, español de España, \code{"es-ES"}),
+\code{"en"} (inglés de Estados Unidos, \code{"en-US"}) o un código exacto como
+\code{"es-PE"} o \code{"es-MX"}. Sin él, Word revisaría el texto en inglés y
+subrayaría en rojo las palabras en español.}
 }
 \value{
 Un objeto de clase \code{formato_word} para el argumento \code{formato} de
