@@ -91,6 +91,7 @@ Para una regresión de Poisson con varianza robusta, crea la tabla así:
 ## Examples
 
 ``` r
+# \donttest{
 gestantes$bpn <- as.integer(gestantes$bajo_peso != "No")
 modelo <- glm(formula = bpn ~ anemia + zona + edad, family = poisson,
               data = gestantes)
@@ -101,4 +102,5 @@ tabla_3 <- gtsummary::tbl_regression(
 )
 redactar(x = tabla_3, desenlace = "bajo peso al nacer", numero = 3)
 #> [1] "La tabla 3 presenta el modelo de regresión de Poisson para bajo peso al nacer. En cuanto a anemia, su presencia se asoció con mayor prevalencia de bajo peso al nacer (RP = 1,77; IC95%: 1,01 a 3,09; p = 0,047)."
+# }
 ```
