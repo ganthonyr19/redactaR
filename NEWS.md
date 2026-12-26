@@ -1,4 +1,4 @@
-# redactaR (development version)
+# redactaR 0.1.0
 
 Primera versión en CRAN.
 
