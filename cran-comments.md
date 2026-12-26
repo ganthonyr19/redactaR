@@ -7,10 +7,9 @@
 ## Test environments
 
 * local Windows 11, R 4.5.2
-* win-builder (devel and release)
-* mac-builder
-* GitHub Actions: ubuntu-latest (release, devel), windows-latest (release),
-  macos-latest (release)
+* win-builder: R-release (4.6.2) and R-devel
+* GitHub Actions: macos-latest (release), windows-latest (release),
+  ubuntu-latest (devel, release, oldrel-1)
 
 ## Notes
 
