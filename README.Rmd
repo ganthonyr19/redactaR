@@ -4,6 +4,10 @@ output: github_document
 
 <!-- README.md se genera a partir de README.Rmd. Edita este archivo. -->
 
+<!-- badges: start -->
+  [![R-CMD-check](https://github.com/ganthonyr19/redactaR/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/ganthonyr19/redactaR/actions/workflows/R-CMD-check.yaml)
+  <!-- badges: end -->
+  
 ```{r, include = FALSE}
 knitr::opts_chunk$set(
   collapse = TRUE,

@@ -1,6 +1,11 @@
 
 <!-- README.md se genera a partir de README.Rmd. Edita este archivo. -->
 
+<!-- badges: start -->
+
+[![R-CMD-check](https://github.com/ganthonyr19/redactaR/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/ganthonyr19/redactaR/actions/workflows/R-CMD-check.yaml)
+<!-- badges: end -->
+
 # redactaR <a href="https://ganthonyr19.github.io/redactaR/"><img src="man/figures/logo.png" align="right" height="200" alt="Sticker de redactaR" /></a>
 
 **redactaR** convierte los resultados de tus análisis en R en el párrafo
@@ -27,6 +32,7 @@ de anemia que vienen con el paquete:
 ``` r
 library(redactaR)
 library(gtsummary)
+#> Warning: package 'gtsummary' was built under R version 4.5.3
 
 tabla_2 <- tbl_summary(
   data = gestantes,
@@ -55,8 +61,10 @@ exportar_word(
 Así se ve en Word:
 
 <p align="center">
+
 <img src="man/figures/resultado-word.png" alt="Párrafo de resultados, título y tabla exportados a Word con redactaR" width="80%"/>
 </p>
+
 <!-- GIF de demostración: guardar en man/figures/demo.gif y descomentar
 ![](man/figures/demo.gif)
 -->
