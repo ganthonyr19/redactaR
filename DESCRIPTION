@@ -4,7 +4,13 @@ Version: 0.1.0
 Authors@R: 
     person("Anthony", "Romero-Cerdán", , "anthony.romeromh@gmail.com",
            role = c("aut", "cre"), comment = c(ORCID = "0000-0001-6342-647X"))
-Description: Converts the output of common statistical tests and regression models into results paragraphs written in Spanish, with an English option, formatted for theses and health science journals.
+Description: Converts the output of common statistical tests, regression
+    models and 'gtsummary' tables into results paragraphs written in Spanish
+    (with an English option), following the conventions of theses and health
+    science journals, such as decimal commas and "IC95%" confidence intervals.
+    It also drafts the statistical analysis section from the same tables, so
+    that methods and results stay consistent, and exports text and tables to
+    'Microsoft Word' documents with thesis formatting.
 Encoding: UTF-8
 Language: es
 Roxygen: list(markdown = TRUE)
