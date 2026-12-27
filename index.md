@@ -11,6 +11,10 @@ ciencias de la salud. También puede redactar en inglés.
 > mejora](https://github.com/ganthonyr19/redactaR/issues/new/choose).
 > Las sugerencias sobre la redacción son especialmente bienvenidas.
 
+![Animación: se crea una tabla con gtsummary en RStudio y redactar()
+escribe el párrafo de resultados con sus
+cifras](https://raw.githubusercontent.com/ganthonyr19/redactaR/main/man/figures/demo.gif)
+
 ## Instalación
 
 ``` r
