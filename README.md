@@ -18,6 +18,10 @@ ciencias de la salud. También puede redactar en inglés.
 > mejora](https://github.com/ganthonyr19/redactaR/issues/new/choose).
 > Las sugerencias sobre la redacción son especialmente bienvenidas.
 
+<p align="center">
+<img src="https://raw.githubusercontent.com/ganthonyr19/redactaR/main/man/figures/demo.gif" alt="Animación: se crea una tabla con gtsummary en RStudio y redactar() escribe el párrafo de resultados con sus cifras" width="100%"/>
+</p>
+
 ## Instalación
 
 ``` r
@@ -77,9 +81,6 @@ Así se ve en Word:
 <p align="center">
 <img src="man/figures/resultado-word.png" alt="Párrafo de resultados, título y tabla exportados a Word con redactaR" width="80%"/>
 </p>
-<!-- GIF de demostración: guardar en man/figures/demo.gif y descomentar
-![](man/figures/demo.gif)
--->
 
 ## Más ejemplos
 
