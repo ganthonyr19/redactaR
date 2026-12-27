@@ -102,7 +102,7 @@ redactar(wilcox.test(hb_v, hb_m), variables = "hemoglobina",
          muestras = list(varones = hb_v, mujeres = hb_m))
 #> Se encontró una diferencia estadísticamente significativa en hemoglobina
 #> entre varones y mujeres (medianas: 12,25 [RIC: 11,95 a 12,70] frente a 11,00
-#> [RIC: 10,83 a 11,17]; U = 35; p = 0,004).
+#> [RIC: 10,83 a 11,18]; U = 35; p = 0,004).
 #> 
 
 antes   <- c(10.8, 11.2, 10.5, 11.8, 10.9, 11.1)
