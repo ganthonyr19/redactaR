@@ -159,7 +159,7 @@ texto_medida <- function(medida, est, nivel, idioma) {
   # no parezca que el IC incluye el valor nulo.
   nulo    <- nulo_medida(medida)
   limites <- c(est$inferior, est$superior)
-  digitos <- if (any(round(limites, 2) == nulo & limites != nulo)) 3 else 2
+  digitos <- if (any(redondear(limites, 2) == nulo & limites != nulo)) 3 else 2
 
   paste0(medida, " = ", formatear_numero(est$estimado, 2, idioma), sep,
          formatear_ic(est$inferior, est$superior, nivel = nivel,

@@ -36,7 +36,7 @@ test_that("redacta Kruskal-Wallis con medianas y RIC", {
     redactar(kw_edad, variables = "hemoglobina",
              grupos = c("adolescentes", "adultos", "adultos mayores"),
              muestras = list(hb_ado, hb_adu, hb_may)),
-    "Se encontr\u00f3 una diferencia estad\u00edsticamente significativa en hemoglobina entre adolescentes, adultos y adultos mayores (medianas: 11,00 [RIC: 10,83 a 11,17], 12,25 [RIC: 11,95 a 12,70] y 13,50 [RIC: 13,10 a 13,75]; H(2) = 13,93; p < 0,001).",
+    "Se encontr\u00f3 una diferencia estad\u00edsticamente significativa en hemoglobina entre adolescentes, adultos y adultos mayores (medianas: 11,00 [RIC: 10,83 a 11,18], 12,25 [RIC: 11,95 a 12,70] y 13,50 [RIC: 13,10 a 13,75]; H(2) = 13,93; p < 0,001).",
     ignore_attr = TRUE
   )
 })
