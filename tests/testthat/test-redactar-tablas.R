@@ -74,11 +74,22 @@ test_that("escribe las unidades de medida antes o despu\u00e9s del n\u00famero",
   tabla <- gtsummary::tbl_summary(gestantes, include = c(edad, hemoglobina))
   texto <- redactar(tabla, unidades = c(edad = "a\u00f1os", hemoglobina = "g/dL"))
   expect_match(texto, "La mediana de edad fue de 26,0 a\u00f1os (Q1-Q3: 22,0-30,0)", fixed = TRUE)
-  expect_match(texto, "fue de 11,1 g/dL (Q1-Q3: 10,5-11,9)", fixed = TRUE)
+  expect_match(texto, "fue de 11,1 g/dL (Q1-Q3: 10,5-12,0)", fixed = TRUE)
   expect_equal(con_unidad("3,2", "S/ "), "S/ 3,2")
   expect_equal(con_unidad("3,2", NULL), "3,2")
 
   biv <- gtsummary::tbl_summary(gestantes, by = grupo, include = edad)
   expect_match(redactar(biv, unidades = c(edad = "a\u00f1os")),
                "25,5 a\u00f1os (Q1-Q3: 21,0-30,0) en control", fixed = TRUE)
+})
+
+test_that("el texto redondea como la tabla: 11,95 pasa a 12,0", {
+  skip_if_not_installed("gtsummary")
+  # El Q3 de hemoglobina es 11,95, guardado en binario como 11,9499999...:
+  # la tabla de gtsummary lo redondea a 12,0 y el p\u00e1rrafo debe decir lo mismo.
+  q3 <- stats::quantile(gestantes$hemoglobina, 0.75, type = 2, names = FALSE)
+  expect_equal(formatC(q3, format = "f", digits = 1), "11.9")  # el error de antes
+  expect_equal(gtsummary::style_number(q3, digits = 1), "12.0")
+  tabla <- gtsummary::tbl_summary(gestantes, include = hemoglobina)
+  expect_match(redactar(tabla), "(Q1-Q3: 10,5-12,0)", fixed = TRUE)
 })

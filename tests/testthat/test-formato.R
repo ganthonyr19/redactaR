@@ -43,3 +43,14 @@ test_that("formatear_ic valida sus entradas", {
   expect_error(formatear_ic(1:2, 3))
   expect_error(formatear_ic(3, 1))
 })
+
+test_that("redondea la mitad alej\u00e1ndose de cero, como gtsummary", {
+  expect_equal(formatear_numero(11.95, 1), "12,0")
+  expect_equal(formatear_numero(0.15, 1), "0,2")
+  expect_equal(formatear_numero(2.675, 2), "2,68")
+  expect_equal(formatear_numero(-1.25, 1), "-1,3")
+  expect_equal(formatear_numero(11.175, 2, idioma = "en"), "11.18")
+  expect_equal(formatear_numero(c(1.04, NA), 1), c("1,0", NA))
+  expect_equal(formatear_p(0.0495), "p = 0,050")
+  expect_equal(formatear_ic(0.995, 1.125), "IC95%: 1,00 a 1,13")
+})

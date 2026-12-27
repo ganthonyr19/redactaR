@@ -44,6 +44,8 @@ Primera versión en CRAN.
 
 ## Otros
 
+* Los números que terminan en 5 se redondean alejándose de cero (11,95 a 12,0),
+  igual que gtsummary, para que el párrafo coincida con la tabla.
 * El documento de Word queda marcado en español, para que Word no subraye el
   texto como error ortográfico; `formato_word(idioma = "en")` lo marca en
   inglés.

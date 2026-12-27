@@ -28,10 +28,24 @@ formatear_p <- function(p, digitos = 3, idioma = c("es", "en")) {
   texto <- ifelse(
     p < limite,
     paste0("p < ", formatC(limite, format = "f", digits = digitos, decimal.mark = marca)),
-    paste0("p = ", formatC(p, format = "f", digits = digitos, decimal.mark = marca))
+    paste0("p = ", formatC(redondear(p, digitos), format = "f", digits = digitos,
+                           decimal.mark = marca))
   )
   texto[is.na(p)] <- NA_character_
   texto
+}
+
+#' Redondear la mitad hacia arriba
+#'
+#' Función interna. `formatC()` y `round()` redondean el número tal como está
+#' guardado en binario: 11,95 se guarda como 11,9499999... y sale 11,9. Aquí
+#' los valores que terminan en 5 se redondean alejándose de cero (11,95 a
+#' 12,0; -1,25 a -1,3), igual que gtsummary (`cards::round5()`), para que el
+#' texto coincida con la tabla. La pequeña tolerancia absorbe el error binario.
+#' @noRd
+redondear <- function(x, digitos = 0) {
+  trunc(abs(x) * 10^digitos + 0.5 + sqrt(.Machine$double.eps)) / 10^digitos *
+    sign(x)
 }
 
 #' Formatear un número según el idioma
@@ -40,7 +54,8 @@ formatear_p <- function(p, digitos = 3, idioma = c("es", "en")) {
 #' @noRd
 formatear_numero <- function(x, digitos = 2, idioma = "es") {
   marca <- if (idioma == "es") "," else "."
-  texto <- formatC(x, format = "f", digits = digitos, decimal.mark = marca)
+  texto <- formatC(redondear(x, digitos), format = "f", digits = digitos,
+                   decimal.mark = marca)
   texto[is.na(x)] <- NA_character_
   texto
 }

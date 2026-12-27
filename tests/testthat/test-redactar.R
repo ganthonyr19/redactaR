@@ -114,7 +114,7 @@ test_that("redacta Mann-Whitney con medianas y RIC en espa\u00f1ol", {
   expect_equal(
     redactar(mw, variables = "hemoglobina",
              muestras = list(varones = hb_v, mujeres = hb_m)),
-    "Se encontr\u00f3 una diferencia estad\u00edsticamente significativa en hemoglobina entre varones y mujeres (medianas: 12,25 [RIC: 11,95 a 12,70] frente a 11,00 [RIC: 10,83 a 11,17]; U = 35; p = 0,004).",
+    "Se encontr\u00f3 una diferencia estad\u00edsticamente significativa en hemoglobina entre varones y mujeres (medianas: 12,25 [RIC: 11,95 a 12,70] frente a 11,00 [RIC: 10,83 a 11,18]; U = 35; p = 0,004).",
     ignore_attr = TRUE
   )
 })
@@ -123,7 +123,7 @@ test_that("redacta Mann-Whitney en ingl\u00e9s", {
   expect_equal(
     redactar(mw, variables = "hemoglobin", grupos = c("men", "women"),
              muestras = list(hb_v, hb_m), idioma = "en"),
-    "A statistically significant difference was found in hemoglobin between men and women (medians: 12.25 [IQR: 11.95 to 12.70] vs. 11.00 [IQR: 10.83 to 11.17], U = 35, p = 0.004).",
+    "A statistically significant difference was found in hemoglobin between men and women (medians: 12.25 [IQR: 11.95 to 12.70] vs. 11.00 [IQR: 10.83 to 11.18], U = 35, p = 0.004).",
     ignore_attr = TRUE
   )
 })
@@ -171,7 +171,7 @@ test_that("redacta Wilcoxon pareada con medianas", {
     redactar(w_par, variables = "hemoglobina",
              grupos = c("antes", "despu\u00e9s"),
              muestras = list(antes, despues)),
-    "Se encontr\u00f3 una diferencia estad\u00edsticamente significativa en hemoglobina entre antes y despu\u00e9s (medianas: 11,00 [RIC: 10,83 a 11,17] frente a 12,05 [RIC: 11,50 a 12,45]; V = 0; p = 0,031).",
+    "Se encontr\u00f3 una diferencia estad\u00edsticamente significativa en hemoglobina entre antes y despu\u00e9s (medianas: 11,00 [RIC: 10,83 a 11,18] frente a 12,05 [RIC: 11,50 a 12,45]; V = 0; p = 0,031).",
     ignore_attr = TRUE
   )
 })

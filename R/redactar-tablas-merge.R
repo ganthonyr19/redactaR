@@ -294,11 +294,11 @@ introduccion_estratos <- function(numero, tipo, desenlace, estrato, idioma) {
 cifras_estratos <- function(valores, medida, ic, nivel, idioma) {
   en <- if (idioma == "es") " en " else " in "
   estimados <- vapply(seq_len(nrow(valores)), function(j) {
-    decimales <- if (round(valores$estimado[j], 2) == nulo_medida(medida)) 3 else 2
+    decimales <- if (redondear(valores$estimado[j], 2) == nulo_medida(medida)) 3 else 2
     txt <- formatear_numero(valores$estimado[j], decimales, idioma)
     if (ic) {
       limites <- c(valores$inferior[j], valores$superior[j])
-      digitos <- if (any(round(limites, 2) == nulo_medida(medida))) 3 else 2
+      digitos <- if (any(redondear(limites, 2) == nulo_medida(medida))) 3 else 2
       txt <- paste0(txt, " [", formatear_ic(limites[1], limites[2],
                                             nivel = nivel, digitos = digitos,
                                             idioma = idioma), "]")
